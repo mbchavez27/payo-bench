@@ -202,37 +202,47 @@ def _plain(text: str) -> str:
     return re.sub(r"[*`]", "", text).strip()
 
 
-def annotation_guide(schema: Schema, codebook_path: Path | None = None) -> list[list[str]]:
-    """
-    The `how_to_annotate` tab: the steps of codebook §1-§7 and every allowed value with its meaning.
+ADJUDICATION_STEPS = (
+    ("What this is", "These are the double-annotated posts where the two annotators disagreed on at least one "
+     "field. Your decision is the gold label. Agreement (kappa) is computed from the two original annotations, "
+     "so you are not judged on matching anyone."),
+    ("Work alone", "Decide from the post text only (the post column), with the codebook rules below. Do not open "
+     "the Reddit thread, read the replies, look at any model output, or ask the two annotators."),
+    ("Read a row", "The middle columns show what each annotator chose, as 'name: value | name: value' "
+     "('-' = left empty). annotator_notes shows their notes, often a runner-up label. The final_ columns on "
+     "the right are yours. Where both agreed, the final_ cell is already filled in: leave it, unless the post "
+     "makes it clearly wrong."),
+    ("1. final_exclude_flag", "Decide exclusion first. If yes, pick final_exclude_reason and leave the other "
+     "final_ cells empty (any prefilled values there are ignored)."),
+    ("2. Fill every blank final_ cell", "Use the dropdowns only. Usually you pick one of the two annotators' "
+     "answers, but you may choose a third value when both are wrong under the codebook."),
+    ("3. final_primary_emotion", "Apply the same rules as the annotators: the poster's own felt state, the one "
+     "that drives the request; culture-bound only if its defining feature is in the text; none_practical for a "
+     "plain request with no emotion. Use the label table below to separate close pairs (tampo vs. sama_ng_loob, "
+     "hiya vs. konsensya, pikon vs. anger, worry vs. fear)."),
+    ("4. The other fields", "If you change the emotion, check final_expression again: it refers to the emotion "
+     "you chose (explicit only if the poster names it or a close synonym; implicit for none_practical)."),
+    ("5. final_notes", "Write a short reason for hard calls (e.g. 'withdrawal + wants to be noticed, so tampo'). "
+     "These go into the adjudication record."),
+    ("When done", "Every final_ cell except final_exclude_reason (when not excluded) and final_notes must be "
+     "filled. Save with the same name (adjudication.xlsx) and send it back. Full rules: "
+     "02-llm/codebook/codebook.md §1-§8."),
+)
 
-    Definitions come from label-schema.json and the emotion cues from the codebook, so the guide
-    cannot drift from either.
-    """
-    path = codebook_path or ROOT / schema.raw.get("codebook", "02-llm/codebook/codebook.md")
-    text = path.read_text(encoding="utf-8") if path.exists() else ""
+
+def _label_tables(schema: Schema, text: str) -> list[list[str]]:
+    """Every allowed value with its definition, from label-schema.json and the codebook."""
     cues, concept_cues = codebook_emotion_cues(text), codebook_concept_cues(text)
     emotion_examples = codebook_emotion_examples(text)
     cues["none_practical"] = "See the none_practical step above."
-    rows: list[list[str]] = [[f"# How to annotate (label schema {schema.version})"], []]
-    rows += [["# Steps"]] + [[step, "", _plain(text)] for step, text in ANNOTATION_STEPS] + [[]]
-
-    rows.append(["# Worked examples", "", "Post (invented, not from your sheet)", "Why"])
-    for number, (post, labels, why) in enumerate(WORKED_EXAMPLES, start=1):
-        rows.append([f"Example {number}", "", post, why])
-        rows += [["", field, value] for field, value in labels.items() if value]
-        rows.append([])
-
-    rows.append(["# exclude_reason", "", "Exclude when"])
+    rows: list[list[str]] = [["# exclude_reason", "", "Exclude when"]]
     rows += [[e["id"], "", e["definition"]] for e in schema.raw["exclusion_reasons"]] + [[]]
-
     rows.append(["# primary_emotion", "type", "Definition", "Use when / not to be confused with",
                  "Example (paraphrased)"])
     for e in schema.raw["emotions"]:
         kind = {"culture_bound": "culture-bound", "shared": "shared"}.get(e.get("type", ""), e.get("type", ""))
         rows.append([e["id"], kind, e["definition"], cues.get(e["id"], ""), emotion_examples.get(e["id"], "")])
     rows.append([])
-
     rows.append(["# cultural_concept", "name", "Definition", "Typical cues"])
     rows += [[c["id"], c.get("name", ""), c["definition"], concept_cues.get(c["id"], "")]
              for c in schema.raw["cultural_concepts"]] + [[]]
@@ -240,3 +250,32 @@ def annotation_guide(schema: Schema, codebook_path: Path | None = None) -> list[
         rows.append([f"# {key}", "", "Meaning"])
         rows += [[item["id"], "", item["definition"]] for item in schema.raw[key]] + [[]]
     return rows
+
+
+def _codebook_text(schema: Schema, codebook_path: Path | None) -> str:
+    path = codebook_path or ROOT / schema.raw.get("codebook", "02-llm/codebook/codebook.md")
+    return path.read_text(encoding="utf-8") if path.exists() else ""
+
+
+def annotation_guide(schema: Schema, codebook_path: Path | None = None) -> list[list[str]]:
+    """
+    The `how_to_annotate` tab: the steps of codebook §1-§7, worked examples, and every allowed value.
+
+    Definitions come from label-schema.json and the emotion cues from the codebook, so the guide
+    cannot drift from either.
+    """
+    rows: list[list[str]] = [[f"# How to annotate (label schema {schema.version})"], []]
+    rows += [["# Steps"]] + [[step, "", _plain(text)] for step, text in ANNOTATION_STEPS] + [[]]
+    rows.append(["# Worked examples", "", "Post (invented, not from your sheet)", "Why"])
+    for number, (post, labels, why) in enumerate(WORKED_EXAMPLES, start=1):
+        rows.append([f"Example {number}", "", post, why])
+        rows += [["", field, value] for field, value in labels.items() if value]
+        rows.append([])
+    return rows + _label_tables(schema, _codebook_text(schema, codebook_path))
+
+
+def adjudication_guide(schema: Schema, codebook_path: Path | None = None) -> list[list[str]]:
+    """The `how_to_annotate` tab of the adjudication sheet: adjudication steps, then the same label tables."""
+    rows: list[list[str]] = [[f"# How to adjudicate (label schema {schema.version})"], []]
+    rows += [["# Steps"]] + [[step, "", _plain(text)] for step, text in ADJUDICATION_STEPS] + [[]]
+    return rows + _label_tables(schema, _codebook_text(schema, codebook_path))

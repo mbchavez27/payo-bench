@@ -17,6 +17,7 @@ from payo_llm.schema import load_schema
 from payo_eval import load
 from payo_eval.annotation import collect, disagreements, finalize, read_decisions, adjudicate
 from payo_eval.instruments import (LABEL_FIELDS, adjudication_columns, annotation_columns, annotation_guide,
+                                   adjudication_guide,
                                    bestfit_columns,
                                    check_exclusion_reasons, post_text, prescreen_columns, rating_columns)
 from payo_eval.paths import Paths, get_paths, load_config, roster
@@ -110,8 +111,13 @@ def _adjudication_sheet(path, raw: pd.DataFrame, silver: pd.DataFrame, schema, f
     frame = _post_frame(silver, table["post_id"].tolist())
     for field in ADJ_FIELDS_TEXT:
         frame[field] = table[field].to_numpy()
+    notes = raw[raw["post_id"].isin(table["post_id"])].groupby("post_id").apply(
+        lambda g: " | ".join(f"{a}: {n or '-'}" for a, n in zip(g["annotator"], g["notes"].fillna(""), strict=True)),
+        include_groups=False)
+    frame["annotator_notes"] = frame["post_id"].map(notes).fillna("").to_numpy()
     prefill = pd.DataFrame({f"final_{f}": table[f"agreed_{f}"].to_numpy() for f in LABEL_FIELDS})
-    write_sheet(path, frame, adjudication_columns(schema), ["post"], prefill, force)
+    write_sheet(path, frame, adjudication_columns(schema), ["post", "annotator_notes"], prefill, force,
+                guide=adjudication_guide(schema))
     print(f"Wrote {path}: {len(table)} posts to adjudicate (agreed fields are prefilled).")
     return len(table)
 

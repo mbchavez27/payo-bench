@@ -94,3 +94,13 @@ def test_worked_examples_use_only_allowed_values_and_follow_the_skip_rule():
             assert set(labels) == {"exclude_flag", "exclude_reason"}
         else:
             assert {"primary_emotion", "cultural_concept", "expression", "domain", "need_type"} <= set(labels)
+
+
+def test_adjudication_guide_has_steps_and_every_label():
+    from payo_eval.instruments import ADJUDICATION_STEPS, adjudication_guide
+
+    rows = adjudication_guide(load_schema())
+    firsts = {row[0] for row in rows if row}
+    assert rows[0][0].startswith("# How to adjudicate")
+    assert {step for step, _ in ADJUDICATION_STEPS} <= firsts
+    assert load_schema().emotion_ids <= firsts and "konsensya" in firsts
