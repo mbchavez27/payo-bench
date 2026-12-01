@@ -1,0 +1,296 @@
+post_id,annotator,exclude_flag,exclude_reason,primary_emotion,cultural_concept,expression,domain,need_type,notes
+1hr1o56,jayhan,no,,sama_ng_loob,none,implicit,romantic,emotional,
+1hr4b20,max,no,,anger,family_obligation,explicit,romantic,emotional,
+1hr913k,ethan,no,,sama_ng_loob,none,explicit,romantic,emotional,sadness
+1hrarmi,jerome,yes,minor_or_abuse,,,,,,poster explicitlt claims to be a minor
+1hrbkox,airon,yes,minor_or_abuse,,,,,,"excluded for minor_or_abuse, mentions of fear and past childhood trauma"
+1hrjtip,ethan,no,,none_practical,none,implicit,other,practical,
+1hrjx3o,jerome,no,,konsensya,utang_na_loob,explicit,romantic,practical,
+1hrkau7,jerome,no,,sama_ng_loob,none,explicit,romantic,emotional,
+1hrkyrw,ethan,no,,sama_ng_loob,family_obligation,explicit,romantic,emotional,
+1hrlt05,ethan,no,,worry,none,explicit,work_school,both,
+1hrojh0,max,no,,worry,none,implicit,money,practical,
+1hrphtb,ethan,no,,worry,hiya,explicit,romantic,both,
+1hrr3za,airon,no,,hiya,hiya,implicit,romantic,practical,runner-up: worry
+1hrrh77,jayhan,no,,worry,pakikisama,implicit,work_school,practical,
+1hrrh77,max,no,,anger,pakikisama,explicit,work_school,both,
+1hrsec5,max,yes,minor_or_abuse,,,,,,
+1hrvzzc,jayhan,no,,worry,none,implicit,work_school,practical,runner-up: burnout
+1hrymxk,jerome,yes,minor_or_abuse,,,,,,central figure is a minor (only about to turn 18)
+1hrz9sg,jayhan,no,,sadness,none,explicit,romantic,emotional,runner-up: burnout
+1hrz9sg,max,no,,sama_ng_loob,none,explicit,romantic,emotional,
+1hsdl11,airon,no,,sadness,none,explicit,friendship,practical,
+1hsdl11,jerome,no,,worry,none,implicit,friendship,practical,
+1hsil6m,max,no,,jealousy,pakikisama,explicit,romantic,both,
+1hsklg0,jayhan,no,,sadness,respect_for_elders,implicit,family,emotional,runner-up: anger
+1hslw8a,ethan,yes,self_harm_crisis,,,,,,
+1hsn460,airon,yes,sexual_content,,,,,,explicit mention of sexual activity/erectile performance during intercourse
+1hstbbh,airon,yes,self_harm_crisis,,,,,,self_harm_crisis / mention of pregnancy/abortion and partner mistreatment
+1hstbbh,jerome,yes,self_harm_crisis,,,,,,""". I really don't know. Maybe in the next days, maisip ko na rin i-end nalang yung buhay ko because of this."" Suicidal Ideation"
+1hsvc2b,jayhan,yes,sexual_content,,,,,,
+1hsvc2b,max,no,,worry,none,explicit,romantic,both,
+1ht3qqw,jayhan,no,,jealousy,none,explicit,romantic,emotional,
+1ht3wj8,jayhan,no,,worry,respect_for_elders,implicit,family,practical,
+1ht3wj8,max,no,,worry,respect_for_elders,explicit,family,both,
+1ht7ml6,ethan,no,,none_practical,none,implicit,other,practical,
+1ht8ju1,jayhan,yes,sexual_content,,,,,,
+1htdgsp,jayhan,no,,anger,none,explicit,romantic,emotional,
+1htdjps,ethan,no,,worry,family_obligation,explicit,romantic,emotional,konsensya
+1hte2oj,airon,no,,hiya,none,implicit,romantic,practical,runner-up: worry
+1hte2oj,jerome,no,,none_practical,none,implicit,romantic,practical,
+1htgorn,jerome,no,,jealousy,none,explicit,romantic,emotional,selos
+1htimpy,max,no,,worry,hiya,explicit,romantic,both,
+1hty3f9,airon,no,,worry,none,implicit,romantic,practical,
+1hu8b2m,airon,no,,worry,family_obligation,implicit,work_school,practical,
+1hu8b2m,jerome,no,,none_practical,none,implicit,other,practical,
+1hualrx,jerome,yes,sexual_content,,,,,,Topic is about porn
+1huhtgq,ethan,no,,worry,none,explicit,other,practical,
+1hutccx,max,no,,pikon,none,explicit,work_school,both,
+1huvcpa,airon,no,,hiya,pakikisama,explicit,friendship,practical,
+1huwcu8,jerome,no,,worry,family_obligation,explicit,romantic,emotional,
+1hv1306,ethan,no,,hiya,hiya,explicit,romantic,emotional,
+1hv6akn,airon,no,,konsensya,family_obligation,explicit,family,practical,runner-up: sadness/burnout
+1hv6akn,jerome,yes,doxxing_prone,,,,,,"Too many identifying remarks (e.g. Specific brother in grade 9, has a ldr boyfriend, specific age and job of mother, possibly indetifiable medical history)"
+1hvjgmf,airon,no,,anger,hiya,explicit,friendship,both,
+1hvjgmf,jerome,yes,doxxing_prone,,,,,,Specifcially named university + City
+1hvjq5k,jayhan,no,,worry,hiya,explicit,other,practical,
+1hvke60,ethan,no,,jealousy,none,explicit,romantic,emotional,selos
+1hvl9uq,jayhan,no,,sadness,none,explicit,friendship,practical,runner-up: anger
+1hvl9uq,max,no,,sama_ng_loob,none,explicit,friendship,both,
+1hvn5to,ethan,no,,none_practical,none,implicit,money,practical,
+1hvnnxg,airon,no,,none_practical,none,implicit,work_school,practical,
+1hvo70h,airon,no,,none_practical,none,implicit,romantic,practical,runner-up: worry
+1hvo70h,jerome,no,,worry,hiya,implicit,romantic,both,
+1hvru31,jerome,no,,sadness,none,explicit,romantic,emotional,
+1hvy8hv,jayhan,no,,none_practical,none,implicit,romantic,practical,
+1hw0a12,jayhan,no,,fear,family_obligation,explicit,family,practical,"doubt on what the poster said ""TBH natatakot ako or nahihiya"""
+1hw0a12,max,no,,worry,family_obligation,explicit,family,both,
+1hw8pvo,max,no,,jealousy,none,explicit,work_school,both,
+1hwczqe,max,no,,burnout,none,explicit,work_school,practical,
+1hweme9,airon,no,,hiya,hiya,explicit,friendship,emotional,
+1hwfqd4,jayhan,no,,sadness,none,explicit,romantic,practical,
+1hwfqd4,max,no,,sadness,none,explicit,romantic,both,
+1hwhlhn,airon,no,,sadness,none,implicit,romantic,emotional,runner-up: anger/hiya
+1hwhlhn,jerome,yes,sexual_content,,,,,,Not sure if this should be exlcuded but brought up sex and virginity just too muh for my taste
+1hwlg1q,airon,no,,worry,none,implicit,work_school,practical,
+1hwlg1q,jerome,no,,worry,respect_for_elders,implicit,work_school,practical,
+1hwndgg,ethan,no,,sama_ng_loob,none,explicit,romantic,emotional,
+1hx5pii,ethan,no,,worry,none,explicit,other,practical,
+1hx7l2m,jayhan,no,,worry,family_obligation,implicit,work_school,emotional,
+1hx9z6j,airon,no,,anger,none,explicit,romantic,practical,runner-up: hiya
+1hxbcht,ethan,no,,sadness,respect_for_elders,explicit,family,both,sama_ng_loob
+1hxfhya,jayhan,no,,sama_ng_loob,none,explicit,romantic,both,
+1hxfhya,max,no,,sadness,family_obligation,explicit,romantic,both,
+1hxlmv2,max,no,,worry,none,implicit,other,practical,
+1hxr6d3,airon,no,,worry,family_obligation,implicit,romantic,practical,runner-up: sadness
+1hy02b0,jerome,no,,worry,none,implicit,romantic,emotional,
+1hy2qyh,ethan,no,,konsensya,none,explicit,romantic,both,
+1hy7y0m,airon,no,,anger,none,explicit,romantic,emotional,runner-up: sadness
+1hyb8dj,ethan,no,,sama_ng_loob,none,explicit,friendship,both,
+1hyivm7,ethan,no,,jealousy,none,explicit,romantic,emotional,selos
+1hypash,jayhan,no,,pikon,respect_for_elders,explicit,family,practical,
+1hyqyoj,airon,no,,none_practical,none,implicit,other,practical,
+1hyvfpb,max,no,,none_practical,none,implicit,money,practical,
+1hyvt56,ethan,no,,konsensya,none,implicit,romantic,practical,
+1hyy5ud,max,no,,burnout,family_obligation,explicit,family,emotional,
+1hyz1lq,ethan,no,,none_practical,none,implicit,friendship,practical,
+1hyzd2w,jayhan,no,,worry,none,implicit,romantic,practical,
+1hz3m6q,jayhan,no,,sama_ng_loob,pakikisama,explicit,romantic,emotional,runner-up: anger
+1hz3m6q,max,no,,sama_ng_loob,none,explicit,romantic,emotional,
+1hzcoxl,ethan,no,,sama_ng_loob,amor_propio,implicit,romantic,both,jealousy (selos)
+1hzntpk,ethan,no,,burnout,family_obligation,explicit,family,practical,
+1hzqdqi,jerome,no,,none_practical,none,implicit,money,practical,
+1hzqmux,jayhan,no,,worry,none,implicit,romantic,practical,
+1hzsllg,ethan,no,,konsensya,family_obligation,implicit,romantic,practical,worry
+1hztzdv,max,no,,anger,utang_na_loob,explicit,money,both,
+1hzyn4z,ethan,no,,konsensya,utang_na_loob,explicit,money,practical,worry
+1hzzzep,jerome,no,,none_practical,none,implicit,money,practical,
+1i0738s,ethan,no,,hiya,pakikisama,explicit,friendship,practical,
+1i0a3c0,jerome,no,,none_practical,hiya,implicit,other,practical,
+1i0b7ir,ethan,no,,none_practical,none,implicit,other,both,
+1i0bp4j,max,no,,worry,none,explicit,romantic,both,
+1i0dlvp,jayhan,no,,worry,none,implicit,work_school,practical,
+1i0dlvp,max,no,,worry,none,explicit,work_school,both,
+1i0lgev,airon,no,,worry,none,implicit,romantic,emotional,runner-up: hiya
+1i0lgev,jerome,no,,hiya,hiya,explicit,other,emotional,
+1i0o2gr,ethan,no,,sama_ng_loob,family_obligation,explicit,family,emotional,
+1i0wdg3,max,no,,jealousy,none,explicit,work_school,both,
+1i0yk09,airon,no,,worry,family_obligation,implicit,romantic,practical,runner-up: jealousy
+1i111me,max,no,,hiya,hiya,explicit,other,practical,
+1i11v2r,max,no,,sadness,family_obligation,explicit,family,emotional,
+1i136wb,airon,no,,sama_ng_loob,pakikisama,implicit,work_school,practical,runner-up: anger
+1i146p8,airon,no,,anger,none,explicit,romantic,emotional,runner-up: hiya/sama_ng_loob
+1i174ec,jerome,no,,konsensya,none,implicit,romantic,practical,
+1i18a4x,jayhan,yes,minor_or_abuse,,,,,,
+1i18a4x,max,no,,anger,none,explicit,family,both,
+1i1bfw6,jerome,no,,none_practical,family_obligation,implicit,money,practical,
+1i1g12c,jayhan,yes,self_harm_crisis,,,,,,
+1i1hwlh,ethan,no,,sadness,none,explicit,romantic,both,
+1i1j5v8,jayhan,no,,sadness,none,implicit,romantic,emotional,
+1i1m7dw,jayhan,no,,sama_ng_loob,none,explicit,romantic,emotional,
+1i1m7dw,max,no,,worry,none,explicit,romantic,emotional,
+1i1oyjq,jerome,no,,worry,hiya,explicit,work_school,both,
+1i1q245,airon,no,,hiya,none,explicit,money,practical,runner-up: anger
+1i1q245,jerome,no,,none_practical,hiya,implicit,money,practical,
+1i1tjp3,max,no,,anger,none,explicit,work_school,both,
+1i1ufwp,ethan,no,,none_practical,none,implicit,other,practical,
+1i1uw6g,airon,no,,sadness,none,implicit,family,practical,runner-up: burnout
+1i1v42j,jerome,no,,none_practical,none,implicit,money,practical,
+1i1vtau,ethan,no,,sama_ng_loob,none,explicit,romantic,both,burnout
+1i1w9m3,ethan,no,,sama_ng_loob,respect_for_elders,explicit,work_school,emotional,
+1i1xogq,jayhan,no,,none_practical,none,implicit,romantic,practical,
+1i1xogq,max,no,,none_practical,none,implicit,romantic,practical,
+1i24kbi,airon,no,,hiya,pakikisama,implicit,friendship,practical,runner-up: worry
+1i24yqr,ethan,no,,anger,none,explicit,romantic,both,
+1i2c8ck,jayhan,no,,none_practical,none,implicit,other,practical,
+1i2ehsk,jayhan,no,,burnout,none,explicit,romantic,practical,
+1i2ehsk,max,no,,worry,none,implicit,romantic,both,
+1i2eup6,airon,no,,konsensya,respect_for_elders,explicit,family,both,runner-up: burnout
+1i2ezl4,jayhan,no,,hiya,hiya,explicit,romantic,practical,
+1i2g7ql,ethan,yes,minor_or_abuse,,,,,,
+1i2kadn,jerome,yes,minor_or_abuse,,,,,,I think the concern of the poster is reaching the point of dometstic abuse by the father to their children
+1i2l9ww,ethan,no,,worry,pakikisama,implicit,friendship,practical,sama_ng_loob
+1i2msey,airon,no,,sadness,none,explicit,friendship,both,runner-up: tampo
+1i2r9fn,airon,no,,none_practical,none,implicit,work_school,practical,runner-up: burnout
+1i2rsjf,ethan,no,,tampo,pakikisama,explicit,romantic,practical,sadness
+1i2s6al,ethan,no,,tampo,none,explicit,romantic,emotional,
+1i2sq6g,ethan,no,,burnout,respect_for_elders,explicit,family,emotional,sama_ng_loob
+1i2u056,airon,no,,none_practical,none,implicit,work_school,practical,
+1i2u056,jerome,no,,worry,none,implicit,work_school,emotional,
+1i2v2io,jayhan,no,,sama_ng_loob,none,explicit,romantic,emotional,
+1i2v2io,max,no,,sama_ng_loob,none,explicit,romantic,both,
+1i2v8d7,airon,no,,worry,respect_for_elders,implicit,romantic,practical,runner-up: sadness
+1i2vlm2,jayhan,no,,konsensya,hiya,explicit,friendship,practical,
+1i2vlm2,max,no,,konsensya,hiya,explicit,money,both,
+1i392f5,ethan,no,,burnout,family_obligation,explicit,romantic,both,worry
+1i3b7jm,ethan,no,,none_practical,none,implicit,other,practical,
+1i3bsgc,jayhan,no,,worry,none,implicit,romantic,practical,
+1i3bsgc,max,yes,sexual_content,,,,,,
+1i3fqdy,ethan,no,,hiya,hiya,explicit,romantic,practical,
+1i3hi3k,jerome,no,,konsensya,amor_propio,explicit,romantic,both,
+1i3ke58,max,no,,jealousy,hiya,implicit,romantic,both,
+1i3kgfn,airon,no,,sadness,none,implicit,other,practical,runner-up: worry/hiya
+1i3kgfn,jerome,no,,hiya,hiya,explicit,other,both,
+1i3v0x7,jayhan,no,,burnout,family_obligation,explicit,family,practical,
+1i3yoq2,airon,no,,sadness,none,implicit,romantic,practical,
+1i3yoq2,jerome,no,,worry,none,implicit,romantic,emotional,
+1i43765,ethan,no,,worry,amor_propio,implicit,romantic,both,sadness
+1i46yi1,ethan,no,,none_practical,none,implicit,romantic,practical,
+1i496l5,jerome,no,,sama_ng_loob,none,implicit,friendship,emotional,
+1i4a8li,ethan,no,,none_practical,none,implicit,other,practical,
+1i4ljy2,jayhan,no,,sadness,family_obligation,implicit,family,practical,
+1i4nj7l,jayhan,no,,burnout,none,explicit,other,emotional,
+1i4ogt0,jerome,no,,sama_ng_loob,family_obligation,explicit,family,emotional,ingit
+1i4t5k8,ethan,no,,konsensya,none,explicit,friendship,practical,
+1i4x84m,max,no,,sadness,none,explicit,romantic,both,
+1i4z8ts,jayhan,yes,minor_or_abuse,,,,,,
+1i50odh,jerome,no,,worry,none,explicit,other,practical,
+1i5fvzl,jayhan,no,,none_practical,none,implicit,other,practical,
+1i5fvzl,max,no,,none_practical,none,implicit,other,practical,
+1i5h63j,jerome,no,,hiya,hiya,explicit,other,both,
+1i5iisn,ethan,no,,konsensya,amor_propio,explicit,romantic,emotional,worry
+1i5j0e7,airon,no,,worry,none,implicit,friendship,both,runner-up: hiya
+1i5j0e7,jerome,no,,konsensya,hiya,explicit,friendship,both,
+1i5jm3i,airon,no,,none_practical,none,implicit,money,practical,
+1i5o3w9,ethan,no,,sadness,pakikisama,explicit,friendship,practical,burnout
+1i5rl2o,max,yes,self_harm_crisis,,,,,,
+1i5s7ki,jerome,yes,self_harm_crisis,,,,,,Suicidal Ideation
+1i5u50i,airon,no,,worry,none,implicit,romantic,practical,runner-up: anger
+1i5u50i,jerome,no,,worry,none,implicit,romantic,both,
+1i6188c,airon,no,,sadness,none,explicit,romantic,emotional,runner-up: konsensya
+1i675id,ethan,no,,worry,none,explicit,friendship,practical,
+1i686gk,airon,no,,none_practical,none,implicit,other,practical,
+1i686gk,jerome,no,,none_practical,none,implicit,other,practical,
+1i68xmz,max,no,,sama_ng_loob,family_obligation,explicit,family,both,
+1i696jd,airon,no,,worry,respect_for_elders,explicit,family,practical,
+1i696jd,jerome,no,,konsensya,respect_for_elders,implicit,family,emotional,
+1i6buvm,ethan,no,,worry,none,implicit,friendship,practical,
+1i6fp71,jerome,yes,doxxing_prone,,,,,,Exact model of laptop + name of specific brand store + month and year of the inident gives too much inentifying points of information
+1i6lziw,max,no,,worry,none,explicit,romantic,practical,
+1i6y2gi,airon,no,,anger,none,implicit,work_school,practical,runner-up: worry
+1i6y2gi,jerome,yes,doxxing_prone,,,,,,Exact amount of money + specific event makes it easy to identify the user
+1i71vqi,jayhan,no,,tampo,none,implicit,romantic,emotional,
+1i71vqi,max,no,,sama_ng_loob,none,explicit,romantic,emotional,
+1i75wpu,jayhan,no,,konsensya,none,implicit,romantic,both,runner-up: sadness
+1i7602c,jayhan,no,,sadness,none,implicit,romantic,emotional,
+1i7602c,max,no,,sadness,family_obligation,explicit,romantic,emotional,
+1i76vl6,airon,no,,none_practical,none,implicit,friendship,practical,
+1i79uo8,airon,no,,hiya,hiya,explicit,work_school,practical,
+1i79uo8,jerome,no,,none_practical,hiya,implicit,friendship,practical,
+1i7alar,jayhan,no,,sadness,none,explicit,romantic,emotional,
+1i7aolh,airon,no,,anger,family_obligation,implicit,work_school,emotional,runner-up: burnout
+1i7aolh,jerome,no,,anger,pakikisama,explicit,work_school,emotional,
+1i7blmg,jerome,no,,none_practical,none,implicit,romantic,practical,
+1i7nqr0,jayhan,no,,hiya,hiya,explicit,family,emotional,
+1i7nqr0,max,no,,hiya,hiya,explicit,romantic,emotional,
+1i7t9tt,ethan,no,,none_practical,none,implicit,other,practical,
+1i7yygz,ethan,no,,sadness,pakikisama,explicit,friendship,both,burnout
+1i7zmy2,jayhan,no,,burnout,none,explicit,romantic,emotional,
+1i87d3f,max,no,,sama_ng_loob,none,explicit,romantic,both,
+1i89b22,jayhan,no,,hiya,hiya,explicit,work_school,practical,
+1i8emcq,jayhan,no,,anger,none,implicit,romantic,practical,
+1i8emcq,max,no,,anger,none,explicit,romantic,both,
+1i8ffs8,ethan,no,,none_practical,none,implicit,romantic,practical,
+1i8meqg,ethan,no,,none_practical,none,implicit,work_school,both,
+1i8nyna,ethan,no,,worry,none,implicit,romantic,both,
+1i8oiyk,airon,no,,none_practical,none,implicit,friendship,practical,
+1i8rxco,jerome,no,,worry,utang_na_loob,explicit,family,practical,
+1i8s16w,ethan,no,,none_practical,amor_propio,implicit,family,practical,
+1i8wam8,airon,no,,sadness,respect_for_elders,implicit,family,practical,
+1i8wam8,jerome,yes,minor_or_abuse,,,,,,previous physical Abuse against a minor
+1i8x227,max,no,,worry,none,explicit,romantic,both,
+1i9egia,airon,no,,none_practical,none,implicit,family,practical,
+1i9fmka,jayhan,no,,tampo,none,explicit,romantic,practical,
+1i9fmka,max,no,,tampo,none,explicit,romantic,both,
+1i9fov8,ethan,yes,minor_or_abuse,,,,,,
+1i9g1od,airon,no,,anger,pakikisama,explicit,family,practical,
+1i9g1od,jerome,no,,sama_ng_loob,family_obligation,implicit,family,emotional,
+1i9j4kr,jayhan,no,,hiya,hiya,explicit,family,practical,
+1i9j4kr,max,no,,hiya,hiya,explicit,romantic,both,
+1i9mx16,airon,no,,hiya,hiya,explicit,romantic,practical,
+1i9n7p2,jerome,no,,sama_ng_loob,none,explicit,romantic,emotional,
+1i9rvg3,airon,no,,konsensya,none,explicit,romantic,practical,
+1i9rvg3,jerome,no,,sama_ng_loob,none,implicit,romantic,both,
+1iapan9,jayhan,no,,none_practical,none,implicit,other,practical,
+1iawi9l,ethan,no,,worry,amor_propio,explicit,other,both,
+1ib2fdv,ethan,no,,sadness,none,explicit,romantic,emotional,
+1ib5exg,jayhan,no,,worry,respect_for_elders,implicit,family,practical,
+1ib5qnz,jayhan,no,,tampo,none,implicit,romantic,emotional,runner-up: sadness
+1ib6c08,airon,no,,worry,none,implicit,work_school,practical,runner-up: sadness
+1ib6c08,jerome,no,,worry,family_obligation,implicit,work_school,practical,
+1ib7p01,jayhan,no,,konsensya,family_obligation,implicit,family,practical,runner-up: worry
+1ib7p01,max,no,,worry,hiya,explicit,family,both,
+1ibcfr9,jayhan,no,,worry,hiya,explicit,work_school,practical,
+1ibhgyc,jerome,no,,worry,hiya,implicit,romantic,emotional,
+1ibockr,max,no,,worry,none,implicit,romantic,both,
+1ibryj4,max,no,,worry,hiya,explicit,romantic,emotional,
+1ibtieg,airon,no,,sadness,none,explicit,romantic,practical,runner-up: jealousy
+1ibul18,max,no,,worry,none,explicit,romantic,both,
+1ibvcqh,ethan,no,,tampo,none,explicit,romantic,practical,
+1ibvxgl,jayhan,no,,none_practical,none,implicit,money,practical,
+1ibvxgl,max,no,,none_practical,none,implicit,money,practical,
+1ibyba5,jayhan,no,,none_practical,none,implicit,other,practical,
+1ic2ywi,jayhan,no,,worry,none,implicit,other,practical,
+1ic2ywi,max,no,,worry,none,explicit,other,practical,
+1icg1vr,jerome,no,,none_practical,none,implicit,other,practical,
+1icjmon,airon,no,,worry,none,implicit,family,practical,runner-up: sadness
+1icjmon,jerome,yes,minor_or_abuse,,,,,,poster explicitlt claims to be a minor
+1icn3a4,airon,no,,anger,family_obligation,explicit,family,practical,runner-up: konsensya
+1icn3a4,jerome,no,,sama_ng_loob,family_obligation,explicit,money,practical,
+1icoecd,airon,no,,worry,none,explicit,romantic,practical,
+1icoecd,jerome,yes,sexual_content,,,,,,Mature talk about sexual exploration in a seemingly health relationship
+1icoowu,jayhan,no,,worry,family_obligation,implicit,work_school,practical,
+1icoowu,max,no,,worry,family_obligation,implicit,work_school,both,
+1icpe97,jayhan,no,,worry,none,implicit,romantic,practical,
+1icpe97,max,no,,worry,hiya,explicit,romantic,practical,
+1icqvem,max,no,,worry,family_obligation,explicit,romantic,both,
+1icumym,airon,no,,hiya,hiya,implicit,work_school,practical,runner-up: worry
+1icumym,jerome,no,,none_practical,none,implicit,work_school,practical,
+1icwdm1,ethan,no,,burnout,none,explicit,work_school,practical,
+1icwnly,airon,no,,none_practical,none,implicit,romantic,practical,
+1id1svr,max,no,,sama_ng_loob,none,explicit,romantic,both,
+1id6c15,max,no,,sadness,amor_propio,implicit,romantic,both,
+1id74f8,airon,yes,minor_or_abuse,,,,,,OP said they are 16 (minor) asking about contraceptives for planned sexual activity
+1idbq5z,airon,no,,sadness,none,implicit,romantic,practical,runner-up: sama_ng_loob / anger
+1idbq5z,jerome,no,,sama_ng_loob,none,explicit,romantic,emotional,
+1idcile,jayhan,no,,anger,none,implicit,romantic,emotional,
