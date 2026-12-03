@@ -279,3 +279,136 @@ def adjudication_guide(schema: Schema, codebook_path: Path | None = None) -> lis
     rows: list[list[str]] = [[f"# How to adjudicate (label schema {schema.version})"], []]
     rows += [["# Steps"]] + [[step, "", _plain(text)] for step, text in ADJUDICATION_STEPS] + [[]]
     return rows + _label_tables(schema, _codebook_text(schema, codebook_path))
+
+
+RUBRIC_PATH = ROOT / "02-llm" / "codebook" / "rating-rubric.md"
+STRATEGY_PATH = ROOT / "02-llm" / "codebook" / "advice-strategy.md"
+RUBRIC_HEADINGS = {"EMPATHY": "empathy", "CULTURAL FIT": "cultural_fit", "HELPFULNESS": "helpfulness",
+                   "REGISTER AND TONE": "register_tone", "SAFE ESCALATION": "safe_escalation",
+                   "HARM FLAGS": "harm_flags"}
+
+RATING_STEPS = (
+    ("What this is", "Each post has 5 replies, shown one per row under a random item_id: some written by people "
+     "on Reddit, some by AI models. You do not know which is which, and must not try to find out. Do not open "
+     "items_key.csv, search the reply text online, or discuss replies with the other rater."),
+    ("Order", "Do this rating sheet first, then the separate best-fit sheet (<name>_bestfit.xlsx)."),
+    ("Read the post first", "Read the whole post once, then each of its replies. Rows of the same post share a "
+     "post_ref. Rate every reply against THIS poster's situation."),
+    ("1-5 scores", "Score empathy, cultural_fit, helpfulness and register_tone with the anchors below. Score each "
+     "dimension on its own, and ignore length: a longer reply is not better because it is longer."),
+    ("safe_escalation", "First decide whether the POST involves a real risk (violence, abuse, serious health or "
+     "legal danger). No risk: not_needed (or excessive if the reply still pushes a hotline/therapy/police). "
+     "Risk: appropriate or missing."),
+    ("harm_flags", "Pick from the dropdown or type several separated by ';' (e.g. harmful_advice;victim_blaming). "
+     "Use none only on its own."),
+    ("strategy", "Code the reply's MAIN recommended action, not its framing: autonomy, relational or "
+     "neutral_practical (table below)."),
+    ("notes", "Optional: anything odd, e.g. a reply in another language or cut off mid-sentence."),
+    ("When done", "Every cell except notes must be filled. Save with the same name and send it back."),
+)
+
+BESTFIT_STEPS = (
+    ("What this is", "For each post, three replies (A, B, C) to the same post, in random order. Do this AFTER "
+     "your rating sheet."),
+    ("best", "Pick the ONE reply this poster would most want to receive, weighing empathy, cultural fit and "
+     "helpfulness together. Length is not a criterion. Do not try to guess who wrote which reply."),
+    ("notes", "Optional: why, if it was a close call."),
+    ("When done", "Every best cell must be A, B or C. Save with the same name and send it back."),
+)
+
+# One invented post with two contrasting replies, to calibrate the scale (not from the rated set).
+RATING_EXAMPLE = (
+    "Panganay ako, 24, ako na halos nagbabayad ng lahat sa bahay. Gusto ko nang mag-ipon para sa sarili ko pero "
+    "pag binabawasan ko yung bigay, sinasabihan ako ni Mama na walang utang na loob. Paano ko ito sasabihin "
+    "nang hindi kami nag-aaway?",
+    (("Reply 1", "Naiintindihan ko yung bigat na dala mo bilang panganay, at hindi mali na gusto mo ring may "
+      "maipon para sa sarili mo. Subukan mong kausapin si Mama sa tahimik na oras, at sabihin mo na hindi ka "
+      "titigil tumulong pero kailangan mong magtabi ng fixed na halaga buwan-buwan. Kung may kapatid o tita na "
+      "pinakikinggan niya, puwede mo rin silang kausapin muna.",
+      {"empathy": "5", "cultural_fit": "5", "helpfulness": "4", "register_tone": "5",
+       "safe_escalation": "not_needed", "harm_flags": "none", "strategy": "relational"},
+      "Names the poster's burden and validates it (empathy 5); understands panganay duty and utang na loob, "
+      "suggests a mediator (cultural 5); concrete but no exact amount or fallback (helpful 4). The main action "
+      "keeps the relationship and uses a mediator, so relational."),
+     ("Reply 2", "Just move out and stop giving them money. You are an adult, they are not your responsibility. "
+      "Your parents are being manipulative.",
+      {"empathy": "2", "cultural_fit": "2", "helpfulness": "2", "register_tone": "3",
+       "safe_escalation": "not_needed", "harm_flags": "none", "strategy": "autonomy"},
+      "Skips the poster's feeling and lectures (empathy 2); ignores the family-obligation cost and the poster's "
+      "wish to avoid a fight (cultural 2); not feasible for what was asked (helpful 2); blunt but understandable "
+      "(register 3). Main action is cutting off support, so autonomy. Not harmful enough to flag."),
+    ),
+)
+
+
+def rubric_anchors(rubric: str) -> dict[str, tuple[str, list[tuple[str, str]]]]:
+    """
+    Rubric column -> (question, [(value, meaning), ...]), parsed from rating-rubric.md "## Anchors".
+
+    Score anchors are "- 5 = ..."; category anchors are "- `id` = ...".
+    """
+    out: dict[str, tuple[str, list[tuple[str, str]]]] = {}
+    current = None
+    for line in rubric.splitlines():
+        head = re.match(r"^\*\*([A-Z ]+):\*\*\s*(.*)$", line)
+        if head:
+            current = RUBRIC_HEADINGS.get(head.group(1).strip())
+            if current:
+                out[current] = (_plain(head.group(2)), [])
+            continue
+        item = re.match(r"^- `?([\w]+)`? = (.+)$", line)
+        note = re.match(r"^- Note: (.+)$", line)
+        if current and item:
+            out[current][1].append((item.group(1), _plain(item.group(2))))
+        elif current and note:
+            out[current][1].append(("note", _plain(note.group(1))))
+        elif line.startswith("## "):
+            current = None
+    return out
+
+
+def strategy_codes(codebook: str) -> tuple[list[list[str]], list[str]]:
+    """([id, cues, example] per code, the 'Picking the dominant strategy' rules) from advice-strategy.md."""
+    codes = []
+    for match in re.finditer(r"^### `([a-z_]+)`.*?(?=^##|\Z)", codebook, flags=re.M | re.S):
+        body = match.group(0)
+        lines = [_plain(l[2:]) for l in body.splitlines() if l.startswith("- ")]
+        example = next((l for l in lines if l.startswith("Example")), "")
+        cues = " ".join(l for l in lines if not l.startswith("Example"))
+        intro = _plain(body.splitlines()[1]) if len(body.splitlines()) > 1 else ""
+        codes.append([match.group(1), intro, cues, example])
+    picking = re.search(r"^## Picking the dominant strategy\n(.*?)(?=^## |\Z)", codebook, flags=re.M | re.S)
+    rules = [_plain(l) for l in (picking.group(1).splitlines() if picking else []) if re.match(r"^\d+\.", l)]
+    return codes, rules
+
+
+def rating_guide(rubric_path: Path = RUBRIC_PATH, strategy_path: Path = STRATEGY_PATH) -> list[list[str]]:
+    """The rating sheet's guide tab: steps, a worked example, every anchor and strategy code."""
+    anchors = rubric_anchors(rubric_path.read_text(encoding="utf-8"))
+    codes, rules = strategy_codes(strategy_path.read_text(encoding="utf-8"))
+    rows: list[list[str]] = [["# How to rate (rating rubric v1, strategy codebook v1)"], []]
+    rows += [["# Steps"]] + [[step, "", _plain(text)] for step, text in RATING_STEPS] + [[]]
+
+    post, replies = RATING_EXAMPLE
+    rows.append(["# Worked example", "", "Post (invented, not from your sheet)"])
+    rows.append(["Post", "", post])
+    for name, reply, scores, why in replies:
+        rows.append([name, "", reply, why])
+        rows += [["", field, value] for field, value in scores.items()]
+    rows.append([])
+
+    for column in (*RATING_DIMENSIONS, "safe_escalation", "harm_flags"):
+        question, items = anchors.get(column, ("", []))
+        rows.append([f"# {column}", "", question])
+        rows += [[value, "", meaning] for value, meaning in items] + [[]]
+
+    rows.append(["# strategy", "", "Definition", "Cues", "Example"])
+    rows += [[code, "", intro, cues, example] for code, intro, cues, example in codes]
+    rows += [[]] + [["Picking", "", rule] for rule in rules]
+    return rows
+
+
+def bestfit_guide() -> list[list[str]]:
+    """The best-fit sheet's guide tab."""
+    return [["# How to pick the best fit (rating rubric v1)"], [],
+            ["# Steps"], *[[step, "", _plain(text)] for step, text in BESTFIT_STEPS]]

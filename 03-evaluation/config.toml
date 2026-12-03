@@ -8,7 +8,7 @@ seed = 42
 # Short ids for the team, used as sheet file names and in the `annotator` / `rater` columns.
 # First-name ids only: this file is in a public repo.
 annotators = ["max", "airon", "jayhan", "jerome", "ethan"]
-raters = ["max", "airon", "jayhan", "jerome", "ethan"]
+raters = ["max", "airon"]  # v1.13: two raters (time); all five annotated
 adjudicator = "ethan"  # fixed; never given a double-annotated post, so never one of a disagreeing pair
 screener = "max"       # does the pre-screen (codebook §0)
 

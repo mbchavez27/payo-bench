@@ -17,7 +17,7 @@ from payo_llm.schema import load_schema
 from payo_eval import load
 from payo_eval.annotation import collect, disagreements, finalize, read_decisions, adjudicate
 from payo_eval.instruments import (LABEL_FIELDS, adjudication_columns, annotation_columns, annotation_guide,
-                                   adjudication_guide,
+                                   adjudication_guide, bestfit_guide, rating_guide,
                                    bestfit_columns,
                                    check_exclusion_reasons, post_text, prescreen_columns, rating_columns)
 from payo_eval.paths import Paths, get_paths, load_config, roster
@@ -354,11 +354,13 @@ def rating_sheets(force: bool = False) -> None:
     _write_csv(key, paths.items_key)
     _write_csv(bf_key, paths.bestfit_key)
     posts = post_text(silver.loc[rated["post_id"]])
+    guide = rating_guide()
     for rater in sorted(plan["rater"].unique()):
         frame, best = rater_frames(rater, plan.rename(columns={"rater": "person"}), key, texts, posts, bf_key)
-        write_sheet(paths.sheet("rating", rater), frame, rating_columns(schema), ["post", "reply"], overwrite=force)
+        write_sheet(paths.sheet("rating", rater), frame, rating_columns(schema), ["post", "reply"], overwrite=force,
+                    guide=guide)
         write_sheet(paths.sheet("rating", f"{rater}_bestfit"), best, bestfit_columns(),
-                    ["post", "reply_A", "reply_B", "reply_C"], overwrite=force)
+                    ["post", "reply_A", "reply_B", "reply_C"], overwrite=force, guide=bestfit_guide())
     conflicts = int(plan["conflict"].sum())
     print(f"Rated set: {len(rated)} posts, {len(key)} items; {int((plan['slot'] == 2).sum())} posts double-rated; "
           f"{conflicts} assignments where a rater had annotated the post (roster too small to avoid).\n"

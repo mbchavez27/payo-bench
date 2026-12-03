@@ -104,3 +104,23 @@ def test_adjudication_guide_has_steps_and_every_label():
     assert rows[0][0].startswith("# How to adjudicate")
     assert {step for step, _ in ADJUDICATION_STEPS} <= firsts
     assert load_schema().emotion_ids <= firsts and "konsensya" in firsts
+
+
+def test_rating_guide_covers_every_rating_value_and_the_example_is_valid():
+    from payo_eval.instruments import RATING_EXAMPLE, bestfit_guide, rating_columns, rating_guide
+
+    rows = rating_guide()
+    firsts = [row[0] for row in rows if row]
+    columns = {c.name: c for c in rating_columns(load_schema())}
+    for name in ("empathy", "cultural_fit", "helpfulness", "register_tone", "safe_escalation", "harm_flags", "strategy"):
+        assert f"# {name}" in firsts, name
+    for value in (*columns["safe_escalation"].choices, *columns["harm_flags"].choices, *columns["strategy"].choices):
+        assert value in firsts, value
+    assert firsts.count("5") == 4 and firsts.count("1") == 4  # every 1-5 dimension has its anchors
+    assert any(row and row[0] == "note" for row in rows)  # the cultural-fit note
+    for _, _, scores, why in RATING_EXAMPLE[1]:
+        assert why and set(scores) == set(columns) - {"notes"}
+        for field, value in scores.items():
+            column = columns[field]
+            assert value in column.choices if column.choices else column.int_range[0] <= int(value) <= column.int_range[1]
+    assert bestfit_guide()[0][0].startswith("# How to pick")
