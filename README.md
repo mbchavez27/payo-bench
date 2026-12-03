@@ -114,3 +114,7 @@ Data files are not in git. Each layer has a committed `MANIFEST.json` (sha256 + 
 ## License and citation
 
 Code: MIT ([`LICENSE`](LICENSE)). Dataset: CC BY-NC 4.0, non-commercial research, gated (see the dataset card). Cite with [`CITATION.cff`](CITATION.cff).
+
+For double-blind review, `uv run python anonymize_for_review.py` writes `release/payo-bench-anonymous.zip`: the
+committed tree with team ids pseudonymized (a1–a5, same order, so results reproduce unchanged), author names,
+GitHub owner and local paths removed. It stops without writing the zip if any name is left.
