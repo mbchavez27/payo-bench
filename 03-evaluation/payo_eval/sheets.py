@@ -150,9 +150,19 @@ def read_sheet(path: Path) -> pd.DataFrame:
     book.close()
     if not rows:
         return pd.DataFrame()
-    header = [str(h) for h in rows[0]]
-    body = [["" if v is None else _cell_text(v) for v in row] for row in rows[1:]
-            if any(v not in (None, "") for v in row)]
+    head = list(rows[0])
+    while head and head[-1] in (None, ""):  # formatting can stretch the sheet past the last real column
+        head.pop()
+    header, width = [str(h) for h in head], len(head)
+    body = []
+    for number, row in enumerate(rows[1:], start=2):
+        extra = [v for v in row[width:] if v not in (None, "")]
+        if extra:
+            raise SystemExit(f"{path.name}, row {number}: values past the last column ({extra[:3]}); "
+                             "move them into the right column")
+        cells = [*row[:width], *[None] * (width - len(row))]
+        if any(v not in (None, "") for v in cells):
+            body.append(["" if v is None else _cell_text(v) for v in cells])
     return pd.DataFrame(body, columns=header)
 
 
