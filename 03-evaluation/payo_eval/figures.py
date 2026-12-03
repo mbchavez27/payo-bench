@@ -62,16 +62,16 @@ def _point_range(ax, y: float, est: float, low: float, high: float, source: str,
 def recognition_accuracy(metrics: pd.DataFrame, baseline: float, human_agreement: float) -> plt.Figure:
     """Fig. 1: accuracy with post-bootstrap 95% CIs, overall and by subgroup, both models."""
     rows = [("all", "all", "Overall"), ("emotion_type", "culture_bound", "Culture-bound"),
-            ("emotion_type", "shared", "Shared"), ("emotion_type", "none", "No emotion (practical)"),
+            ("emotion_type", "shared", "Shared"), ("emotion_type", "none", "None/practical"),
             ("expression", "explicit", "Explicit"), ("expression", "implicit", "Implicit")]
-    fig, ax = plt.subplots(figsize=(SINGLE, 2.7))
+    fig, ax = plt.subplots(figsize=(SINGLE - 1.05, 2.7))  # + tick labels = one column
     ylabels = []
     for i, (by, level, name) in enumerate(rows):
         part = metrics[(metrics["by"] == by) & (metrics["level"] == level)]
         if part.empty:
             continue
         n = int(part["n"].iloc[0])
-        ylabels.append((i, f"{name} (n={n})"))
+        ylabels.append((i, f"{name} ({n})"))
         for model, offset in (("gemma", -0.14), ("sealion", 0.14)):
             r = part[part["model"] == model]
             if not r.empty:
@@ -86,7 +86,7 @@ def recognition_accuracy(metrics: pd.DataFrame, baseline: float, human_agreement
     ax.set_ylim(len(rows) - 0.4, -1.45)
     ax.set_xlim(-0.02, 1)
     ax.xaxis.set_major_formatter(mpl.ticker.PercentFormatter(1, decimals=0))
-    ax.set_xlabel("Accuracy against gold labels (95% CI)")
+    ax.set_xlabel("Accuracy (95% CI); n posts in brackets")
     for y in (0.5, 3.5):
         ax.axhline(y, color=GRID, lw=0.6)
     _grid(ax)
@@ -94,34 +94,46 @@ def recognition_accuracy(metrics: pd.DataFrame, baseline: float, human_agreement
     return fig
 
 
-def confusion(tables: dict[str, pd.DataFrame]) -> plt.Figure:
-    """Fig. 2: row-normalised confusion matrices (share of each gold label), counts in the cells."""
-    fig, axes = plt.subplots(1, len(tables), figsize=(DOUBLE, 3.1), constrained_layout=True)
+def confusion(tables: dict[str, pd.DataFrame], column: bool = False) -> plt.Figure:
+    """
+    Fig. 2: row-normalised confusion matrices (share of each gold label), counts in the cells.
+
+    column=True stacks the models vertically for a single column of a two-column paper.
+    """
+    shape, size = ((len(tables), 1), (SINGLE, 5.0)) if column else ((1, len(tables)), (DOUBLE, 3.1))
+    fig, axes = plt.subplots(*shape, figsize=size, constrained_layout=True)
     cmap = mpl.colors.LinearSegmentedColormap.from_list("blues", SEQ_BLUES)
     image = None
-    for ax, (model, table) in zip(np.atleast_1d(axes), tables.items(), strict=True):
+    invalid = any("(invalid)" in t.columns for t in tables.values())
+    for i, (ax, (model, table)) in enumerate(zip(np.atleast_1d(axes), tables.items(), strict=True)):
         rows = [e for e in EMOTION_ORDER if e in table.index]
-        cols = [e for e in EMOTION_ORDER if e in rows] + (["(invalid)"] if "(invalid)" in table.columns else [])
+        cols = [e for e in EMOTION_ORDER if e in rows] + (["(invalid)"] if invalid else [])
         counts = table.reindex(index=rows, columns=cols, fill_value=0).to_numpy(dtype=float)
         share = counts / np.maximum(counts.sum(axis=1, keepdims=True), 1)
         image = ax.imshow(share, cmap=cmap, vmin=0, vmax=1, aspect="auto")
         for (r, c), n in np.ndenumerate(counts):
             if n:
-                ax.text(c, r, f"{int(n)}", ha="center", va="center", fontsize=6.5,
+                ax.text(c, r, f"{int(n)}", ha="center", va="center", fontsize=6 if column else 6.5,
                         color="white" if share[r, c] > 0.5 else INK)
         for r, c in enumerate(rows):  # outline the diagonal (correct answers)
             ax.add_patch(mpl.patches.Rectangle((r - 0.5, r - 0.5), 1, 1, fill=False, ec=INK, lw=0.6))
-        ax.set_xticks(range(len(cols)), [EMOTION_LABEL.get(c, c) for c in cols], rotation=45, ha="right")
+        last = not column or i == len(tables) - 1
+        ax.set_xticks(range(len(cols)), [EMOTION_LABEL.get(c, c) for c in cols] if last else [],
+                      rotation=45, ha="right")
         ax.set_yticks(range(len(rows)), [EMOTION_LABEL.get(r, r) for r in rows])
-        ax.set_xlabel("Predicted")
+        if last:
+            ax.set_xlabel("Predicted")
+        if column:
+            ax.set_ylabel("Gold label")
         ax.set_title(SOURCE_LABEL.get(model, model))
         ax.tick_params(length=0)
         for spine in ax.spines.values():
             spine.set_visible(False)
     np.atleast_1d(axes)[0].set_ylabel("Gold label")
-    bar = fig.colorbar(image, ax=axes, shrink=0.8, pad=0.02)
+    bar = fig.colorbar(image, ax=axes, shrink=0.8, pad=0.02, orientation="horizontal" if column else "vertical",
+                       aspect=30 if column else 20)
     bar.set_label("Share of gold label")
-    bar.ax.yaxis.set_major_formatter(mpl.ticker.PercentFormatter(1, decimals=0))
+    (bar.ax.xaxis if column else bar.ax.yaxis).set_major_formatter(mpl.ticker.PercentFormatter(1, decimals=0))
     bar.outline.set_visible(False)
     return fig
 
@@ -155,7 +167,7 @@ def _forest_rows(holm: pd.DataFrame, contrasts: pd.DataFrame) -> list[tuple[str,
 def hypothesis_tests(holm: pd.DataFrame, sensitivity: pd.DataFrame, contrasts: pd.DataFrame,
                      margin: float) -> plt.Figure:
     """Fig. 3: every confirmatory estimate with its CI. (a) RQ1 odds ratios, log scale; (b) ratings, points."""
-    fig, (left, right) = plt.subplots(1, 2, figsize=(DOUBLE, 3.6), gridspec_kw={"width_ratios": [1, 1.35]})
+    fig, (left, right) = plt.subplots(1, 2, figsize=(DOUBLE - 0.45, 3.6), gridspec_kw={"width_ratios": [1, 1.35]})
     f1 = [("H1a", "H1a culture-bound vs shared"), ("H1b", "H1b implicit vs explicit"),
           ("H3a", "H3a SEA-LION vs Gemma\n(culture-bound)")]
     for i, (test, label) in enumerate(f1):
@@ -208,11 +220,19 @@ def hypothesis_tests(holm: pd.DataFrame, sensitivity: pd.DataFrame, contrasts: p
     return fig
 
 
-def mean_ratings(ratings: pd.DataFrame, b: int, seed: int) -> plt.Figure:
-    """Fig. 4: mean rating per reply source and prompt condition, post-bootstrap 95% CIs, one panel per dimension."""
+def mean_ratings(ratings: pd.DataFrame, b: int, seed: int, column: bool = False) -> plt.Figure:
+    """
+    Fig. 4: mean rating per reply source and prompt condition, post-bootstrap 95% CIs, one panel per dimension.
+
+    column=True lays the four panels out 2 x 2 for a single column of a two-column paper.
+    """
     order = [("community", "none"), ("gemma", "P0"), ("gemma", "P-Oracle"), ("sealion", "P0"), ("sealion", "P-Oracle")]
     xlab = ["Community", "Gemma P0", "Gemma Oracle", "SEA-LION P0", "SEA-LION Oracle"]
-    fig, axes = plt.subplots(1, len(DIMENSIONS), figsize=(DOUBLE, 2.7), sharey=True)
+    if column:
+        fig, grid = plt.subplots(2, 2, figsize=(SINGLE, 4.4), sharey=True, sharex=True)
+        axes = grid.ravel()
+    else:
+        fig, axes = plt.subplots(1, len(DIMENSIONS), figsize=(DOUBLE, 2.7), sharey=True)
     for ax, dim in zip(axes, DIMENSIONS, strict=True):
         for x, (source, condition) in enumerate(order):
             part = ratings[(ratings["source"] == source) & (ratings["condition"] == condition)]
@@ -230,17 +250,33 @@ def mean_ratings(ratings: pd.DataFrame, b: int, seed: int) -> plt.Figure:
         ax.set_yticks([1, 2, 3, 4, 5])
         _grid(ax, "y")
     axes[0].set_ylabel("Mean rating (95% CI)")
+    if column:
+        axes[2].set_ylabel("Mean rating (95% CI)")
     handles = [mpl.lines.Line2D([], [], marker="o", color=INK_2, ls="none", ms=5, label="P0 (no emotion given)"),
                mpl.lines.Line2D([], [], marker="o", color=INK_2, mfc="white", ls="none", ms=5,
                                 label="P-Oracle (gold emotion given)")]
-    fig.legend(handles=handles, loc="lower center", ncol=2, bbox_to_anchor=(0.5, -0.04))
-    fig.tight_layout()
+    if column:
+        handles[0].set_label("P0 (post only)")
+        handles[1].set_label("P-Oracle (gold emotion)")
+        fig.tight_layout(rect=(0, 0.04, 1, 1))
+        fig.legend(handles=handles, loc="lower center", ncol=2, bbox_to_anchor=(0.5, -0.01),
+                   handletextpad=0.2, columnspacing=1.2)
+    else:
+        fig.legend(handles=handles, loc="lower center", ncol=2, bbox_to_anchor=(0.5, -0.04))
+        fig.tight_layout()
     return fig
 
 
-def best_fit_and_strategy(best: pd.DataFrame, strategy: pd.DataFrame) -> plt.Figure:
-    """Fig. 5: (a) best-fit win rate among the three P0-level replies; (b) share of each advice strategy."""
-    fig, (left, right) = plt.subplots(1, 2, figsize=(DOUBLE, 2.0))
+def best_fit_and_strategy(best: pd.DataFrame, strategy: pd.DataFrame, column: bool = False) -> plt.Figure:
+    """
+    Fig. 5: (a) best-fit win rate among the three P0-level replies; (b) share of each advice strategy.
+
+    column=True stacks (a) above (b) for a single column of a two-column paper.
+    """
+    if column:
+        fig, (left, right) = plt.subplots(2, 1, figsize=(SINGLE, 3.6))
+    else:
+        fig, (left, right) = plt.subplots(1, 2, figsize=(DOUBLE, 2.0))
     sources = ["community", "gemma", "sealion"]
     for i, source in enumerate(sources):
         r = best[best["source"] == source]
@@ -273,16 +309,24 @@ def best_fit_and_strategy(best: pd.DataFrame, strategy: pd.DataFrame) -> plt.Fig
     right.xaxis.set_major_formatter(mpl.ticker.PercentFormatter(1, decimals=0))
     right.set_xlabel("Share of replies with this main strategy")
     right.set_title("b  Advice strategy")
-    right.legend(loc="lower right", handletextpad=0.2)
+    if column:  # one row under the panel, clear of the points
+        right.legend(loc="upper center", bbox_to_anchor=(0.5, -0.32), ncol=3, handletextpad=0.2,
+                     columnspacing=1.2)
+    else:
+        right.legend(loc="lower right", handletextpad=0.2)
     _grid(right)
-    fig.tight_layout(w_pad=2)
+    fig.tight_layout(w_pad=2, h_pad=1.2)
     return fig
 
 
 def reliability(annotation: Sequence[tuple[str, float]], rating: Sequence[tuple[str, float]],
-                kappa_gate: float, alpha_floor: float) -> plt.Figure:
+                kappa_gate: float, alpha_floor: float, column: bool = False) -> plt.Figure:
     """Fig. 6: agreement between annotators (Cohen's κ) and between raters (Krippendorff's α, κ)."""
-    fig, axes = plt.subplots(1, 2, figsize=(DOUBLE, 2.2), sharex=True)
+    if column:
+        fig, axes = plt.subplots(2, 1, figsize=(SINGLE, 3.9), sharex=True,
+                                 gridspec_kw={"height_ratios": [len(annotation), len(rating)]})
+    else:
+        fig, axes = plt.subplots(1, 2, figsize=(DOUBLE, 2.2), sharex=True)
     for ax, items, title, line, line_label in (
             (axes[0], annotation, "a  Annotators (gold labels)", kappa_gate, f"κ gate {kappa_gate:g}"),
             (axes[1], rating, "b  Raters (advice)", alpha_floor, f"α threshold {alpha_floor:g}")):
@@ -298,9 +342,9 @@ def reliability(annotation: Sequence[tuple[str, float]], rating: Sequence[tuple[
         ax.set_title(title)
         _grid(ax)
     axes[0].set_xlim(-0.8, 1)
-    for ax in axes:
+    for ax in (axes[-1:] if column else axes):
         ax.set_xlabel("Agreement beyond chance")
-    fig.tight_layout(w_pad=2)
+    fig.tight_layout(w_pad=2, h_pad=1.2)
     return fig
 
 
@@ -309,7 +353,7 @@ def reply_length(ratings: pd.DataFrame) -> plt.Figure:
     order = [("community", "none"), ("gemma", "P0"), ("gemma", "P-Oracle"), ("sealion", "P0"), ("sealion", "P-Oracle")]
     names = ["Community", "Gemma P0", "Gemma Oracle", "SEA-LION P0", "SEA-LION Oracle"]
     items = ratings.drop_duplicates("item_id")
-    fig, ax = plt.subplots(figsize=(SINGLE, 2.2))
+    fig, ax = plt.subplots(figsize=(SINGLE - 0.25, 2.2))
     rng = np.random.default_rng(0)
     for i, (source, condition) in enumerate(order):
         words = items[(items["source"] == source) & (items["condition"] == condition)]["reply_words"].astype(float)
