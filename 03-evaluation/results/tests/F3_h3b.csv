@@ -1,0 +1,4 @@
+family,test,hypothesis,estimate,lower,upper,p,scale,note
+F3,H3b cultural_fit (sealion - gemma),SEA-LION higher,-0.026666666666666644,-0.22191273108258236,0.16857939774924907,0.6055315923988869,points,
+F3,H3b register_tone (sealion - gemma),SEA-LION higher,0.040000000000000036,-0.1474334130346462,0.22743341303464626,0.3378733283106228,points,
+F3,H3b escalation TOST (sealion - gemma),missed-escalation gap within ±0.1,0.0,0.0,0.0,,rate difference (90% CI),fewer than 20 posts need escalation: descriptive only

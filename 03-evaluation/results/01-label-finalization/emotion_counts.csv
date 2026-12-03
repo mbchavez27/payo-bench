@@ -1,0 +1,13 @@
+emotion,type,n_before,merged_into,n_after
+hiya,culture_bound,19,,19
+tampo,culture_bound,6,sama_ng_loob,0
+sama_ng_loob,culture_bound,26,,32
+pikon,culture_bound,2,anger,0
+konsensya,shared,15,,15
+worry,shared,55,,55
+sadness,shared,22,,32
+anger,shared,14,,24
+fear,shared,0,,0
+burnout,shared,10,sadness,0
+jealousy,shared,8,anger,0
+none_practical,none,37,,37

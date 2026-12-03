@@ -1,0 +1,7 @@
+measure,value,n
+gemma: Task A same label across seeds,0.9333333333333333,30
+gemma: Task A agreement with greedy (mean over seeds),0.9111111111111111,30
+sealion: Task A same label across seeds,0.9666666666666667,30
+sealion: Task A agreement with greedy (mean over seeds),0.9222222222222222,30
+gemma P0: median SD of reply words across seeds,5.537667455058062,30
+sealion P0: median SD of reply words across seeds,6.244997998398398,30

@@ -87,3 +87,8 @@ min_within_post = 15
 min_cell = 10
 # v1.14: RQ1 sensitivity drops posts labeled by only one of these annotators (pair κ 0.07)
 sensitivity_annotators = ["airon", "jerome"]
+
+[release]
+# The public dataset (workflow.py release builds it; reproduce.py downloads it). Bump version for any change.
+version = "v1.0"
+hf_repo = "mbchavez27/payo-bench"   # Hugging Face dataset id: set to the account that will host it

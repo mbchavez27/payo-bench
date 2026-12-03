@@ -1,6 +1,32 @@
 # payo-bench
 Payo Benchmark: Gemma vs. SEA-LION on Filipino emotion recognition and empathic advice generation, rated blind by the authors.
 
+## Reproduce the paper
+
+The dataset is on Hugging Face as a gated dataset (PII-masked post text, gold labels, every model output, the
+author ratings; card: [`02-llm/gold/DATASET_CARD.md`](02-llm/gold/DATASET_CARD.md)). With [uv](https://docs.astral.sh/uv/):
+
+```bash
+uv sync --frozen                 # exact environment from uv.lock (Python 3.12)
+cp .env.example .env             # HF_TOKEN=..., after accepting the dataset's terms on its page
+uv run python reproduce.py       # download, check sha256, rerun all 8 analysis notebooks, compare with the paper's tables
+```
+
+`reproduce.py` writes to `reproduction/` and never touches the repo. It exits 0 only if every file matches the
+release's `MANIFEST.json` and every regenerated table in `reproduction/results/` matches the committed one in
+[`03-evaluation/results/`](03-evaluation/results/). The paper's figures are written to `reproduction/figures/paper/`.
+A CPU laptop is enough, and it takes a few minutes.
+
+What can be rerun from the release, and what needs more:
+
+| Step | From the release? |
+| --- | --- |
+| Every statistic, table and figure | Yes: `reproduce.py` |
+| Rerunning the models on the benchmark posts | Yes, for the 214 kept posts: an NVIDIA GPU, `uv sync --extra full`, and `02-llm/scripts/run.py` with the model revisions, prompts and decoding in `gold/run_record.json` |
+| Sampling, PII masking, preprocessing | No: they need the raw Reddit dump (usernames) and the private name list, which are not released. Their outputs are pinned by sha256 in the committed `MANIFEST.json` files |
+
+## Run the study (authors)
+
 **What to do next:** run `uv run python pipeline.py` (below), then follow [`RUNBOOK.md`](RUNBOOK.md). Every remaining step is either filling in a sheet or running one command.
 
 ## Usage
@@ -59,4 +85,8 @@ The repo reads top to bottom in pipeline order. Each medallion layer sits inside
 | Silver | `01-preprocessing/silver/` | Regenerable from bronze by code             |
 | Gold   | `02-llm/gold/`             | Versioned and frozen; what the paper reports on |
 
-Data files are not in git. Each layer has a committed `MANIFEST.json` (sha256 + row counts) for checking your copy. See [`00-data/README.md`](00-data/README.md) for the full data contract.
+Data files are not in git. Each layer has a committed `MANIFEST.json` (sha256 + row counts) for checking your copy. See [`00-data/README.md`](00-data/README.md) for the full data contract. The public copy of the gold layer is built by `uv run python 03-evaluation/workflow.py release` (RUNBOOK §7).
+
+## License and citation
+
+Code: MIT ([`LICENSE`](LICENSE)). Dataset: CC BY-NC 4.0, non-commercial research, gated (see the dataset card). Cite with [`CITATION.cff`](CITATION.cff).

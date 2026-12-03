@@ -20,12 +20,18 @@ Frozen, task-ready benchmark artifacts. Results in the paper are computed from t
 | `author-ratings/items_key.csv`, `bestfit_key.csv` | the blinding keys (raters don't open them) | `rating-sheets` |
 | `author-ratings/ratings.csv`, `bestfit.csv` | rubric scores, strategy codes, best-fit choices | `collect-ratings` |
 
-## Datasheet (fill in before release)
+## Datasheet
 
-- **Version:**
-- **Composition:** number of instances per task and split; rated subset size (`N_eval`) and double-rated share
+The public release and its card are built from this folder by `workflow.py release`; the card is
+[`DATASET_CARD.md`](DATASET_CARD.md) (it becomes the release's `README.md`).
+
+- **Version:** v1.0 (`[release] version` in `03-evaluation/config.toml`)
+- **Composition:** 236 sampled posts, 214 kept after annotation (22 excluded); recognition and P0 advice for all
+  236 posts × 2 models; P-Oracle advice for 63 kept rated-set candidates × 2 models (selected by gold label from a grid of
+  6,816 replies per model); variance runs of 30 posts × 3 seeds; 60 rated posts, 300 rated replies, 375
+  ratings (25% double-rated), 75 best-fit choices
 - **Label schema:** see `emotion-recognition/label-schema.json`
 - **Provenance:** every row keeps its Reddit `id` / `comment_id` back to bronze
-- **PII:** no author information; emails, URLs, phone numbers, handles and reviewed person names are replaced with placeholders (`[EMAIL]`, `[URL]`, `[PHONE]`, `[HANDLE]`, `u/[USER]`, `[NAME]`)
-- **Intended use:**
-- **License:**
+- **PII:** no author information; emails, URLs, phone numbers, handles and reviewed person names are replaced with placeholders (`[EMAIL]`, `[URL]`, `[PHONE]`, `[HANDLE]`, `u/[USER]`, `[NAME]`). The release has no text for excluded posts, and their advice replies are blanked
+- **Intended use:** non-commercial research on Filipino emotion recognition and culturally grounded advice; not for deployed mental-health advice or for profiling people
+- **License:** CC BY-NC 4.0 (gated); the code is MIT

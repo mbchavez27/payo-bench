@@ -91,6 +91,18 @@ wf analyze        # runs notebooks 01-07 in 03-evaluation/ in place
 
 Tables go to `03-evaluation/results/` and figures to `03-evaluation/figures/`. `07-multiple-comparisons` holds the Holm-corrected table of every confirmatory test. Write the findings cell at the end of each notebook.
 
+## 7. Release (once the paper's numbers are final)
+
+| # | Who | Do |
+| --- | --- | --- |
+| 7.1 | Command | `wf analyze`, then commit `03-evaluation/results/`: these are the reference tables `reproduce.py` checks against |
+| 7.2 | Command | `wf release` → `release/payo-bench-<version>/` (gitignored): `posts.parquet` (the 214 kept posts, masked, with the top reply), `gold/` with advice text blanked for the 22 excluded posts, the dataset card as `README.md`, and `MANIFEST.json` |
+| 7.3 | Command | `uv run python reproduce.py --data release/payo-bench-<version>` must end with "all … tables match" |
+| 7.4 | Max | Create the dataset on Hugging Face (gated, with the card's questions), set `[release] hf_repo` in `config.toml`, then upload with the command `wf release` printed. Run `uv run python reproduce.py` once with no flags to check the download |
+| 7.5 | Max | Fill the author list in `CITATION.cff`, tag the commit (`git tag v1.0`), and put the tag and the dataset link in the paper |
+
+Any change to gold after release: bump `[release] version`, rebuild, re-upload, and commit the new results.
+
 ## Optional (not used in v1.3)
 
 - **Shared pilot:** `wf pilot-sheets` → label → `wf pilot-merge` → `pilot_report.py --annotations …` → `wf pilot-adjudicate`. Pilot posts are always excluded from the sample.

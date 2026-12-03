@@ -1,0 +1,4 @@
+dimension,n,n_nonzero,median_diff,mean_diff,W,p,r_rank_biserial,descriptive_only
+empathy,4,1,0.0,0.125,0.0,1.0,1.0,True
+cultural_fit,4,1,0.0,0.125,0.0,1.0,1.0,True
+helpfulness,4,1,0.0,-0.125,0.0,1.0,-1.0,True

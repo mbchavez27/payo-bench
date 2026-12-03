@@ -1,0 +1,5 @@
+measure,value,n
+sensitivity (concept_likely=yes | concept present),0.8387096774193549,93
+specificity (concept_likely=no | no concept),0.4462809917355372,121
+domain_guess = gold domain,0.6261682242990654,214
+domain Cohen κ,0.5239816488252468,214

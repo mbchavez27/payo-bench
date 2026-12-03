@@ -1,0 +1,6 @@
+family,test,hypothesis,estimate,lower,upper,p,scale,note,analysis
+F1,H1a,culture-bound vs shared (avg over models),0.9825297178572876,0.47815498127366857,2.01893671357614,0.48087230677949006,odds ratio,,sensitivity
+F1,H1b,implicit vs explicit,0.5705758819156224,0.2846647428425466,1.1436500136016554,0.05686826347156941,odds ratio,,sensitivity
+F1,H3a,SEA-LION vs Gemma within culture-bound,1.0,0.7556697944000597,1.323329326394366,0.49999999999999994,odds ratio,,sensitivity
+F1,McNemar (all),"SEA-LION vs Gemma correctness, same posts",1.8333333333333333,,,0.332305908203125,discordant OR (sealion/gemma),,sensitivity
+F1,McNemar (culture_bound),"SEA-LION vs Gemma correctness, same posts",1.0,,,1.0,discordant OR (sealion/gemma),,sensitivity

@@ -1,0 +1,6 @@
+field,n_posts,kappa
+exclude_flag,59,0.09785932721712542
+primary_emotion,48,0.3550387596899224
+cultural_concept,48,0.44946236559139785
+expression,48,0.1428571428571429
+emotion_final,48,0.3717277486910995

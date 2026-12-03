@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this benchmark or its dataset, please cite it as below."
+title: "Payo Benchmark: Filipino emotion recognition and empathic advice generation"
+type: dataset
+authors:
+  # TODO before release: full author list, in paper order
+  - name: "Max Chavez"
+repository-code: "https://github.com/mbchavez27/payo-bench"
+license: MIT
+version: "v1.0"
+keywords:
+  - Filipino
+  - Taglish
+  - emotion recognition
+  - empathy
+  - advice generation
+  - benchmark

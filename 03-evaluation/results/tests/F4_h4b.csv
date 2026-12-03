@@ -1,0 +1,4 @@
+family,test,hypothesis,estimate,lower,upper,p,scale,note
+F4,H4b empathy,oracle gain larger for culture-bound,0.12549019607843134,-0.14560278976763166,0.3965831819244944,0.18213032893533077,points (interaction),
+F4,H4b cultural_fit,oracle gain larger for culture-bound,0.1470588235294118,-0.12492734093139979,0.4190449879902234,0.14463531501969923,points (interaction),
+F4,H4b helpfulness,oracle gain larger for culture-bound,-0.021568627450979955,-0.29619981635205406,0.2530625614500942,0.5611671822794264,points (interaction),

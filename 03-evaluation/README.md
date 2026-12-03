@@ -33,4 +33,4 @@ All statistics are computed here, in code, from the frozen files in `02-llm/gold
 | `06-reliability.ipynb` | R2, R3, R4 | §9 |
 | `07-multiple-comparisons.ipynb` | Holm within F1–F4 (run last) | §10 |
 
-All use `SEED = 42` from `config.toml`. Outputs go to `results/` and `figures/` (gitignored). `workflow.py analyze` runs them in order.
+All use `SEED = 42` from `config.toml`. Outputs go to `results/` (committed: the reference tables for `../reproduce.py`) and `figures/` (only `figures/paper/` is committed). `workflow.py analyze` runs them in order. `payo_eval.release` builds the public dataset and checks reruns against `results/`.

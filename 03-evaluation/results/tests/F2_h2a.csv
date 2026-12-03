@@ -1,0 +1,7 @@
+family,test,hypothesis,estimate,lower,upper,p,scale,note
+F2,H2a empathy (community - gemma),community higher,-1.2133333333333314,-1.4712658120268791,-0.9554008546397836,1.0,points,
+F2,H2a empathy (community - sealion),community higher,-1.1333333333333315,-1.3912658120268793,-0.8754008546397838,1.0,points,
+F2,H2a cultural_fit (community - gemma),community higher,-0.1600000000000061,-0.35524606441592155,0.03524606441590933,0.9458793931761831,points,
+F2,H2a cultural_fit (community - sealion),community higher,-0.13333333333333947,-0.32857939774925493,0.061912731082576,0.9096263037966056,points,
+F2,H2a helpfulness NI (gemma),gemma not worse than community by 0.5,0.13333333333333786,-0.08686689812504167,0.3535335647917174,8.642373046063753e-09,points (LLM - community),
+F2,H2a helpfulness NI (sealion),sealion not worse than community by 0.5,0.21333333333333784,-0.006866898125041682,0.43353356479171734,1.0817936181452976e-10,points (LLM - community),

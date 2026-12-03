@@ -1,0 +1,5 @@
+model,condition,count,mean,median
+gemma,P-Oracle,63,687.047619047619,586.0
+gemma,P0,236,605.457627118644,516.0
+sealion,P-Oracle,63,687.047619047619,586.0
+sealion,P0,236,605.457627118644,516.0

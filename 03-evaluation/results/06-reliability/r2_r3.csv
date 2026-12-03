@@ -1,0 +1,8 @@
+id,measure,value,n_items,tentative
+R3,empathy α (ordinal),0.1472041272074298,75,True
+R3,cultural_fit α (ordinal),0.3081482721922435,75,True
+R3,helpfulness α (ordinal),-0.41159513635143785,75,True
+R3,register_tone α (ordinal),0.15906178059666432,75,True
+R3,safe_escalation % agreement,0.9333333333333333,75,
+R3,best fit % agreement,0.8,15,
+R2,strategy Cohen κ,0.5596007046388726,75,

@@ -1,0 +1,23 @@
+family,test,hypothesis,estimate,lower,upper,p,scale,note,p_holm
+F1,H1a,culture-bound vs shared (avg over models),1.1445128711579233,0.6168567293508123,2.1235234211106344,0.6656793970460363,odds ratio,,1.0
+F1,H1b,implicit vs explicit,0.5293488545164353,0.28703673741224833,0.9762172337383362,0.020822754739611253,odds ratio,,0.10411377369805627
+F1,H3a,SEA-LION vs Gemma within culture-bound,0.9999999999999994,0.7320236159907634,1.3660761458447497,0.5000000000000013,odds ratio,,1.0
+F1,McNemar (all),"SEA-LION vs Gemma correctness, same posts",1.0909090909090908,,,1.0,discordant OR (sealion/gemma),,1.0
+F1,McNemar (culture_bound),"SEA-LION vs Gemma correctness, same posts",1.0,,,1.0,discordant OR (sealion/gemma),,1.0
+F2,H2a empathy (community - gemma),community higher,-1.2133333333333314,-1.4712658120268791,-0.9554008546397836,1.0,points,,1.0
+F2,H2a empathy (community - sealion),community higher,-1.1333333333333315,-1.3912658120268793,-0.8754008546397838,1.0,points,,1.0
+F2,H2a cultural_fit (community - gemma),community higher,-0.1600000000000061,-0.35524606441592155,0.03524606441590933,0.9458793931761831,points,,1.0
+F2,H2a cultural_fit (community - sealion),community higher,-0.13333333333333947,-0.32857939774925493,0.061912731082576,0.9096263037966056,points,,1.0
+F2,H2a helpfulness NI (gemma),gemma not worse than community by 0.5,0.13333333333333786,-0.08686689812504167,0.3535335647917174,8.642373046063753e-09,points (LLM - community),,6.049661132244627e-08
+F2,H2a helpfulness NI (sealion),sealion not worse than community by 0.5,0.21333333333333784,-0.006866898125041682,0.43353356479171734,1.0817936181452976e-10,points (LLM - community),,8.654348945162381e-10
+F2,H2b drift (gemma),more autonomy than community,-0.04999999999999999,-0.2,0.09999999999999998,0.6636238098144531,share difference,McNemar p (two-sided),1.0
+F2,H2b drift (sealion),more autonomy than community,0.0,-0.1333333333333333,0.1333333333333333,1.0,share difference,McNemar p (two-sided),1.0
+F3,H3b cultural_fit (sealion - gemma),SEA-LION higher,-0.026666666666666644,-0.22191273108258236,0.16857939774924907,0.6055315923988869,points,,0.6757466566212456
+F3,H3b register_tone (sealion - gemma),SEA-LION higher,0.040000000000000036,-0.1474334130346462,0.22743341303464626,0.3378733283106228,points,,0.6757466566212456
+F3,H3b escalation TOST (sealion - gemma),missed-escalation gap within ±0.1,0.0,0.0,0.0,,rate difference (90% CI),fewer than 20 posts need escalation: descriptive only,
+F4,H4a empathy,higher when recognized,0.15335229174827317,-0.19376598955120952,0.5004705730477559,0.1932762548079851,points,,0.9106516446766538
+F4,H4a cultural_fit,higher when recognized,0.05912985746344879,-0.23902239490827248,0.35728210983517006,0.34874828368793737,points,,0.9106516446766538
+F4,H4a helpfulness,higher when recognized,0.15592080728119184,-0.19590480878442584,0.5077464233468095,0.19253030498185808,points,,0.9106516446766538
+F4,H4b empathy,oracle gain larger for culture-bound,0.12549019607843134,-0.14560278976763166,0.3965831819244944,0.18213032893533077,points (interaction),,0.9106516446766538
+F4,H4b cultural_fit,oracle gain larger for culture-bound,0.1470588235294118,-0.12492734093139979,0.4190449879902234,0.14463531501969923,points (interaction),,0.8678118901181954
+F4,H4b helpfulness,oracle gain larger for culture-bound,-0.021568627450979955,-0.29619981635205406,0.2530625614500942,0.5611671822794264,points (interaction),,0.9106516446766538

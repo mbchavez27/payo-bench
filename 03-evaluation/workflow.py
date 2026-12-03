@@ -12,6 +12,7 @@ The human-in-the-loop workflow, one command per gate. See RUNBOOK.md for the ful
     uv run python 03-evaluation/workflow.py collect-ratings     # F. ratings.csv, bestfit.csv
     uv run python 03-evaluation/workflow.py analyze             # run notebooks 01-08 headless
     uv run python 03-evaluation/workflow.py smoke               # whole chain on synthetic data
+    uv run python 03-evaluation/workflow.py release             # the public dataset folder (release/), for upload
 
 Optional (not used in v1.3): pilot-sheets, pilot-merge, pilot-adjudicate (a shared pilot), and
 prescreen-sheet (a manual pre-screen, with [prescreen] method = "manual").
@@ -46,10 +47,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", choices=["status", "pilot-sheets", "pilot-merge", "pilot-adjudicate",
                                             "prescreen-sheet", "sample", "annotation-sheets", "rating-candidates", "adjudication-sheet", "finalize-labels",
-                                            "rating-sheets", "collect-ratings", "analyze", "smoke"])
+                                            "rating-sheets", "collect-ratings", "analyze", "smoke", "release"])
     parser.add_argument("--force", action="store_true", help="overwrite existing sheets/outputs of this step")
     parser.add_argument("--accept-kappa", action="store_true", help="finalize-labels: continue past the κ gate")
-    parser.add_argument("--dir", type=Path, help="smoke: folder for the synthetic run (default: a temp folder)")
+    parser.add_argument("--dir", type=Path, help="smoke: folder for the synthetic run (default: a temp folder); "
+                                                  "release: parent folder (default: release/)")
     args = parser.parse_args()
 
     match args.command:
@@ -83,6 +85,15 @@ def main() -> None:
             from payo_eval.synthetic import smoke  # noqa: PLC0415
 
             smoke(args.dir, lambda out: run_notebooks(out))
+        case "release":
+            from payo_eval.paths import get_paths, load_config  # noqa: PLC0415
+            from payo_eval.release import build_release  # noqa: PLC0415
+
+            paths = get_paths()
+            cfg = load_config(paths)["release"]
+            folder = build_release(paths, args.dir or EVAL_DIR.parent / "release", cfg["version"], args.force)
+            print(f"Release written to {folder}\nUpload it (gated dataset, see 02-llm/gold/DATASET_CARD.md):\n"
+                  f"  uv run hf upload {cfg['hf_repo']} {folder} . --repo-type dataset")
 
 
 if __name__ == "__main__":
