@@ -217,8 +217,13 @@ def synthetic_config(path: Path) -> None:
     text = re.sub(r'^adjudicator = .*$', 'adjudicator = "adj"', text, flags=re.M)
     text = re.sub(r'^screener = .*$', 'screener = "scr"', text, flags=re.M)
     text = re.sub(r'^n = 900', 'n = 600', text, flags=re.M)
-    text = text.replace("[merges]\n", '[merges]\nburnout = "worry"\njealousy = "anger"\nsama_ng_loob = "hiya"\n'
-                        'konsensya = "worry"\nanger = "sadness"\nnone_practical = "worry"\n', 1)
+    # Extra merge targets so any rare synthetic label can merge; the real config's own targets win.
+    block = re.search(r"^\[merges\]\n(.*?)(?=^\[|\Z)", text, flags=re.M | re.S)
+    present = set(re.findall(r"^(\w+)\s*=", block.group(1), flags=re.M)) if block else set()
+    extra = {"burnout": "worry", "jealousy": "anger", "sama_ng_loob": "hiya", "konsensya": "worry",
+             "anger": "sadness", "none_practical": "worry"}
+    added = "".join(f'{k} = "{v}"\n' for k, v in extra.items() if k not in present)
+    text = text.replace("[merges]\n", "[merges]\n" + added, 1)
     text = re.sub(r'^bootstrap_b = \d+', 'bootstrap_b = 200', text, flags=re.M)
     path.write_text(text, encoding="utf-8")
 

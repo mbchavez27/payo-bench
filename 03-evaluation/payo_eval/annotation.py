@@ -153,10 +153,13 @@ def resolve_merges(counts: Mapping[str, int], merges: Mapping[str, str], min_lab
     current = {label: counts.get(label, 0) for label in labels}
     mapping: dict[str, str] = {}
     while True:
-        rare = [l for l, n in current.items() if 0 < n < min_label and l not in mapping]
+        # Smallest first, and re-checked one at a time: a merge can lift its target above the threshold
+        # (e.g. pikon into anger), and then the target no longer needs to merge.
+        rare = sorted((l for l, n in current.items() if 0 < n < min_label and l not in mapping),
+                      key=lambda l: (current[l], l))
         if not rare:
             return mapping
-        for label in rare:
+        for label in rare[:1]:
             target = (merges.get(label) or "").strip()
             if not target:
                 raise SystemExit(f"Label {label!r} has {current[label]} posts (< {min_label}) and no merge target: "

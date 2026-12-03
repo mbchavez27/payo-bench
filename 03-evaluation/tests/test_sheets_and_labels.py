@@ -77,6 +77,14 @@ def test_resolve_merges_threshold_chain_and_missing_target():
         resolve_merges({"a": 3}, {}, 15, labels)
 
 
+def test_resolve_merges_target_lifted_above_threshold_stays():
+    # anger has 14 of its own, pikon (2) merges into it: anger reaches 16 and needs no target of its own
+    labels = ["anger", "pikon", "worry"]
+    assert resolve_merges({"anger": 14, "pikon": 2, "worry": 50}, {"pikon": "anger"}, 15, labels) == {"pikon": "anger"}
+    with pytest.raises(SystemExit, match="'anger' has 13 posts"):  # still rare after the merge: message is honest
+        resolve_merges({"anger": 11, "pikon": 2, "worry": 50}, {"pikon": "anger"}, 15, labels)
+
+
 def test_finalize_types_from_schema_and_gate():
     rows_a, rows_b = [], []
     for i in range(40):
