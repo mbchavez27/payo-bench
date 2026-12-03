@@ -49,6 +49,21 @@ What can be rerun from the release, and what needs more:
 | Rerunning the models on the benchmark posts | Yes, for the 214 kept posts: an NVIDIA GPU, `uv sync --extra full`, and `02-llm/scripts/run.py` with the model revisions, prompts and decoding in `gold/run_record.json` |
 | Sampling, PII masking, preprocessing | No: they need the raw Reddit dump (usernames) and the private name list, which are not released. Their outputs are pinned by sha256 in the committed `MANIFEST.json` files |
 
+## Benchmark your own model
+
+Task A (emotion recognition) is scored automatically. Run your model on the release's `posts.parquet` with
+`prompts/emotion-recognition_v4.md` (or your own prompt, reported), then:
+
+```bash
+uv run python benchmark.py my_predictions.jsonl --name my-model   # JSONL/CSV: post_id, emotion[, cultural_concept]
+```
+
+You get accuracy and macro-F1 with 95% bootstrap CIs, overall and by culture-bound vs shared emotion and explicit vs
+implicit expression, next to Gemma and SEA-LION, scored exactly as in the paper. Task B (advice) is rated by people
+with the [rating rubric](02-llm/codebook/rating-rubric.md).
+
+Publication of the codebook, dataset and benchmark is planned in [`PUBLISHING.md`](PUBLISHING.md).
+
 ## Running the study end to end
 
 The study is complete: everything below has run once, and its outputs are frozen in `02-llm/gold/`. This section

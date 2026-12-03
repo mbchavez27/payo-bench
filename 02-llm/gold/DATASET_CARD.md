@@ -34,12 +34,25 @@ configs:
 
 # Payo Benchmark
 
-Filipino (Tagalog / Taglish) advice-seeking posts from r/adviceph, with author-annotated gold emotion labels and
-culture-bound concepts, outputs from Gemma 3 4B and SEA-LION v4 4B on two tasks (emotion recognition; empathic
-advice generation without and with the gold emotion), and blind author ratings of those replies against the top
-community reply.
+A resource for **Filipino empathic computing and NLP**: how well do language models recognize what Filipinos feel,
+including culture-bound emotions such as *hiya*, *tampo* and *sama ng loob*, and do they give advice that fits?
+It is built from real Tagalog / Taglish advice-seeking posts on r/adviceph and has three parts:
 
-Code, codebooks, prompts and the analysis plan: <https://github.com/mbchavez27/payo-bench>. Every table and figure in
+1. **A codebook** (`codebook/`) for annotating Filipino emotions in text: culture-bound and shared emotions,
+   cultural concepts (*utang na loob*, *hiya*, *pakikisama*, *amor propio*, family obligation, …), explicit vs
+   implicit expression, relationship domain and need type, each with definitions, cues, sources checked against
+   the literature (`source-verification.md`) and decision rules. It comes with a rating rubric for empathic advice
+   (empathy, cultural fit, helpfulness, register, safe escalation, harm) and an advice-strategy codebook
+   (autonomy vs relational obligation).
+2. **A dataset**: 214 PII-masked posts with their top community reply, gold emotion and concept labels from five
+   annotators with adjudication (every annotator's raw labels included), and blind author ratings of 300 replies.
+3. **A benchmark** with two tasks and two baselines, Gemma 3 4B and SEA-LION v4 4B:
+   - **Task A, emotion recognition:** scored automatically with `benchmark.py` in the code repository.
+   - **Task B, empathic advice:** generated with and without the gold emotion, then rated by people with the rubric.
+
+   Every prompt and every model output is included.
+
+Code, analysis plan and the paper's analyses: <https://github.com/mbchavez27/payo-bench>. Every table and figure in
 the paper is regenerated from this dataset with one command (see "Reproducing the paper").
 
 ## Contents
@@ -53,6 +66,8 @@ the paper is regenerated from this dataset with one command (see "Reproducing th
 | `gold/variance/` | sampled-decoding reruns (30 posts × 3 seeds) |
 | `gold/author-ratings/` | rated posts, rating assignment, blinding keys, rubric ratings and best-fit choices |
 | `gold/chat_templates/`, `gold/run_record.json`, `gold/MANIFEST.json` | exact chat templates, model revisions, decoding settings and engine versions of the model run |
+| `codebook/` | annotation codebook, advice-strategy codebook, rating rubric, source verification, sheet templates |
+| `prompts/` | every prompt version; the paper used `emotion-recognition_v4`, `advice-p0_v5`, `advice-oracle_v5` |
 | `MANIFEST.json` | sha256, rows and bytes for every file in this release |
 
 Every model record carries the model revision, prompt version and sha256, the rendered-prompt sha256, decoding
@@ -79,6 +94,20 @@ uv sync --frozen
 cp .env.example .env            # HF_TOKEN=... (after accepting the terms above)
 uv run python reproduce.py      # download, verify sha256, rerun all analyses, compare with the committed tables
 ```
+
+## Evaluating your model (Task A)
+
+Run your model on `posts.parquet` (the paper's prompt is `prompts/emotion-recognition_v4.md`), write one line per
+post with `post_id`, `emotion` and optionally `cultural_concept`, then:
+
+```bash
+uv run python benchmark.py my_predictions.jsonl --name my-model
+```
+
+It prints accuracy and macro-F1 with 95% bootstrap CIs, overall and by emotion type (culture-bound, shared,
+none) and expression (explicit, implicit), plus concept accuracy, next to Gemma and SEA-LION. It applies the
+paper's scoring: the scoring-time merges, and answers outside the label schema or missing count as wrong.
+For Task B, rate your model's replies with `codebook/rating-rubric.md`, blind, alongside the community reply.
 
 ## Intended use and limits
 

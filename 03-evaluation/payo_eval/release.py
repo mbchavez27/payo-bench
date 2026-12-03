@@ -1,7 +1,7 @@
 """
 The public data release, and the checks that let anyone reproduce the paper's tables from it.
 
-`build_release` packs the gold layer plus the text of the benchmark posts into one folder that can be uploaded
+`build_release` packs the gold layer, the text of the benchmark posts, the codebook and the prompts into one folder that can be uploaded
 as a dataset (`workflow.py release`). `verify_release` and `compare_results` are used by `reproduce.py`.
 
 What the release leaves out, on purpose:
@@ -26,6 +26,8 @@ from payo_eval.paths import Paths
 
 MANIFEST = "MANIFEST.json"
 CARD = ROOT / "02-llm" / "gold" / "DATASET_CARD.md"
+# Instruments released with the data: the annotation codebook, rubric and strategy codebook, and every prompt
+INSTRUMENTS = {"codebook": ROOT / "02-llm" / "codebook", "prompts": ROOT / "02-llm" / "prompts"}
 # Folders of the working gold layer that never go into the release
 SKIP_PARTS = {"__pycache__", ".ipynb_checkpoints"}
 SKIP_NAMES = {".gitkeep", ".DS_Store", "DATASET_CARD.md"}
@@ -118,7 +120,8 @@ def benchmark_posts(silver: pd.DataFrame, sample: pd.DataFrame, excluded: set[st
 
 def build_release(paths: Paths, out: Path, version: str, force: bool = False) -> Path:
     """
-    Write the release folder: posts.parquet, gold/ (redacted), README.md (the dataset card), MANIFEST.json.
+    Write the release folder: posts.parquet, gold/ (redacted), codebook/, prompts/, README.md (the dataset card),
+    MANIFEST.json.
 
     Args:
         paths: Where the working gold layer and silver are.
@@ -151,6 +154,8 @@ def build_release(paths: Paths, out: Path, version: str, force: bool = False) ->
     sample = pd.read_csv(paths.sample, dtype={"post_id": str})
     posts = benchmark_posts(pd.read_parquet(paths.silver), sample, excluded)
     posts.to_parquet(target / "posts.parquet", index=False)
+    for name, folder in INSTRUMENTS.items():
+        shutil.copytree(folder, target / name, ignore=shutil.ignore_patterns(*SKIP_NAMES))
     shutil.copy2(CARD, target / "README.md")
 
     manifest = {

@@ -93,6 +93,8 @@ Tables go to `03-evaluation/results/` and figures to `03-evaluation/figures/`. `
 
 ## 7. Release (once the paper's numbers are final)
 
+The plan, open decisions and order of publication are in [`PUBLISHING.md`](PUBLISHING.md).
+
 | # | Who | Do |
 | --- | --- | --- |
 | 7.1 | Command | `wf analyze`, then commit `03-evaluation/results/`: these are the reference tables `reproduce.py` checks against |

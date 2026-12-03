@@ -45,6 +45,7 @@ def test_release_redacts_excluded_posts_and_verifies(study: Paths, tmp_path: Pat
     preds = (folder / "gold/emotion-recognition/predictions_m.jsonl").read_text()
     assert preds.count('"raw_output": "{}"') == 3  # recognition outputs are labels, kept
     assert not (folder / "gold/.gitkeep").exists()
+    assert (folder / "codebook" / "codebook.md").exists() and (folder / "prompts" / "README.md").exists()
     assert verify_release(folder) == []
 
     (folder / "posts.parquet").write_bytes(b"tampered")
@@ -70,3 +71,23 @@ def test_compare_results_tolerates_float_noise_only(tmp_path: Path) -> None:
     pd.DataFrame({"x": [1]}).to_csv(new / "t" / "extra.csv", index=False)
     n, problems = compare_results(ref, new)
     assert n == 1 and len(problems) == 2
+
+
+def test_benchmark_scores_a_new_model_like_the_paper(study: Paths) -> None:
+    from payo_eval.benchmark import score_frame  # noqa: PLC0415
+
+    er = study.gold / "emotion-recognition"
+    pd.DataFrame({"post_id": ["a", "b", "c", "d"], "exclude_flag": ["no", "yes", "no", "no"],
+                  "primary_emotion": ["tampo", "hiya", "worry", "hiya"], "emotion_final": ["sama_ng_loob", "hiya", "worry", "hiya"],
+                  "emotion_type": ["culture_bound", "culture_bound", "shared", "culture_bound"],
+                  "cultural_concept": ["none", "hiya", "none", "hiya"], "expression": "implicit", "domain": "family",
+                  "need_type": "emotional"}).to_csv(er / "annotations_adjudicated.csv", index=False)
+    pd.DataFrame({"post_id": list("abcd"), "arm": "culture", "post_length_words": 100}).to_csv(study.sample, index=False)
+    (er / "merges.json").write_text(json.dumps({"tampo": "sama_ng_loob"}))
+    preds = pd.DataFrame({"post_id": ["a", "c", "x"], "emotion": ["Tampo", "not_a_label", "hiya"],
+                          "cultural_concept": ["none", "none", "hiya"]})
+    scored = score_frame(preds, "mine", study).set_index("post_id")
+    assert list(scored.index) == ["a", "c", "d"]                           # excluded "b" and unknown "x" dropped
+    assert scored.loc["a", "pred"] == "sama_ng_loob" and scored.loc["a", "correct"] == 1   # merge applied
+    assert scored.loc["c", "pred"] == "(invalid)" and scored.loc["c", "correct"] == 0     # out of schema
+    assert scored.loc["d", "pred"] == "(invalid)" and not scored.loc["d", "valid"]        # missing = invalid
