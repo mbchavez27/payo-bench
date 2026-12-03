@@ -1,6 +1,6 @@
 {
   "version": "v2",
-  "status": "draft: supersedes v1 (frozen 2026-11-24). Needs codebook update, source re-verification, and a re-check of pilot labels before freezing.",
+  "status": "frozen: v2, used unchanged for the full model run (2026-11-28), annotation and adjudication. Supersedes v1 (frozen 2026-11-24). Only this status text changed afterwards (2026-12-04; analysis plan v1.15).",
   "codebook": "02-llm/codebook/codebook.md",
   "reply_language": "Taglish (natural Filipino-English code-switching, the way Filipinos write to each other online)",
   "changes_from_v1": [
