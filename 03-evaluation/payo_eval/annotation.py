@@ -11,7 +11,7 @@ from dataclasses import dataclass
 import pandas as pd
 
 from payo_llm.schema import Schema
-from payo_eval.agreement import cohen_kappa, one_vs_rest_kappa, pairs
+from payo_eval.agreement import cohen_kappa, one_vs_rest_kappa, pairs, percent_agreement
 from payo_eval.instruments import (LABEL_FIELDS, adjudication_columns, annotation_columns,
                                    check_exclusion_reasons)
 from payo_eval.sheets import normalize, validate
@@ -69,6 +69,36 @@ def double_posts(raw: pd.DataFrame) -> pd.DataFrame:
     double = raw[counts >= 2].sort_values(["post_id", "annotator"]).copy()
     double["slot"] = double.groupby("post_id").cumcount() + 1
     return double
+
+
+def pair_agreement(raw: pd.DataFrame, mapping: Mapping[str, str]) -> pd.DataFrame:
+    """
+    Agreement on `emotion_final` per annotator pair, on double posts both annotators kept (plan v1.14).
+
+    Args:
+        raw: All annotator rows (from collect).
+        mapping: The resolved merge map (labels are compared after merging, as in the gate).
+
+    Returns:
+        One row per pair: pair, n_posts, agreement (share), kappa.
+    """
+    double = double_posts(raw)
+    double = double[double["slot"] <= 2]
+    kept = double.groupby("post_id")["exclude_flag"].transform(lambda s: (s != "yes").all())
+    double = double[kept].assign(final=lambda d: d["primary_emotion"].map(lambda e: mapping.get(e, e)))
+    double["pair"] = double.groupby("post_id")["annotator"].transform(lambda s: "+".join(sorted(s)))
+    rows = []
+    for pair, frame in double.groupby("pair"):
+        a, b = pairs(frame, "post_id", "slot", "final")
+        rows.append({"pair": pair, "n_posts": len(a), "agreement": percent_agreement(a, b),
+                     "kappa": cohen_kappa(a, b)})
+    return pd.DataFrame(rows, columns=["pair", "n_posts", "agreement", "kappa"])
+
+
+def single_posts_by(raw: pd.DataFrame, annotators: Sequence[str]) -> set[str]:
+    """Posts labeled by exactly one annotator, who is one of `annotators` (plan v1.14 sensitivity set)."""
+    counts = raw.groupby("post_id")["annotator"].agg(list)
+    return {post for post, people in counts.items() if len(people) == 1 and people[0] in set(annotators)}
 
 
 def disagreements(raw: pd.DataFrame) -> pd.DataFrame:
@@ -189,6 +219,7 @@ class Finalized:
     counts: pd.DataFrame
     field_kappa: pd.DataFrame
     label_kappa: pd.DataFrame
+    pair_kappa: pd.DataFrame
     gate_failures: list[str]
     exclusions: pd.DataFrame
 
@@ -244,4 +275,5 @@ def finalize(raw: pd.DataFrame, decisions: pd.DataFrame | None, schema: Schema, 
     exclusions = labels.loc[labels["exclude_flag"] == "yes", "exclude_reason"].value_counts().rename_axis(
         "exclude_reason").reset_index(name="n")
     return Finalized(labels=labels, merges=mapping, counts=counts, field_kappa=pd.DataFrame(field_rows),
-                     label_kappa=label_kappa, gate_failures=failures, exclusions=exclusions)
+                     label_kappa=label_kappa, pair_kappa=pair_agreement(raw, mapping),
+                     gate_failures=failures, exclusions=exclusions)

@@ -98,3 +98,34 @@ def test_finalize_types_from_schema_and_gate():
     types = result.labels.set_index("post_id")["emotion_type"]
     assert types["p0"] == "culture_bound" and types["p30"] == "shared"
     assert any(f.startswith("hiya") for f in result.gate_failures)
+
+
+def test_read_sheet_ignores_empty_formatted_columns_but_not_stray_values(tmp_path):
+    frame = pd.DataFrame({"post_id": ["a", "b"]})
+    path = write_sheet(tmp_path / "x.xlsx", frame, [Column("label", ("x", "y"))], [],
+                       prefill=pd.DataFrame({"label": ["x", "y"]}))
+    from openpyxl import load_workbook
+    book = load_workbook(path)
+    book["labels"].cell(row=2, column=26).value = ""   # formatting stretched to column Z
+    book["labels"].cell(row=3, column=26).number_format = "0"
+    book.save(path)
+    assert read_sheet(path)["label"].tolist() == ["x", "y"]
+    book = load_workbook(path)
+    book["labels"].cell(row=3, column=10).value = "stray"
+    book.save(path)
+    with pytest.raises(SystemExit, match="row 3"):
+        read_sheet(path)
+
+
+def test_pair_agreement_and_single_posts_by():
+    from payo_eval.annotation import pair_agreement, single_posts_by
+
+    a = sheet([label("p1", "hiya"), label("p2", "worry"), label("p3", "worry"), label("s1", "worry")])
+    b = sheet([label("p1", "hiya"), label("p2", "anger"), label("p3", "pikon")])
+    c = sheet([label("s2", "hiya")])
+    raw = collect({"ann_a": a, "ann_b": b, "ann_c": c}, SCHEMA)
+    table = pair_agreement(raw, {"pikon": "anger"})
+    assert table["pair"].tolist() == ["ann_a+ann_b"] and table.loc[0, "n_posts"] == 3
+    assert table.loc[0, "agreement"] == pytest.approx(1 / 3)
+    assert single_posts_by(raw, ["ann_a"]) == {"s1"}
+    assert single_posts_by(raw, ["ann_a", "ann_c"]) == {"s1", "s2"}

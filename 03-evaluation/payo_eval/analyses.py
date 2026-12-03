@@ -45,6 +45,19 @@ def recognition_metrics(pred: pd.DataFrame, b: int, seed: int) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def recognition_sensitivity(pred: pd.DataFrame, drop: set[str], b: int, seed: int) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """
+    RQ1 metrics and GEE tests without the posts in `drop` (plan v1.14; sensitivity, not Holm-corrected).
+
+    Returns:
+        (metrics, tests), each with an `analysis` column = "sensitivity".
+    """
+    kept = pred[~pred["post_id"].isin(drop)]
+    metrics = recognition_metrics(kept, b, seed).assign(analysis="sensitivity", n_posts_dropped=len(drop))
+    tests, _ = recognition_tests(kept)
+    return metrics, tests.assign(analysis="sensitivity")
+
+
 def recognition_tables(pred: pd.DataFrame) -> dict[str, pd.DataFrame]:
     """Per-class metrics, confusion matrices, majority baseline and concept metrics, per model."""
     out: dict[str, pd.DataFrame] = {}

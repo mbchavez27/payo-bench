@@ -32,6 +32,10 @@ def finalization_report(result: Finalized, cfg: dict, accepted: bool) -> str:
         "",
         render_table(result.label_kappa),
         "",
+        "Emotion agreement per annotator pair (after merges; plan v1.14):",
+        "",
+        render_table(result.pair_kappa),
+        "",
         "## Gate",
         "",
     ]

@@ -85,3 +85,5 @@ alpha_tentative = 0.67    # R3: below this, a dimension is reported as tentative
 min_escalation_posts = 20
 min_within_post = 15
 min_cell = 10
+# v1.14: RQ1 sensitivity drops posts labeled by only one of these annotators (pair κ 0.07)
+sensitivity_annotators = ["airon", "jerome"]
