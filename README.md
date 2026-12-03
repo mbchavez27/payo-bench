@@ -1,10 +1,34 @@
 # payo-bench
-Payo Benchmark: Gemma vs. SEA-LION on Filipino emotion recognition and empathic advice generation, rated blind by the authors.
+
+**Payo Benchmark**: do small open LLMs recognize Filipino emotions, including culture-bound ones, and give
+culturally fitting advice? Gemma 3 4B (`google/gemma-3-4b-it`) and SEA-LION v4 4B (`aisingapore/Gemma-SEA-LION-v4-4B-VL`)
+are compared on real Tagalog / Taglish advice-seeking posts from r/adviceph, labelled and rated blind by the authors.
+LLMs only do the two study tasks: every label, rating and statistic comes from people or code.
+
+## The benchmark
+
+| | |
+| --- | --- |
+| **Posts** | 236 posts stratified by culture-likely keywords × relationship domain; 214 kept after annotation (22 excluded for safety). PII-masked, each with its top-voted community reply |
+| **Task A: emotion recognition** | Pick the primary emotion and cultural concept. Culture-bound emotions: *hiya*, *tampo*, *sama ng loob*, *pikon*; shared: *konsensya*, worry, sadness, anger, fear, burnout, jealousy; plus `none_practical`. Concepts: *utang na loob*, *hiya*, *pakikisama*, *amor propio*, family obligation, … Small labels are merged at scoring time ([`merges.json`](02-llm/gold/emotion-recognition/merges.json)) |
+| **Task B: advice generation** | A Taglish reply without the emotion (P0) and with the gold emotion and concept (P-Oracle) |
+| **Gold labels** | Five annotators, 25% double-annotated, one adjudicator ([codebook](02-llm/codebook/codebook.md), [schema](02-llm/gold/emotion-recognition/label-schema.json)) |
+| **Ratings** | 60 posts × 5 blinded replies (community, each model × P0 / P-Oracle): empathy, cultural fit, helpfulness, register, safe escalation, harm flags, advice strategy, and a best-fit choice ([rubric](02-llm/codebook/rating-rubric.md), [strategy codebook](02-llm/codebook/advice-strategy.md)) |
+| **Analysis** | A written analysis plan with hypotheses H1a–H4b, margins fixed in advance, Holm correction within families and every change logged with its date (§11) ([`analysis-plan.md`](03-evaluation/analysis-plan.md)). Tables in [`03-evaluation/results/`](03-evaluation/results/), figures in [`03-evaluation/figures/paper/`](03-evaluation/figures/paper/) |
+
+The model run is fully recorded in [`02-llm/gold/run_record.json`](02-llm/gold/run_record.json) and the
+[run-record table](02-llm/README.md#run-record-fill-in-per-run): model revisions, chat templates, prompt files and
+their sha256, decoding settings, engine versions.
 
 ## Reproduce the paper
 
-The dataset is on Hugging Face as a gated dataset (PII-masked post text, gold labels, every model output, the
-author ratings; card: [`02-llm/gold/DATASET_CARD.md`](02-llm/gold/DATASET_CARD.md)). With [uv](https://docs.astral.sh/uv/):
+The dataset (PII-masked post text, gold labels, every model output, the author ratings) is released as a gated
+Hugging Face dataset; its card is [`02-llm/gold/DATASET_CARD.md`](02-llm/gold/DATASET_CARD.md).
+
+> **Status:** the upload follows paper submission. Until then, `reproduce.py` with no flags cannot download it;
+> authors can run `uv run python reproduce.py --gold 02-llm/gold` on their own copy.
+
+With [uv](https://docs.astral.sh/uv/):
 
 ```bash
 uv sync --frozen                 # exact environment from uv.lock (Python 3.12)
@@ -25,11 +49,11 @@ What can be rerun from the release, and what needs more:
 | Rerunning the models on the benchmark posts | Yes, for the 214 kept posts: an NVIDIA GPU, `uv sync --extra full`, and `02-llm/scripts/run.py` with the model revisions, prompts and decoding in `gold/run_record.json` |
 | Sampling, PII masking, preprocessing | No: they need the raw Reddit dump (usernames) and the private name list, which are not released. Their outputs are pinned by sha256 in the committed `MANIFEST.json` files |
 
-## Run the study (authors)
+## Running the study end to end
 
-**What to do next:** run `uv run python pipeline.py` (below), then follow [`RUNBOOK.md`](RUNBOOK.md). Every remaining step is either filling in a sheet or running one command.
-
-## Usage
+The study is complete: everything below has run once, and its outputs are frozen in `02-llm/gold/`. This section
+documents how it was produced, for rerunning it on new posts or models. It needs the raw data (authors only);
+[`RUNBOOK.md`](RUNBOOK.md) has every step, including the human ones and the release (§7).
 
 ### One command
 
