@@ -240,6 +240,7 @@ __marimo__/
 # Analysis outputs. results/ (statistics only, no text) is committed: reproduce.py checks reruns against it.
 03-evaluation/figures/*
 !03-evaluation/figures/paper/
+!03-evaluation/figures/slides/
 # Public dataset builds (workflow.py release) and reproduce.py outputs
 /release/
 /reproduction/
