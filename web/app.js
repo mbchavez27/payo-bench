@@ -1,7 +1,7 @@
 // PayoBench pipeline demo. Renders data.json (real results) and example.json (invented example).
 
 const STAGES = [
-  ["collect", "Collect"], ["mask", "Mask"], ["sample", "Sample"], ["annotate", "Annotate"],
+  ["intro", "Overview"], ["collect", "Collect"], ["mask", "Mask"], ["sample", "Sample"], ["annotate", "Annotate"],
   ["taskA", "Task A"], ["taskB", "Task B"], ["rate", "Rate"], ["analyze", "Results"],
   ["discussion", "Discussion"], ["limits", "Limitations"], ["conclusion", "Conclusion"],
 ];
@@ -86,16 +86,60 @@ function renderHeadline(data) {
     "Each post has exactly one pick, so there are no ties. Raters did not know which reply came from where.";
 }
 
-function renderNav() {
-  $("stage-nav").innerHTML = STAGES.map(([id, label], i) => `<a href="#${id}">${i + 1}. ${label}</a>`).join("");
+// Slide deck: one stage per screen. Arrow keys, PageUp/PageDown (presenter clickers), swipes, buttons and tabs move it.
+function setupDeck() {
+  const slides = [...document.querySelectorAll(".slide")];
+  $("stage-nav").innerHTML = STAGES.map(([id, label], i) => `<a href="#${id}">${i ? `${i}. ` : ""}${label}</a>`).join("");
   const links = [...$("stage-nav").querySelectorAll("a")];
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${entry.target.id}`));
-    }
-  }, { rootMargin: "-40% 0px -55% 0px" });
-  document.querySelectorAll(".stage").forEach((s) => observer.observe(s));
+  slides.forEach((s) => [...s.querySelector(".inner").children].forEach((el, i) => el.style.setProperty("--i", i)));
+  let index = -1;
+
+  const go = (next, push = true) => {
+    next = Math.max(0, Math.min(slides.length - 1, next));
+    if (next === index) return;
+    slides.forEach((s, i) => {
+      s.classList.toggle("current", i === next);
+      s.classList.toggle("before", i < next);
+      s.classList.remove("play");
+    });
+    const slide = slides[next];
+    slide.scrollTop = 0;
+    void slide.offsetWidth; // restart the entrance animations
+    slide.classList.add("play");
+    links.forEach((a, i) => a.classList.toggle("active", i === next));
+    links[next].scrollIntoView({ block: "nearest", inline: "center" });
+    $("progress").style.width = `${(next / (slides.length - 1)) * 100}%`;
+    $("counter").textContent = `${next + 1} / ${slides.length}`;
+    $("prev").disabled = next === 0;
+    $("next").disabled = next === slides.length - 1;
+    if (push) history.replaceState(null, "", `#${slide.id}`);
+    index = next;
+  };
+  const byHash = () => Math.max(0, slides.findIndex((s) => `#${s.id}` === location.hash));
+
+  $("stage-nav").addEventListener("click", (e) => {
+    const a = e.target.closest("a");
+    if (!a) return;
+    e.preventDefault();
+    go(links.indexOf(a));
+  });
+  $("prev").addEventListener("click", () => go(index - 1));
+  $("next").addEventListener("click", () => go(index + 1));
+  document.addEventListener("keydown", (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest("input, textarea, select")) return;
+    const moves = { ArrowRight: index + 1, PageDown: index + 1, ArrowLeft: index - 1, PageUp: index - 1, Home: 0, End: slides.length - 1 };
+    if (e.key in moves) { e.preventDefault(); go(moves[e.key]); }
+  });
+  let touch = null;
+  $("deck").addEventListener("touchstart", (e) => { touch = e.touches[0]; }, { passive: true });
+  $("deck").addEventListener("touchend", (e) => {
+    if (!touch) return;
+    const t = e.changedTouches[0], dx = t.clientX - touch.clientX, dy = t.clientY - touch.clientY;
+    touch = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy) && !e.target.closest(".cm, .prompt")) go(index + (dx < 0 ? 1 : -1));
+  });
+  window.addEventListener("hashchange", () => go(byHash(), false));
+  go(byHash(), false);
 }
 
 function renderCollection(data, ex) {
@@ -208,7 +252,7 @@ function setupDefinitions(data) {
     const el = e.target.closest("[data-def]");
     if (el && el !== current) show(el); else if (!el) hide();
   });
-  window.addEventListener("scroll", hide, { passive: true });
+  document.addEventListener("scroll", hide, { capture: true, passive: true });
   document.addEventListener("keydown", (e) => e.key === "Escape" && hide());
 }
 
@@ -324,10 +368,10 @@ function renderFindings(data) {
 }
 
 async function main() {
+  setupDeck(); // first, so the deck works even if the data fails to load
   const [data, ex] = await Promise.all(["data.json", "example.json"].map((f) => fetch(f).then((r) => r.json())));
   renderHero(data);
   renderHeadline(data);
-  renderNav();
   renderCollection(data, ex);
   renderMasking(data, ex);
   renderSampling(data, ex);
@@ -339,6 +383,6 @@ async function main() {
 }
 
 main().catch((err) => {
-  document.querySelector("main").insertAdjacentHTML("afterbegin",
+  document.querySelector(".slide .inner").insertAdjacentHTML("afterbegin",
     `<p class="callout">Could not load data (${escapeHtml(String(err))}). Serve this folder over HTTP: <code>python -m http.server -d web</code>.</p>`);
 });
