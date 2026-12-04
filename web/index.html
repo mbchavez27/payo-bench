@@ -138,42 +138,42 @@
     </section>
     <section id="discussion" class="stage">
       <h2><span class="num">9</span> Discussion</h2>
-      <p>What the results suggest, in plain terms.</p>
-      <ol class="points">
-        <li><b>Hidden feelings are harder than cultural ones.</b> Posters often name hiya or sama ng loob outright, so the models catch them about as often as shared emotions. Emotions that are only implied get missed about four times out of five.</li>
-        <li><b>The models see emotion everywhere.</b> Neither model ever treated a post as a purely practical request, so someone asking a practical question may get an emotional reply instead.</li>
-        <li><b>Regional training changed the writing, not the reading.</b> SEA-LION recognised emotions no better than Gemma, yet raters preferred its replies most often.</li>
-        <li><b>The high empathy scores need care.</b> LLM replies were longer and more formulaic, and raters may reward that. Sounding empathic is not the same as understanding the person.</li>
-        <li><b>The advice was not individualist.</b> Both models gave more relational advice, which focuses on family and relationships, than community replies did. That runs against the worry that LLMs push Western individualism.</li>
-        <li><b>Better recognition alone won't fix the advice.</b> Giving the model the correct emotion did not change its replies. The gap is in how it responds.</li>
-      </ol>
+      <ul class="keys">
+        <li><b>Implied emotions are the hard part</b>, not culture-bound ones.</li>
+        <li><b>The models see emotion everywhere:</b> they never recognised a purely practical request.</li>
+        <li><b>Regional training changed the writing, not the reading.</b></li>
+        <li><b>Treat the empathy scores with care:</b> LLM replies were longer and more formulaic.</li>
+        <li><b>The advice was relational, not individualist.</b></li>
+        <li><b>Better recognition alone won't fix the advice.</b></li>
+      </ul>
     </section>
 
     <section id="limits" class="stage">
       <h2><span class="num">10</span> Limitations</h2>
-      <p>Read the results with these in mind.</p>
-      <div class="limits">
-        <div class="limit"><span class="ltag">Raters</span><p>Only two raters, both authors, and their agreement was low. Reply length and LLM writing style may have given away which reply came from a model.</p></div>
-        <div class="limit"><span class="ltag">Labels</span><p>Experts have not validated the codebook, annotators only agreed fairly well, and the oracle condition relies on the team's own labels. The keyword prescreen favoured posts where the emotion is stated outright.</p></div>
-        <div class="limit"><span class="ltag">Prompts</span><p>Only zero-shot prompts were tested, and the P-Oracle prompt is longer than P0.</p></div>
-        <div class="limit"><span class="ltag">Cause</span><p>The link between recognising the emotion and advice quality is correlational. Only the oracle comparison is a controlled test.</p></div>
-        <div class="limit"><span class="ltag">Scope</span><p>Only one subreddit and two 4B models were tested.</p></div>
-        <div class="limit"><span class="ltag">Sample size</span><p>With 214 posts for recognition and 60 for ratings, a null result means no effect was detected, not that there is none.</p></div>
-      </div>
+      <ul class="keys">
+        <li><b>Raters:</b> two authors with low agreement.</li>
+        <li><b>Labels:</b> codebook not validated by experts.</li>
+        <li><b>Prompts:</b> zero-shot only, and P-Oracle is longer than P0.</li>
+        <li><b>Cause:</b> only the oracle comparison is a controlled test.</li>
+        <li><b>Scope:</b> one subreddit, two 4B models.</li>
+        <li><b>Sample size:</b> null results mean no effect detected, not no effect.</li>
+      </ul>
     </section>
 
     <section id="conclusion" class="stage">
       <h2><span class="num">11</span> Conclusion and future work</h2>
-      <p class="lead">PayoBench is 214 Filipino help-seeking posts labelled for culture-bound and shared emotions.
-        On it, a general and a regionally adapted 4B model each recognised about 37% of emotions. Both struggled most with implied emotion and never recognised a purely practical request.
-        Raters found their advice as helpful as community replies and more empathic, but giving the model the correct emotion did not improve it. The main limit is how the models respond, not what they perceive.</p>
+      <ul class="keys">
+        <li><b>About 37%</b> of emotions recognised by both models.</li>
+        <li><b>Advice</b> rated as helpful as community replies, and more empathic.</li>
+        <li><b>The bottleneck is response, not perception.</b></li>
+      </ul>
       <h3 class="sub">Next steps</h3>
-      <div class="next">
-        <div class="card"><div class="rq">Models</div><h3>Go bigger and wider</h3><p>Test larger models and other regionally adapted LLMs to see whether these patterns hold beyond 4B.</p></div>
-        <div class="card"><div class="rq">Prompting</div><h3>Help the model think first</h3><p>Try few-shot examples, reasoning before answering, and planning the support strategy before writing, especially for implied emotions and practical requests.</p></div>
-        <div class="card"><div class="rq">Codebook</div><h3>Sharpen the labels</h3><p>Get expert validation, allow more than one emotion per post, and add a clearer rule for when no emotional support is needed.</p></div>
-        <div class="card"><div class="rq">Data</div><h3>Beyond one subreddit</h3><p>Extend the benchmark to other Filipino communities once the codebook is refined.</p></div>
-      </div>
+      <ul class="keys">
+        <li>Test larger and other regional models.</li>
+        <li>Try few-shot, reasoning-first and strategy-planning prompts.</li>
+        <li>Refine the codebook: expert validation, multiple emotions, a no-support rule.</li>
+        <li>Extend beyond one subreddit.</li>
+      </ul>
     </section>
   </main>
 

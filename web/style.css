@@ -197,3 +197,5 @@ footer { max-width: 960px; margin: 0 auto; padding: 1.5rem 1.5rem 3rem; color: v
 .lead { font-size: 1.05rem; max-width: 72ch; }
 .next { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
 @media (max-width: 760px) { .limits, .next { grid-template-columns: 1fr; } }
+.keys { margin: 0.6rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; color: #3c4043; }
+.keys b { color: var(--ink); }
