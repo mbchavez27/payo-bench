@@ -1,0 +1,22 @@
+{
+ "_note": "Invented for the demo. This is not a real r/AdvicePH post, and the replies below are illustrative, not actual model outputs.",
+ "raw": {
+  "problem": "Paano ko sasabihin sa tita ko na hindi ko na kaya magpahiram ulit? Si Tita Marites kasi pangatlong beses na this year.",
+  "context": "Fresh grad ako, ₱18k lang sahod ko. Malaki utang na loob namin sa kanya noong nagkasakit si Papa, kaya nahihiya akong tumanggi. Pero kulang na rin ako every cutoff."
+ },
+ "masked": {
+  "problem": "Paano ko sasabihin sa tita ko na hindi ko na kaya magpahiram ulit? Si Tita [NAME] kasi pangatlong beses na this year.",
+  "context": "Fresh grad ako, ₱18k lang sahod ko. Malaki utang na loob namin sa kanya noong nagkasakit si Papa, kaya nahihiya akong tumanggi. Pero kulang na rin ako every cutoff."
+ },
+ "prescreen": {"keywords_hit": ["nahihiya", "utang na loob", "tita"], "stratum": "likely cultural (2/3 of the sample)"},
+ "gold": {"emotion": "hiya", "cultural_concept": "utang_na_loob", "expression": "explicit", "domain": "money"},
+ "task_a": {
+  "gemma": {"emotion": "konsensya", "cultural_concept": "utang_na_loob", "confidence": 80},
+  "sealion": {"emotion": "hiya", "cultural_concept": "utang_na_loob", "confidence": 85}
+ },
+ "replies": {
+  "community": "Valid na tumanggi ka. Sabihin mo lang na tight din budget mo ngayon, hindi mo kailangan mag-explain nang sobra.",
+  "P0": "Naiintindihan ko kung bakit mahirap ito para sa'yo, lalo na't malaki ang naitulong ng tita mo sa pamilya ninyo. Pero okay lang na unahin mo rin ang sarili mong pangangailangan. Puwede mong sabihin nang mahinahon na gusto mo sanang tumulong pero hindi kaya ng budget mo ngayon. Hindi ibig sabihin na nakalimutan mo na ang tulong niya.",
+  "P-Oracle": "Ramdam ko yung hiya mo, lalo na't malaki ang utang na loob ninyo sa kanya. Pero ang pagtanggi ngayon ay hindi pagiging walang utang na loob. Kausapin mo siya nang personal at magalang, at ipaliwanag mo ang sitwasyon mo. Puwede ka ring mag-alok ng ibang paraan ng pagtulong na kaya mo."
+ }
+}

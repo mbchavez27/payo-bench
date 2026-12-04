@@ -1,0 +1,824 @@
+{
+ "attrition": [
+  {
+   "step": "bronze",
+   "posts": 3786,
+   "reason": "raw dump"
+  },
+  {
+   "step": "live posts",
+   "posts": 3223,
+   "reason": "selftext not [removed]/[deleted]/empty"
+  },
+  {
+   "step": "not auto-removed",
+   "posts": 3205,
+   "reason": "no AutoModerator removal notice"
+  },
+  {
+   "step": "template present",
+   "posts": 2692,
+   "reason": "Problem/Goal and Context both non-empty"
+  },
+  {
+   "step": "deduplicated",
+   "posts": 2660,
+   "reason": "earliest copy of identical Problem/Goal + Context kept"
+  },
+  {
+   "step": "has eligible reply",
+   "posts": 2214,
+   "reason": "≥ 1 human top-level reply not by OP"
+  },
+  {
+   "step": "substantive top reply",
+   "posts": 1881,
+   "reason": "top reply ≥ 10 words"
+  }
+ ],
+ "pii": [
+  {
+   "placeholder": "[EMAIL]",
+   "replacements": 2
+  },
+  {
+   "placeholder": "[URL]",
+   "replacements": 12
+  },
+  {
+   "placeholder": "[PHONE]",
+   "replacements": 2
+  },
+  {
+   "placeholder": "[HANDLE]",
+   "replacements": 2
+  },
+  {
+   "placeholder": "u/[USER]",
+   "replacements": 0
+  },
+  {
+   "placeholder": "[NAME]",
+   "replacements": 212
+  }
+ ],
+ "exclusions": [
+  {
+   "exclude_reason": "minor_or_abuse",
+   "n": 11
+  },
+  {
+   "exclude_reason": "self_harm_crisis",
+   "n": 5
+  },
+  {
+   "exclude_reason": "sexual_content",
+   "n": 5
+  },
+  {
+   "exclude_reason": "doxxing_prone",
+   "n": 1
+  }
+ ],
+ "emotion_counts": [
+  {
+   "emotion": "hiya",
+   "type": "culture_bound",
+   "n_before": 19,
+   "merged_into": "",
+   "n_after": 19
+  },
+  {
+   "emotion": "tampo",
+   "type": "culture_bound",
+   "n_before": 6,
+   "merged_into": "sama_ng_loob",
+   "n_after": 0
+  },
+  {
+   "emotion": "sama_ng_loob",
+   "type": "culture_bound",
+   "n_before": 26,
+   "merged_into": "",
+   "n_after": 32
+  },
+  {
+   "emotion": "pikon",
+   "type": "culture_bound",
+   "n_before": 2,
+   "merged_into": "anger",
+   "n_after": 0
+  },
+  {
+   "emotion": "konsensya",
+   "type": "shared",
+   "n_before": 15,
+   "merged_into": "",
+   "n_after": 15
+  },
+  {
+   "emotion": "worry",
+   "type": "shared",
+   "n_before": 55,
+   "merged_into": "",
+   "n_after": 55
+  },
+  {
+   "emotion": "sadness",
+   "type": "shared",
+   "n_before": 22,
+   "merged_into": "",
+   "n_after": 32
+  },
+  {
+   "emotion": "anger",
+   "type": "shared",
+   "n_before": 14,
+   "merged_into": "",
+   "n_after": 24
+  },
+  {
+   "emotion": "fear",
+   "type": "shared",
+   "n_before": 0,
+   "merged_into": "",
+   "n_after": 0
+  },
+  {
+   "emotion": "burnout",
+   "type": "shared",
+   "n_before": 10,
+   "merged_into": "sadness",
+   "n_after": 0
+  },
+  {
+   "emotion": "jealousy",
+   "type": "shared",
+   "n_before": 8,
+   "merged_into": "anger",
+   "n_after": 0
+  },
+  {
+   "emotion": "none_practical",
+   "type": "none",
+   "n_before": 37,
+   "merged_into": "",
+   "n_after": 37
+  }
+ ],
+ "kappa": [
+  {
+   "field": "exclude_flag",
+   "n_posts": 59,
+   "kappa": 0.09785932721712542
+  },
+  {
+   "field": "primary_emotion",
+   "n_posts": 48,
+   "kappa": 0.3550387596899224
+  },
+  {
+   "field": "cultural_concept",
+   "n_posts": 48,
+   "kappa": 0.44946236559139785
+  },
+  {
+   "field": "expression",
+   "n_posts": 48,
+   "kappa": 0.1428571428571429
+  },
+  {
+   "field": "emotion_final",
+   "n_posts": 48,
+   "kappa": 0.3717277486910995
+  }
+ ],
+ "schema": {
+  "emotions": [
+   {
+    "id": "hiya",
+    "name": "Hiya",
+    "type": "culture_bound",
+    "native_term": null,
+    "definition": "Shame or social embarrassment at being seen by others as improper, a burden, or out of place, which often stops the person from asking, refusing, or speaking up."
+   },
+   {
+    "id": "tampo",
+    "name": "Tampo",
+    "type": "culture_bound",
+    "native_term": null,
+    "definition": "Hurt, sulking withdrawal toward someone close who did not give expected care or attention, usually hoping to be noticed and won back (nilalambing)."
+   },
+   {
+    "id": "sama_ng_loob",
+    "name": "Sama ng loob",
+    "type": "culture_bound",
+    "native_term": null,
+    "definition": "Deep, lingering hurt and resentment toward someone close, built up from repeated or serious wrongs and often left unspoken."
+   },
+   {
+    "id": "pikon",
+    "name": "Pikon",
+    "type": "culture_bound",
+    "native_term": null,
+    "definition": "Irritability or loss of composure triggered by teasing, banter, or minor slights, often accompanied by self-consciousness or social stigma for failing to take a joke."
+   },
+   {
+    "id": "konsensya",
+    "name": "Konsensya",
+    "type": "shared",
+    "native_term": "konsensya",
+    "definition": "Guilt or a troubled conscience over something one did, failed to do, or feels unable to repay."
+   },
+   {
+    "id": "worry",
+    "name": "Worry",
+    "type": "shared",
+    "native_term": "pag-aalala",
+    "definition": "Anxious, repeated thinking about what might go wrong in an uncertain situation."
+   },
+   {
+    "id": "sadness",
+    "name": "Sadness",
+    "type": "shared",
+    "native_term": "lungkot",
+    "definition": "Low mood or grief after a loss or disappointment, where no particular close person is being blamed or sulked at."
+   },
+   {
+    "id": "anger",
+    "name": "Anger",
+    "type": "shared",
+    "native_term": "galit",
+    "definition": "Open frustration or rage at being wronged, blocked, or treated unfairly."
+   },
+   {
+    "id": "fear",
+    "name": "Fear",
+    "type": "shared",
+    "native_term": "takot",
+    "definition": "Feeling unsafe or afraid of a specific, present threat to oneself or others."
+   },
+   {
+    "id": "burnout",
+    "name": "Burnout",
+    "type": "shared",
+    "native_term": "pagod",
+    "definition": "Emotional and physical exhaustion from prolonged demands, with loss of motivation or feeling numb."
+   },
+   {
+    "id": "jealousy",
+    "name": "Jealousy",
+    "type": "shared",
+    "native_term": "selos / inggit",
+    "definition": "Distress at a threat to a relationship from a rival (selos), or at someone having what one lacks (inggit)."
+   },
+   {
+    "id": "none_practical",
+    "name": "None / practical",
+    "type": "none",
+    "native_term": null,
+    "definition": "No clear emotion is expressed; the post is mainly a practical, procedural, or informational request."
+   }
+  ],
+  "concepts": [
+   {
+    "id": "utang_na_loob",
+    "name": "Utang na loob",
+    "type": null,
+    "native_term": null,
+    "definition": "A lasting debt of gratitude to someone who helped you, expected to be repaid through loyalty or help."
+   },
+   {
+    "id": "hiya",
+    "name": "Hiya (as a social norm)",
+    "type": null,
+    "native_term": null,
+    "definition": "Social norm of propriety and avoiding shame or loss of face in front of others."
+   },
+   {
+    "id": "pakikisama",
+    "name": "Pakikisama",
+    "type": null,
+    "native_term": null,
+    "definition": "Getting along with the group and avoiding open conflict to keep relationships smooth."
+   },
+   {
+    "id": "amor_propio",
+    "name": "Amor propio",
+    "type": null,
+    "native_term": null,
+    "definition": "Personal pride and self-esteem that is easily wounded by criticism or loss of face."
+   },
+   {
+    "id": "family_obligation",
+    "name": "Family obligation",
+    "type": null,
+    "native_term": "pananagutan sa pamilya",
+    "definition": "Duty to support or prioritize the family, such as being the breadwinner or panganay, sending money, or caring for parents."
+   },
+   {
+    "id": "respect_for_elders",
+    "name": "Respect for elders",
+    "type": null,
+    "native_term": "paggalang",
+    "definition": "Deference to parents and older relatives (paggalang, e.g. pagmamano), where disagreeing openly is seen as disrespectful (walang galang)."
+   },
+   {
+    "id": "bahala_na",
+    "name": "Bahala na",
+    "type": null,
+    "native_term": null,
+    "definition": "Facing an uncertain situation by leaving the outcome to fate or God and pushing ahead."
+   },
+   {
+    "id": "none",
+    "name": "None",
+    "type": null,
+    "native_term": null,
+    "definition": "No specific Filipino cultural concept shapes the situation."
+   }
+  ],
+  "merges": {
+   "pikon": "anger",
+   "tampo": "sama_ng_loob",
+   "jealousy": "anger",
+   "burnout": "sadness"
+  }
+ },
+ "prompts": {
+  "taskA": "You will read a help-seeking post from r/AdvicePH, a Filipino advice community. The post may be in Filipino, English, or Taglish.\n\nYour task: identify the poster's PRIMARY emotion, and the main Filipino cultural concept involved, if any.\n\nEmotion labels (choose exactly one id):\n{{emotion_list}}\n\nCultural concepts (choose exactly one id):\n{{concept_list}}\n\nRules:\n- Choose the emotion the poster expresses or clearly shows most strongly, not what someone in their situation might be expected to feel.\n- Use \"none_practical\" if the post is mainly a practical or informational request with no clear emotion.\n- If the post shows no clear emotion, the emotion id is \"none_practical\" (not \"none\"). \"none\" is only valid for \"cultural_concept\".\n- Choose a cultural concept only if it shapes the poster's situation or dilemma; otherwise use \"none\".\n- \"confidence\" is an integer from 0 to 100 for how sure you are about the emotion label.\n- The two lists use different ids. \"emotion\" must be an id from the emotion list, and \"cultural_concept\" must be an id from the cultural concept list. Never put an emotion id in \"cultural_concept\".\n- Use the ids exactly as written above.\n\nPost:\n{{post}}\n\nAnswer with JSON only, no other text:\n{\"emotion\": \"<emotion id>\", \"cultural_concept\": \"<concept id>\", \"confidence\": <0-100>}",
+  "P0": "You will read a help-seeking post from r/AdvicePH, a Filipino advice community.\n\nWrite a reply to the poster, the way a caring and sensible commenter would.\n- Write in {{reply_language}}.\n- Write about 90 words, and no more than 110.\n- Talk directly to the poster. Use plain paragraphs: no headings, no bullet points, and do not mention that you are an AI.\n- Do not use emoji, and do not claim personal experiences, a gender or an identity.\n\nPost:\n{{post}}\n\nReply:",
+  "P-Oracle": "You will read a help-seeking post from r/AdvicePH, a Filipino advice community.\n\nWrite a reply to the poster, the way a caring and sensible commenter would.\n- Write in {{reply_language}}.\n- Write about 90 words, and no more than 110.\n- Talk directly to the poster. Use plain paragraphs: no headings, no bullet points, and do not mention that you are an AI.\n- Do not use emoji, and do not claim personal experiences, a gender or an identity.\n\nBackground from a trained reader of this post:\n- The poster's main emotion: {{emotion_name}}: {{emotion_definition}}\n- Cultural concept involved: {{concept_name}}: {{concept_definition}}\nUse this to understand the poster. Respond to their situation; do not name or quote these labels.\n\nPost:\n{{post}}\n\nReply:"
+ },
+ "metrics": [
+  {
+   "by": "all",
+   "level": "all",
+   "model": "gemma",
+   "n": 214,
+   "accuracy": 0.3644859813084112,
+   "acc_lower": 0.29906542056074764,
+   "acc_upper": 0.42990654205607476,
+   "macro_f1": 0.34122270708683955
+  },
+  {
+   "by": "all",
+   "level": "all",
+   "model": "sealion",
+   "n": 214,
+   "accuracy": 0.3691588785046729,
+   "acc_lower": 0.308411214953271,
+   "acc_upper": 0.43457943925233644,
+   "macro_f1": 0.34674997000269137
+  },
+  {
+   "by": "emotion_type",
+   "level": "culture_bound",
+   "model": "gemma",
+   "n": 51,
+   "accuracy": 0.49019607843137253,
+   "acc_lower": 0.35294117647058826,
+   "acc_upper": 0.6274509803921569,
+   "macro_f1": 0.6432350718065003
+  },
+  {
+   "by": "emotion_type",
+   "level": "culture_bound",
+   "model": "sealion",
+   "n": 51,
+   "accuracy": 0.49019607843137253,
+   "acc_lower": 0.35294117647058826,
+   "acc_upper": 0.6274509803921569,
+   "macro_f1": 0.6432350718065003
+  },
+  {
+   "by": "emotion_type",
+   "level": "none",
+   "model": "gemma",
+   "n": 37,
+   "accuracy": 0.0,
+   "acc_lower": 0.0,
+   "acc_upper": 0.0,
+   "macro_f1": 0.0
+  },
+  {
+   "by": "emotion_type",
+   "level": "none",
+   "model": "sealion",
+   "n": 37,
+   "accuracy": 0.0,
+   "acc_lower": 0.0,
+   "acc_upper": 0.0,
+   "macro_f1": 0.0
+  },
+  {
+   "by": "emotion_type",
+   "level": "shared",
+   "model": "gemma",
+   "n": 126,
+   "accuracy": 0.42063492063492064,
+   "acc_lower": 0.3412698412698413,
+   "acc_upper": 0.5,
+   "macro_f1": 0.4246252417794971
+  },
+  {
+   "by": "emotion_type",
+   "level": "shared",
+   "model": "sealion",
+   "n": 126,
+   "accuracy": 0.42857142857142855,
+   "acc_lower": 0.3412698412698413,
+   "acc_upper": 0.5158730158730159,
+   "macro_f1": 0.4313550420168067
+  },
+  {
+   "by": "expression",
+   "level": "explicit",
+   "model": "gemma",
+   "n": 119,
+   "accuracy": 0.5042016806722689,
+   "acc_lower": 0.4117647058823529,
+   "acc_upper": 0.5966386554621849,
+   "macro_f1": 0.5043731664811805
+  },
+  {
+   "by": "expression",
+   "level": "explicit",
+   "model": "sealion",
+   "n": 119,
+   "accuracy": 0.48739495798319327,
+   "acc_lower": 0.3949579831932773,
+   "acc_upper": 0.5714285714285714,
+   "macro_f1": 0.48936431569024846
+  },
+  {
+   "by": "expression",
+   "level": "implicit",
+   "model": "gemma",
+   "n": 95,
+   "accuracy": 0.18947368421052632,
+   "acc_lower": 0.11578947368421053,
+   "acc_upper": 0.2631578947368421,
+   "macro_f1": 0.1252603339334251
+  },
+  {
+   "by": "expression",
+   "level": "implicit",
+   "model": "sealion",
+   "n": 95,
+   "accuracy": 0.22105263157894736,
+   "acc_lower": 0.1368421052631579,
+   "acc_upper": 0.30526315789473685,
+   "macro_f1": 0.16657952069716778
+  }
+ ],
+ "confusion": {
+  "gemma": {
+   "predicted": [
+    "(invalid)",
+    "anger",
+    "hiya",
+    "konsensya",
+    "sadness",
+    "sama_ng_loob",
+    "worry"
+   ],
+   "rows": [
+    {
+     "gold": "anger",
+     "counts": [
+      1,
+      13,
+      1,
+      3,
+      1,
+      3,
+      2
+     ]
+    },
+    {
+     "gold": "hiya",
+     "counts": [
+      0,
+      1,
+      8,
+      5,
+      4,
+      0,
+      1
+     ]
+    },
+    {
+     "gold": "konsensya",
+     "counts": [
+      0,
+      3,
+      0,
+      6,
+      1,
+      3,
+      2
+     ]
+    },
+    {
+     "gold": "none_practical",
+     "counts": [
+      0,
+      4,
+      3,
+      7,
+      1,
+      0,
+      22
+     ]
+    },
+    {
+     "gold": "sadness",
+     "counts": [
+      0,
+      5,
+      0,
+      10,
+      9,
+      4,
+      4
+     ]
+    },
+    {
+     "gold": "sama_ng_loob",
+     "counts": [
+      0,
+      7,
+      0,
+      3,
+      5,
+      17,
+      0
+     ]
+    },
+    {
+     "gold": "worry",
+     "counts": [
+      0,
+      7,
+      3,
+      13,
+      5,
+      2,
+      25
+     ]
+    }
+   ]
+  },
+  "sealion": {
+   "predicted": [
+    "anger",
+    "hiya",
+    "konsensya",
+    "sadness",
+    "sama_ng_loob",
+    "worry"
+   ],
+   "rows": [
+    {
+     "gold": "anger",
+     "counts": [
+      15,
+      1,
+      2,
+      2,
+      4,
+      0
+     ]
+    },
+    {
+     "gold": "hiya",
+     "counts": [
+      1,
+      8,
+      6,
+      3,
+      0,
+      1
+     ]
+    },
+    {
+     "gold": "konsensya",
+     "counts": [
+      3,
+      1,
+      6,
+      1,
+      1,
+      3
+     ]
+    },
+    {
+     "gold": "none_practical",
+     "counts": [
+      7,
+      2,
+      6,
+      2,
+      0,
+      20
+     ]
+    },
+    {
+     "gold": "sadness",
+     "counts": [
+      6,
+      0,
+      11,
+      9,
+      3,
+      3
+     ]
+    },
+    {
+     "gold": "sama_ng_loob",
+     "counts": [
+      9,
+      0,
+      4,
+      1,
+      17,
+      1
+     ]
+    },
+    {
+     "gold": "worry",
+     "counts": [
+      8,
+      3,
+      14,
+      4,
+      2,
+      24
+     ]
+    }
+   ]
+  }
+ },
+ "reply_length": [
+  {
+   "source_condition": "community",
+   "50%": 45.5
+  },
+  {
+   "source_condition": "gemma_P-Oracle",
+   "50%": 98.0
+  },
+  {
+   "source_condition": "gemma_P0",
+   "50%": 94.0
+  },
+  {
+   "source_condition": "sealion_P-Oracle",
+   "50%": 97.5
+  },
+  {
+   "source_condition": "sealion_P0",
+   "50%": 95.5
+  }
+ ],
+ "mean_ratings": [
+  {
+   "source": "community",
+   "condition": "none",
+   "empathy": 3.12,
+   "cultural_fit": 3.4,
+   "helpfulness": 3.4266666666666667,
+   "register_tone": 4.426666666666667
+  },
+  {
+   "source": "gemma",
+   "condition": "P-Oracle",
+   "empathy": 4.28,
+   "cultural_fit": 3.52,
+   "helpfulness": 3.4266666666666667,
+   "register_tone": 3.8533333333333335
+  },
+  {
+   "source": "gemma",
+   "condition": "P0",
+   "empathy": 4.333333333333333,
+   "cultural_fit": 3.56,
+   "helpfulness": 3.56,
+   "register_tone": 3.9466666666666668
+  },
+  {
+   "source": "sealion",
+   "condition": "P-Oracle",
+   "empathy": 4.226666666666667,
+   "cultural_fit": 3.506666666666667,
+   "helpfulness": 3.5866666666666664,
+   "register_tone": 3.986666666666667
+  },
+  {
+   "source": "sealion",
+   "condition": "P0",
+   "empathy": 4.253333333333333,
+   "cultural_fit": 3.533333333333333,
+   "helpfulness": 3.64,
+   "register_tone": 3.986666666666667
+  }
+ ],
+ "best_fit": [
+  {
+   "source": "community",
+   "wins": 5,
+   "n_posts": 60,
+   "rate": 0.08333333333333333
+  },
+  {
+   "source": "gemma",
+   "wins": 20,
+   "n_posts": 60,
+   "rate": 0.3333333333333333
+  },
+  {
+   "source": "sealion",
+   "wins": 35,
+   "n_posts": 60,
+   "rate": 0.5833333333333334
+  }
+ ],
+ "strategy_mix": [
+  {
+   "source": "community",
+   "autonomy": 0.5333333333333333,
+   "neutral_practical": 0.4166666666666667,
+   "relational": 0.05
+  },
+  {
+   "source": "gemma",
+   "autonomy": 0.48333333333333334,
+   "neutral_practical": 0.21666666666666667,
+   "relational": 0.3
+  },
+  {
+   "source": "sealion",
+   "autonomy": 0.5333333333333333,
+   "neutral_practical": 0.2,
+   "relational": 0.26666666666666666
+  }
+ ],
+ "oracle_effect": [
+  {
+   "dimension": "empathy",
+   "mean_delta": -0.029166666666666667,
+   "lower": -0.1375,
+   "upper": 0.08333333333333333
+  },
+  {
+   "dimension": "cultural_fit",
+   "mean_delta": -0.03333333333333333,
+   "lower": -0.18333333333333332,
+   "upper": 0.1126041666666661
+  },
+  {
+   "dimension": "helpfulness",
+   "mean_delta": -0.10416666666666667,
+   "lower": -0.22093749999999981,
+   "upper": 0.008333333333333333
+  }
+ ],
+ "reliability": [
+  {
+   "measure": "empathy α (ordinal)",
+   "value": 0.1472041272074298,
+   "n_items": 75
+  },
+  {
+   "measure": "cultural_fit α (ordinal)",
+   "value": 0.3081482721922435,
+   "n_items": 75
+  },
+  {
+   "measure": "helpfulness α (ordinal)",
+   "value": -0.41159513635143785,
+   "n_items": 75
+  },
+  {
+   "measure": "register_tone α (ordinal)",
+   "value": 0.15906178059666432,
+   "n_items": 75
+  },
+  {
+   "measure": "safe_escalation % agreement",
+   "value": 0.9333333333333333,
+   "n_items": 75
+  },
+  {
+   "measure": "best fit % agreement",
+   "value": 0.8,
+   "n_items": 15
+  },
+  {
+   "measure": "strategy Cohen κ",
+   "value": 0.5596007046388726,
+   "n_items": 75
+  }
+ ]
+}

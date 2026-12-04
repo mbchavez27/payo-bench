@@ -116,6 +116,7 @@ The repo reads top to bottom in pipeline order. Each medallion layer sits inside
 02-llm/gold/               Frozen benchmark artifacts + Gemma / SEA-LION outputs
 02-llm/work/               Sheets for annotators and raters (gitignored; contain post text)
 03-evaluation/             Workflow commands, statistics, notebooks
+web/                       Static demo site that walks through the pipeline (see web/README.md)
 ```
 
 | Layer  | Location                   | Rule                                        |
