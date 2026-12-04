@@ -33,13 +33,13 @@ def table(notebook: str, stem: str, **kwargs) -> pd.DataFrame:
 
 
 def enlarge(fig: plt.Figure, height: float, font_scale: float = FONT_SCALE,
-            margins: dict | None = None) -> plt.Figure:
+            margins: dict | None = None, width: float = WIDTH) -> plt.Figure:
     """
     Resize a paper figure to slide width and scale its text, lines and markers to match.
 
     margins: fixed subplots_adjust values, for figures whose long tick labels tight_layout cannot share out.
     """
-    fig.set_size_inches(WIDTH, height)
+    fig.set_size_inches(width, height)
     for text in fig.findobj(mpl.text.Text):
         text.set_fontsize(text.get_fontsize() * font_scale)
     for line in fig.findobj(mpl.lines.Line2D):
@@ -80,14 +80,15 @@ def main() -> None:
     sensitivity = table("02-emotion-recognition", "sensitivity_tests")
     contrasts = table("03-advice-quality", "h2a_contrasts")
     margin = CFG["analysis"]["margin_points"]
-    save(F.hypothesis_tests(holm, sensitivity, contrasts, margin), "fig3_hypothesis_tests", 8.0, font_scale=1.35,
-         margins={"left": 0.22, "right": 0.98, "top": 0.95, "bottom": 0.14, "wspace": 1.45})
+    save(F.hypothesis_tests(holm, sensitivity, contrasts, margin), "fig3_hypothesis_tests", 7.5, font_scale=1.35,
+         margins={"left": 0.16, "right": 0.99, "top": 0.95, "bottom": 0.15, "wspace": 0.8}, width=16.0)
     # each panel alone, full slide width: (a) recognition odds ratios, (b) advice rating differences
-    for keep, stem, height, box in ((0, "fig3a_recognition_tests", 4.6, (0.27, 0.27, 0.68, 0.64)),
-                                    (1, "fig3b_advice_tests", 7.5, (0.36, 0.1, 0.6, 0.84))):
+    # wider than the other figures (16 in) so the plot area runs the full slide width, labels included
+    for keep, stem, height, box in ((0, "fig3a_recognition_tests", 4.6, (0.17, 0.27, 0.81, 0.64)),
+                                    (1, "fig3b_advice_tests", 6.2, (0.24, 0.1, 0.74, 0.84))):
         fig = F.hypothesis_tests(holm, sensitivity, contrasts, margin)
         fig.delaxes(fig.axes[1 - keep])
-        enlarge(fig, height, font_scale=1.35, margins={"left": 0})  # skip tight_layout; placed by hand below
+        enlarge(fig, height, font_scale=1.35, margins={"left": 0}, width=16.0)  # skip tight_layout; placed by hand below
         fig.axes[0].set_position(box)
         fig.savefig(OUT / f"{stem}.png", dpi=200)
         plt.close(fig)
