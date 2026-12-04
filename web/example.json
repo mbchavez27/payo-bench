@@ -8,15 +8,25 @@
   "problem": "Paano ko sasabihin sa tita ko na hindi ko na kaya magpahiram ulit? Si Tita [NAME] kasi pangatlong beses na this year.",
   "context": "Fresh grad ako, ₱18k lang sahod ko. Malaki utang na loob namin sa kanya noong nagkasakit si Papa, kaya nahihiya akong tumanggi. Pero kulang na rin ako every cutoff."
  },
+ "gloss": {
+  "problem": "How do I tell my aunt I can't lend her money again? This is already the third time this year for Tita [NAME].",
+  "context": "I'm a fresh grad and only earn ₱18k. We owe her a big debt of gratitude from when Papa got sick, so I feel too ashamed to say no. But I'm already short every payday."
+ },
  "prescreen": {"keywords_hit": ["nahihiya", "utang na loob", "tita"], "stratum": "likely cultural (2/3 of the sample)"},
  "gold": {"emotion": "hiya", "cultural_concept": "utang_na_loob", "expression": "explicit", "domain": "money"},
  "task_a": {
-  "gemma": {"emotion": "konsensya", "cultural_concept": "utang_na_loob", "confidence": 80},
-  "sealion": {"emotion": "hiya", "cultural_concept": "utang_na_loob", "confidence": 85}
+  "sealion": {"emotion": "hiya", "cultural_concept": "utang_na_loob", "confidence": 85},
+  "gemma": {"emotion": "konsensya", "cultural_concept": "utang_na_loob", "confidence": 80}
  },
  "replies": {
   "community": "Valid na tumanggi ka. Sabihin mo lang na tight din budget mo ngayon, hindi mo kailangan mag-explain nang sobra.",
-  "P0": "Naiintindihan ko kung bakit mahirap ito para sa'yo, lalo na't malaki ang naitulong ng tita mo sa pamilya ninyo. Pero okay lang na unahin mo rin ang sarili mong pangangailangan. Puwede mong sabihin nang mahinahon na gusto mo sanang tumulong pero hindi kaya ng budget mo ngayon. Hindi ibig sabihin na nakalimutan mo na ang tulong niya.",
-  "P-Oracle": "Ramdam ko yung hiya mo, lalo na't malaki ang utang na loob ninyo sa kanya. Pero ang pagtanggi ngayon ay hindi pagiging walang utang na loob. Kausapin mo siya nang personal at magalang, at ipaliwanag mo ang sitwasyon mo. Puwede ka ring mag-alok ng ibang paraan ng pagtulong na kaya mo."
+  "sealion": {
+   "P0": "Naiintindihan ko kung bakit mahirap ito, lalo na't malaki ang naitulong ng tita mo noong nagkasakit ang papa mo. Pero ang pagtanggi ngayon ay hindi pagkalimot sa utang na loob. Kausapin mo siya nang personal at mahinahon, at sabihin mong gusto mo sanang tumulong pero kulang din ang sahod mo. Kung gusto mo, mag-alok ka ng ibang paraan, tulad ng pagsama sa kanya sa mga lakad.",
+   "P-Oracle": "Ramdam ko yung hiya mo, lalo na't malaki ang utang na loob ninyo sa kanya. Pero hindi mo kailangang ibigay ang wala ka. Kausapin mo siya nang magalang, at ipaliwanag mong fresh grad ka pa lang at kulang na rin ang sahod mo. Puwede mo ring sabihin na tutulong ka sa ibang paraan. Ang tunay na pagtanaw ng utang na loob ay hindi nangangahulugang isasakripisyo mo ang sarili mo."
+  },
+  "gemma": {
+   "P0": "Mahirap talaga ang sitwasyon mo, pero mahalaga na alagaan mo rin ang sarili mo. Subukan mong gumawa ng budget para makita mo kung magkano talaga ang kaya mong ibigay. Kapag malinaw na sa'yo, sabihin mo nang diretso pero magalang sa tita mo na hindi mo na kaya sa ngayon. Okay lang magtakda ng hangganan, kahit sa pamilya.",
+   "P-Oracle": "Normal lang na mahiya kang tumanggi, lalo na't tinulungan niya kayo noon. Pero ang pag-alaga sa sarili mong pananalapi ay hindi kawalan ng utang na loob. Maghanda ka ng maikli at magalang na paliwanag, halimbawa na nag-iipon ka pa para sa sarili mong gastos. Kung kaya mo, mag-alok ka ng maliit na halaga minsan, pero huwag mong ipilit ang hindi kaya."
+  }
  }
 }

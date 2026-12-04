@@ -8,12 +8,23 @@
 </head>
 <body>
   <header class="hero">
-    <p class="eyebrow">Payo Benchmark</p>
+    <p class="eyebrow">PayoBench</p>
     <h1>Can LLMs read Filipino emotions, and give good payo?</h1>
     <p class="lede">214 Filipino and Taglish help-seeking posts from r/AdvicePH, labelled for culture-bound and shared emotions.
-      Two 4B models that share one base (Gemma 3 and SEA-LION v4) were tested on recognising the emotion and on giving advice.</p>
+      Two 4B models that share one base were tested on recognising the emotion and on giving advice.</p>
+    <div class="badges">
+      <span class="badge sealion"><i></i>SEA-LION v4 4B <small>regionally adapted</small></span>
+      <span class="vs">vs</span>
+      <span class="badge gemma"><i></i>Gemma 3 4B <small>general base</small></span>
+    </div>
     <div class="stats" id="hero-stats"></div>
   </header>
+
+  <section class="glance">
+    <p class="takeaway" id="headline-takeaway"></p>
+    <div class="headline-bar" id="headline-bar"></div>
+    <p class="caption" id="headline-caption"></p>
+  </section>
 
   <nav class="stages" id="stage-nav"></nav>
 
@@ -22,6 +33,7 @@
       <h2><span class="num">1</span> Collection</h2>
       <p>Posts from r/AdvicePH, a subreddit whose posts must follow a <b>Problem/Goal · Context</b> template.
         Each post we kept needed a top-voted community reply of at least 10 words.</p>
+      <p class="takeaway" id="funnel-takeaway"></p>
       <div class="funnel" id="funnel"></div>
       <div class="example"><div class="tag">Example post (invented)</div><div id="ex-raw"></div></div>
     </section>
@@ -29,9 +41,10 @@
     <section id="mask" class="stage">
       <h2><span class="num">2</span> PII masking</h2>
       <p>Personal details were masked with regular expressions, a Tagalog NER model and a manual pass, before anyone annotated or ran a model.</p>
+      <p class="takeaway" id="pii-takeaway"></p>
       <div class="bars" id="pii"></div>
       <div class="example">
-        <div class="tag">Example <button class="toggle" id="mask-toggle">show masked</button></div>
+        <div class="tag">Example <button class="pill" id="mask-toggle">show masked</button></div>
         <div id="ex-mask"></div>
       </div>
     </section>
@@ -41,7 +54,7 @@
       <p>A keyword prescreen drew <b>236 posts</b>: two-thirds likely to involve a cultural concept and one-third as a low-culture control.
         Posts about minors or abuse, crisis, sexual content, or that could identify someone were then excluded.</p>
       <div class="split">
-        <div class="bars" id="exclusions"></div>
+        <div><p class="takeaway" id="excl-takeaway"></p><div class="bars" id="exclusions"></div></div>
         <div class="example"><div class="tag">Example</div><div id="ex-prescreen"></div></div>
       </div>
     </section>
@@ -50,6 +63,7 @@
       <h2><span class="num">4</span> Annotation and codebook</h2>
       <p>Authors labelled each post's primary emotion, cultural concept, expression (explicit or implicit) and domain, using a codebook grounded in Sikolohiyang Pilipino.
         Labels with fewer than 15 posts were merged. <span id="kappa"></span></p>
+      <p class="takeaway" id="labels-takeaway"></p>
       <div id="labels"></div>
       <div class="example"><div class="tag">Gold label for the example</div><div id="ex-gold"></div></div>
     </section>
@@ -58,34 +72,51 @@
       <h2><span class="num">5</span> Task A: emotion recognition</h2>
       <p>Each model picks one emotion and one cultural concept from the label set, using identical prompts and greedy decoding.</p>
       <div class="split">
-        <div><table class="acc" id="acc"></table></div>
         <div>
+          <p class="takeaway">Implicit emotions, not culture-bound ones, are where both models fail.</p>
+          <table class="acc" id="acc"></table>
+        </div>
+        <div>
+          <p class="takeaway">Practical posts are mostly read as worry. Neither model ever predicts none/practical.</p>
           <div class="tabs" id="cm-tabs"></div>
           <table class="cm" id="cm"></table>
-          <p class="caption">Row-normalised: each row is a gold label, each column a prediction.</p>
+          <p class="caption">Row-normalised %: each row is a gold label, each column a prediction. Outlined cells are correct.</p>
         </div>
       </div>
-      <div class="example"><div class="tag">Example prediction (illustrative)</div><div id="ex-taskA"></div></div>
+      <div class="example"><div class="tag">Example prediction (illustrative)</div><div class="duel" id="ex-taskA"></div></div>
     </section>
 
     <section id="taskB" class="stage">
       <h2><span class="num">6</span> Task B: advice generation</h2>
       <p>Each model writes a reply of about 90–110 words, either from the post alone (<b>P0</b>) or with the gold emotion and concept added (<b>P-Oracle</b>).
         Every reply, the community's included, was cleaned the same way.</p>
-      <div class="split">
-        <div><div class="tabs" id="prompt-tabs"></div><pre class="prompt" id="prompt"></pre></div>
-        <div class="example"><div class="tag">Replies to the example (illustrative)</div>
-          <div class="tabs" id="reply-tabs"></div><p id="ex-reply"></p></div>
+
+      <div class="showdown">
+        <div class="tag">Payo showdown (invented post, illustrative replies)
+          <span class="pills"><span class="tabs" id="lang-tabs"></span><span class="tabs" id="cond-tabs"></span></span>
+        </div>
+        <div class="bubble post-bubble"><div class="who">Poster · r/AdvicePH</div><div id="sd-post"></div></div>
+        <div class="duel">
+          <div class="bubble reply sealion"><div class="who"><i></i>SEA-LION v4 4B</div><p id="sd-sealion"></p></div>
+          <div class="bubble reply gemma"><div class="who"><i></i>Gemma 3 4B</div><p id="sd-gemma"></p></div>
+        </div>
+        <div class="bubble reply community"><div class="who"><i></i>Top community reply</div><p id="sd-community"></p></div>
+        <p class="caption" id="sd-caption"></p>
       </div>
+
+      <h3 class="sub">The prompts</h3>
+      <div class="tabs" id="prompt-tabs"></div>
+      <pre class="prompt" id="prompt"></pre>
     </section>
 
     <section id="rate" class="stage">
       <h2><span class="num">7</span> Human ratings</h2>
       <p>Two authors rated 60 posts × 5 replies on 1–5 scales without knowing the source. They also coded the advice strategy and picked the best-fit reply.</p>
+      <p class="takeaway">LLM replies score higher on empathy, community replies win on register, and giving the model the gold emotion changes little.</p>
       <div id="ratings"></div>
       <div class="split">
-        <div><h3>Best fit</h3><div class="bars" id="bestfit"></div></div>
-        <div><h3>Advice strategy</h3><div id="strategy"></div></div>
+        <div><p class="takeaway" id="bestfit-takeaway"></p><div class="bars" id="bestfit"></div></div>
+        <div><p class="takeaway" id="strategy-takeaway"></p><div id="strategy"></div></div>
       </div>
     </section>
 
@@ -99,11 +130,12 @@
         <figure><img src="figures/fig4_mean_ratings.png" alt="Mean ratings by source"><figcaption>Mean ratings</figcaption></figure>
         <figure><img src="figures/fig5_bestfit_strategy.png" alt="Best fit and strategy"><figcaption>Best fit and strategy</figcaption></figure>
       </div>
+      <p class="caption">Paper figures are reproduced as published and keep the paper's own colours.</p>
     </section>
   </main>
 
   <footer>
-    <p>Payo Benchmark · De La Salle University.
+    <p>PayoBench · De La Salle University.
       The example post and replies are invented for illustration. No real Reddit text is shown.</p>
   </footer>
   <script src="app.js"></script>
