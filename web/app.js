@@ -17,9 +17,9 @@ const DIMENSIONS = {
   register_tone: ["Tono", "Register"],
 };
 const STRATEGIES = {
-  relational: ["#a16207", "#fff"],
-  autonomy: ["#475569", "#fff"],
-  neutral_practical: ["#cbd5e1", "#1e293b"],
+  relational: ["#137333", "#fff"],
+  autonomy: ["#5f6368", "#fff"],
+  neutral_practical: ["#dadce0", "#202124"],
 };
 
 const $ = (id) => document.getElementById(id);
@@ -145,22 +145,70 @@ function renderAnnotation(data, ex) {
   const chip = (e) => {
     const c = counts[e.id];
     const merged = merges[e.id];
-    const title = `${e.definition}${merged ? ` (merged into ${pretty(merged)})` : ""}`;
     const native = e.native_term && e.native_term !== e.id ? ` · ${e.native_term}` : "";
-    return `<span class="chip ${e.type} ${merged ? "merged" : ""}" title="${escapeHtml(title)}">${e.name}${native}<span class="n">${c ? c.n_after || "" : ""}</span></span>`;
+    return `<span class="chip ${e.type} ${merged ? "merged" : ""}" tabindex="0" data-def="emotion:${e.id}">${e.name}${native}<span class="n">${c ? c.n_after || "" : ""}</span></span>`;
   };
   const groups = [["culture_bound", "Culture-bound emotions"], ["shared", "Shared emotions"], ["none", "No emotion"]];
   $("labels").innerHTML = groups.map(([type, title]) => `<div class="label-group"><h3>${title}</h3><div class="chips">
       ${data.schema.emotions.filter((e) => e.type === type).map(chip).join("")}</div></div>`).join("") +
     `<div class="label-group"><h3>Cultural concepts</h3><div class="chips">${data.schema.concepts
-      .map((c) => `<span class="chip none" title="${escapeHtml(c.definition || "")}">${c.name || pretty(c.id)}</span>`).join("")}</div></div>
-    <p class="caption">Numbers are post counts after merging. Struck-through labels were merged (hover for definitions).</p>`;
+      .map((c) => `<span class="chip" tabindex="0" data-def="concept:${c.id}">${c.name || pretty(c.id)}</span>`).join("")}</div></div>
+    <p class="caption">Hover or tap a label to see its codebook definition. Numbers are post counts after merging; struck-through labels were merged.</p>`;
   const g = ex.gold;
   $("ex-gold").innerHTML = `<div class="chips">
-    <span class="chip culture_bound">emotion: ${pretty(g.emotion)}</span>
-    <span class="chip none">concept: ${pretty(g.cultural_concept)}</span>
-    <span class="chip none">expression: ${g.expression}</span>
-    <span class="chip none">domain: ${g.domain}</span></div>`;
+    <span class="chip culture_bound" tabindex="0" data-def="emotion:${g.emotion}">emotion: ${pretty(g.emotion)}</span>
+    <span class="chip" tabindex="0" data-def="concept:${g.cultural_concept}">concept: ${pretty(g.cultural_concept)}</span>
+    <span class="chip">expression: ${g.expression}</span>
+    <span class="chip">domain: ${g.domain}</span></div>`;
+  setupDefinitions(data);
+}
+
+// Codebook definition card: opens on hover or keyboard focus, and on tap for touch screens.
+function setupDefinitions(data) {
+  const TYPE_NAMES = { culture_bound: "Culture-bound emotion", shared: "Shared emotion", none: "No emotion", concept: "Cultural concept" };
+  const counts = Object.fromEntries(data.emotion_counts.map((e) => [e.emotion, e.n_after]));
+  const entries = {};
+  for (const e of data.schema.emotions) entries[`emotion:${e.id}`] = { ...e, kind: e.type, merged: data.schema.merges[e.id], n: counts[e.id] };
+  for (const c of data.schema.concepts) entries[`concept:${c.id}`] = { ...c, kind: "concept" };
+
+  const pop = document.createElement("div");
+  pop.className = "popover";
+  pop.setAttribute("role", "tooltip");
+  document.body.append(pop);
+  let current = null;
+
+  const show = (el) => {
+    const d = entries[el.dataset.def];
+    if (!d) return;
+    current = el;
+    const native = d.native_term && d.native_term.toLowerCase() !== (d.name || "").toLowerCase() ? `<span class="p-native">${escapeHtml(d.native_term)}</span>` : "";
+    const meta = [
+      d.n ? `${d.n} posts in the benchmark` : "",
+      d.merged ? `Merged into ${pretty(d.merged)} for scoring` : "",
+    ].filter(Boolean).join(" · ");
+    pop.innerHTML = `<div class="p-title">${escapeHtml(d.name || pretty(d.id))}${native}</div>
+      <span class="p-type ${d.kind}">${TYPE_NAMES[d.kind]}</span>
+      <p>${escapeHtml(d.definition || "")}</p>${meta ? `<div class="p-meta">${meta}</div>` : ""}`;
+    const r = el.getBoundingClientRect();
+    pop.classList.add("show");
+    const w = pop.offsetWidth, h = pop.offsetHeight;
+    const left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), window.innerWidth - w - 12);
+    const top = r.bottom + 8 + h < window.innerHeight ? r.bottom + 8 : r.top - h - 8;
+    pop.style.left = `${left}px`;
+    pop.style.top = `${top}px`;
+  };
+  const hide = () => { current = null; pop.classList.remove("show"); };
+
+  document.addEventListener("mouseover", (e) => { const el = e.target.closest("[data-def]"); if (el) show(el); });
+  document.addEventListener("mouseout", (e) => { if (e.target.closest("[data-def]")) hide(); });
+  document.addEventListener("focusin", (e) => { const el = e.target.closest("[data-def]"); if (el) show(el); });
+  document.addEventListener("focusout", hide);
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest("[data-def]");
+    if (el && el !== current) show(el); else if (!el) hide();
+  });
+  window.addEventListener("scroll", hide, { passive: true });
+  document.addEventListener("keydown", (e) => e.key === "Escape" && hide());
 }
 
 function renderTaskA(data, ex) {
