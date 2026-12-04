@@ -28,8 +28,10 @@ extra_gated_fields:
   Intended use: text
   I agree to the terms above: checkbox
 configs:
-  - config_name: posts
-    data_files: posts.parquet
+  - config_name: default
+    data_files:
+      - split: test
+        path: data/test.parquet
 ---
 
 # Payo Benchmark
@@ -55,11 +57,23 @@ It is built from real Tagalog / Taglish advice-seeking posts on r/adviceph and h
 Code, analysis plan and the paper's analyses: <https://github.com/mbchavez27/payo-bench>. Every table and figure in
 the paper is regenerated from this dataset with one command (see "Reproducing the paper").
 
+## Loading
+
+```python
+from datasets import load_dataset
+
+test = load_dataset("mbchavez27/payo-bench", split="test")   # gated: accept the terms, then `hf auth login`
+test[0]["text"], test[0]["emotion"], test[0]["cultural_concept"]
+```
+
+Or with pandas, from a downloaded copy: `pd.read_parquet("data/test.parquet")`. It is a **test set only** (no
+train or dev split): 214 posts are too few to train on, and training on them would spoil the benchmark.
+
 ## Contents
 
 | Path | What |
 | --- | --- |
-| `posts.parquet` | the 214 kept benchmark posts: sample design columns (`arm`, `domain_guess`, `stratum`, `post_length_words`), the PII-masked post (`problem_goal`, `context`, `previous_attempts`, `flair`, `created_at`) and its top-voted community reply (`reply_comment_id`, `reply_body`, `reply_score`) |
+| `data/test.parquet` | **the benchmark, one row per post** (214, the `test` split): `text` (the post exactly as the models saw it), its fields (`problem_goal`, `context`, `previous_attempts`, `created_at`), the gold labels (`emotion` for scoring, `emotion_original` before merges, `emotion_type`, `cultural_concept`, `expression`, `domain`, `need_type`, `label_source`), the top-voted community reply (`reply_comment_id`, `reply_body`, `reply_score`) and the sample design (`arm`, `domain_guess`, `stratum`, `post_length_words`) |
 | `gold/sample_posts.csv` | the 236-post stratified sample (ids and strata) |
 | `gold/emotion-recognition/` | label schema, keyword pre-screen, annotation assignment, every annotator's labels, adjudication decisions, gold labels (`annotations_adjudicated.csv`), scoring-time merge map, and both models' predictions (`predictions_<model>.jsonl`) |
 | `gold/advice-generation/` | replies without the emotion (`replies_<model>_p0.jsonl`), with the gold emotion (`replies_<model>_oracle.jsonl`), and the full P-Oracle grid (`oracle_grid/`: every candidate post × every emotion × concept) |
@@ -97,7 +111,7 @@ uv run python reproduce.py      # download, verify sha256, rerun all analyses, c
 
 ## Evaluating your model (Task A)
 
-Run your model on `posts.parquet` (the paper's prompt is `prompts/emotion-recognition_v4.md`), write one line per
+Run your model on the `test` split's `text` (the paper's prompt is `prompts/emotion-recognition_v4.md`), write one line per
 post with `post_id`, `emotion` and optionally `cultural_concept`, then:
 
 ```bash

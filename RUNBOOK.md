@@ -98,7 +98,7 @@ The plan, open decisions and order of publication are in [`PUBLISHING.md`](PUBLI
 | # | Who | Do |
 | --- | --- | --- |
 | 7.1 | Command | `wf analyze`, then commit `03-evaluation/results/`: these are the reference tables `reproduce.py` checks against |
-| 7.2 | Command | `wf release` → `release/payo-bench-<version>/` (gitignored): `posts.parquet` (the 214 kept posts, masked, with the top reply), `gold/` with advice text blanked for the 22 excluded posts, the dataset card as `README.md`, and `MANIFEST.json` |
+| 7.2 | Command | `wf release` → `release/payo-bench-<version>/` (gitignored): `data/test.parquet` (the 214 kept posts, masked, with gold labels and the top reply; the `test` split), `gold/` with advice text blanked for the 22 excluded posts, the dataset card as `README.md`, and `MANIFEST.json` |
 | 7.3 | Command | `uv run python reproduce.py --data release/payo-bench-<version>` must end with "all … tables match" |
 | 7.4 | Max | Create the dataset on Hugging Face (gated, with the card's questions), set `[release] hf_repo` in `config.toml`, then upload with the command `wf release` printed. Run `uv run python reproduce.py` once with no flags to check the download |
 | 7.5 | Max | Fill the author list in `CITATION.cff`, tag the commit (`git tag v1.0`), and put the tag and the dataset link in the paper |

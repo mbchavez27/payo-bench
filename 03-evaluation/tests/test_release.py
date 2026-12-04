@@ -19,8 +19,13 @@ def _jsonl(path: Path, records: list[dict]) -> None:
 def study(tmp_path: Path) -> Paths:
     gold = tmp_path / "gold"
     (gold / "emotion-recognition").mkdir(parents=True)
-    pd.DataFrame({"post_id": ["a", "b", "c"], "arm": ["culture"] * 3}).to_csv(gold / "sample_posts.csv", index=False)
-    pd.DataFrame({"post_id": ["a", "b", "c"], "exclude_flag": ["no", "yes", "no"]}).to_csv(
+    pd.DataFrame({"post_id": ["a", "b", "c"], "arm": ["culture"] * 3, "post_length_words": 50}).to_csv(
+        gold / "sample_posts.csv", index=False)
+    pd.DataFrame({"post_id": ["a", "b", "c"], "exclude_flag": ["no", "yes", "no"],
+                  "primary_emotion": ["tampo", "hiya", "worry"], "emotion_final": ["sama_ng_loob", "hiya", "worry"],
+                  "emotion_type": ["culture_bound", "culture_bound", "shared"], "cultural_concept": "none",
+                  "expression": "implicit", "domain": "family", "need_type": "emotional",
+                  "label_source": ["single", "single", "adjudicated"]}).to_csv(
         gold / "emotion-recognition" / "annotations_adjudicated.csv", index=False)
     _jsonl(gold / "advice-generation" / "replies_m_p0.jsonl",
            [{"post_id": p, "task": "advice-p0", "raw_output": f"reply to {p}", "reply_words": 3} for p in "abc"])
@@ -28,7 +33,9 @@ def study(tmp_path: Path) -> Paths:
            [{"post_id": p, "task": "recognition", "raw_output": "{}"} for p in "abc"])
     (gold / ".gitkeep").touch()
     silver = tmp_path / "silver.parquet"
-    pd.DataFrame({"post_id": ["a", "b", "c", "d"], "context": ["ta", "tb", "tc", "td"]}).to_parquet(silver)
+    pd.DataFrame({"post_id": ["a", "b", "c", "d"], "problem_goal": ["pa", "pb", "pc", "pd"],
+                  "context": ["ta", "tb", "tc", "td"], "previous_attempts": [None, None, "xc", None],
+                  "reply_body": ["ra", "rb", "rc", "rd"]}).to_parquet(silver)
     return Paths(gold=gold, work=tmp_path / "work", silver=silver, results=tmp_path / "results",
                  figures=tmp_path / "figures", config=tmp_path / "config.toml",
                  pilot_posts=tmp_path / "pilot.csv", pilot_dir=tmp_path / "pilot")
@@ -36,8 +43,12 @@ def study(tmp_path: Path) -> Paths:
 
 def test_release_redacts_excluded_posts_and_verifies(study: Paths, tmp_path: Path) -> None:
     folder = build_release(study, tmp_path / "out", "v0")
-    posts = pd.read_parquet(folder / "posts.parquet")
-    assert posts["post_id"].tolist() == ["a", "c"]  # excluded "b" and out-of-sample "d" have no text
+    test = pd.read_parquet(folder / "data" / "test.parquet")
+    assert test["post_id"].tolist() == ["a", "c"]  # excluded "b" and out-of-sample "d" have no text
+    assert test["emotion"].tolist() == ["sama_ng_loob", "worry"]  # scoring label, merges applied
+    assert test["emotion_original"].tolist() == ["tampo", "worry"]
+    assert test.loc[1, "text"] == "Problem/Goal: pc\n\nContext: tc\n\nPrevious Attempts: xc"  # as the models saw it
+    assert test["reply_body"].tolist() == ["ra", "rc"] and test["label_source"].tolist() == ["single", "adjudicated"]
     replies = [json.loads(line) for line in (folder / "gold/advice-generation/replies_m_p0.jsonl").open()]
     redacted = {r["post_id"]: r for r in replies}
     assert redacted["b"]["raw_output"] is None and redacted["b"]["redacted"] == "excluded_post"
@@ -48,9 +59,9 @@ def test_release_redacts_excluded_posts_and_verifies(study: Paths, tmp_path: Pat
     assert (folder / "codebook" / "codebook.md").exists() and (folder / "prompts" / "README.md").exists()
     assert verify_release(folder) == []
 
-    (folder / "posts.parquet").write_bytes(b"tampered")
+    (folder / "data" / "test.parquet").write_bytes(b"tampered")
     (folder / "extra.csv").write_text("x\n")
-    assert sorted(verify_release(folder)) == ["changed: posts.parquet", "not in manifest: extra.csv"]
+    assert sorted(verify_release(folder)) == ["changed: data/test.parquet", "not in manifest: extra.csv"]
 
 
 def test_release_refuses_to_overwrite(study: Paths, tmp_path: Path) -> None:

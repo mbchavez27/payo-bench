@@ -4,7 +4,7 @@ Score your own model on the Payo Benchmark, Task A (emotion recognition), next t
     uv run python benchmark.py my_predictions.jsonl --name my-model                 # gold from the release
     uv run python benchmark.py my_predictions.jsonl --name my-model --gold 02-llm/gold
 
-Input: one prediction per benchmark post (`posts.parquet` in the release, 214 posts), as JSONL or CSV with
+Input: one prediction per benchmark post (the `test` split, `data/test.parquet` in the release, 214 posts), as JSONL or CSV with
 `post_id`, `emotion` (an id from `gold/emotion-recognition/label-schema.json`) and optionally `cultural_concept`.
 The paper's prompt is `prompts/emotion-recognition_v4.md`; report it if you change it.
 

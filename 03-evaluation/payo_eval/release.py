@@ -22,6 +22,8 @@ import numpy as np
 import pandas as pd
 
 from payo_llm import ROOT
+from payo_eval import load
+from payo_eval.instruments import post_text
 from payo_eval.paths import Paths
 
 MANIFEST = "MANIFEST.json"
@@ -96,31 +98,47 @@ def _git_commit() -> str:
         return "unknown"
 
 
-def benchmark_posts(silver: pd.DataFrame, sample: pd.DataFrame, excluded: set[str]) -> pd.DataFrame:
+TEST_FILE = "data/test.parquet"
+# Column order of the test split: ids, the text as models saw it, the raw fields, gold labels, community reply, design
+TEST_COLUMNS = ["post_id", "text", "problem_goal", "context", "previous_attempts", "created_at",
+                "emotion", "emotion_original", "emotion_type", "cultural_concept", "expression", "domain",
+                "need_type", "label_source", "reply_comment_id", "reply_body", "reply_score", "arm", "domain_guess",
+                "stratum", "post_length_words"]
+
+
+def test_split(silver: pd.DataFrame, paths: Paths) -> pd.DataFrame:
     """
-    The text of every kept sample post with its top community reply, in sample order.
+    The benchmark as one table: every kept post with its text, gold labels and top community reply, in sample order.
 
     Args:
         silver: The silver table (PII-masked).
-        sample: sample_posts.csv.
-        excluded: Post ids excluded at annotation.
+        paths: Where the gold layer is.
 
     Returns:
-        One row per kept post: the sample's design columns followed by the silver text columns.
+        One row per kept post, TEST_COLUMNS. `emotion` is the scoring label (merges applied), `emotion_original`
+        the adjudicated label before merging; `text` is the post block exactly as every prompt shows it.
     """
+    gold = load.labels(paths).rename(columns={"concept": "cultural_concept"}).drop(columns=["arm", "post_length_words"])
+    source = pd.read_csv(paths.adjudicated, dtype=str)[["post_id", "label_source"]]
+    sample = pd.read_csv(paths.sample, dtype={"post_id": str})
     silver = silver.assign(post_id=silver["post_id"].astype(str))
-    sample = sample.assign(post_id=sample["post_id"].astype(str))
-    kept = sample[~sample["post_id"].isin(excluded)]
+    kept = sample[sample["post_id"].isin(gold["post_id"])]
     missing = set(kept["post_id"]) - set(silver["post_id"])
     if missing:
         raise SystemExit(f"{len(missing)} sample posts are not in silver (e.g. {sorted(missing)[:3]}): "
                          "is this the committed silver file?")
-    return kept.merge(silver, on="post_id", how="left", validate="one_to_one")
+    table = (kept.merge(silver, on="post_id", how="left", validate="one_to_one")
+             .merge(gold, on="post_id", how="left", validate="one_to_one")
+             .merge(source, on="post_id", how="left", validate="one_to_one"))
+    if table["post_id"].isin(excluded_ids(paths.gold)).any():
+        raise SystemExit("an excluded post reached the test split")
+    table["text"] = post_text(table)
+    return table[[c for c in TEST_COLUMNS if c in table]].reset_index(drop=True)
 
 
 def build_release(paths: Paths, out: Path, version: str, force: bool = False) -> Path:
     """
-    Write the release folder: posts.parquet, gold/ (redacted), codebook/, prompts/, README.md (the dataset card),
+    Write the release folder: data/test.parquet (posts + gold labels), gold/ (redacted), codebook/, prompts/, README.md (the dataset card),
     MANIFEST.json.
 
     Args:
@@ -152,8 +170,9 @@ def build_release(paths: Paths, out: Path, version: str, force: bool = False) ->
             shutil.copy2(src, dst)
 
     sample = pd.read_csv(paths.sample, dtype={"post_id": str})
-    posts = benchmark_posts(pd.read_parquet(paths.silver), sample, excluded)
-    posts.to_parquet(target / "posts.parquet", index=False)
+    posts = test_split(pd.read_parquet(paths.silver), paths)
+    (target / TEST_FILE).parent.mkdir(parents=True, exist_ok=True)
+    posts.to_parquet(target / TEST_FILE, index=False)
     for name, folder in INSTRUMENTS.items():
         shutil.copytree(folder, target / name, ignore=shutil.ignore_patterns(*SKIP_NAMES))
     shutil.copy2(CARD, target / "README.md")

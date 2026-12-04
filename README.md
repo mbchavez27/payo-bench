@@ -51,7 +51,7 @@ What can be rerun from the release, and what needs more:
 
 ## Benchmark your own model
 
-Task A (emotion recognition) is scored automatically. Run your model on the release's `posts.parquet` with
+Task A (emotion recognition) is scored automatically. Run your model on the release's `test` split (`data/test.parquet`, posts with gold labels) with
 `prompts/emotion-recognition_v4.md` (or your own prompt, reported), then:
 
 ```bash
