@@ -2,7 +2,8 @@
 
 const STAGES = [
   ["collect", "Collect"], ["mask", "Mask"], ["sample", "Sample"], ["annotate", "Annotate"],
-  ["taskA", "Task A"], ["taskB", "Task B"], ["rate", "Rate"], ["analyze", "Analyze"],
+  ["taskA", "Task A"], ["taskB", "Task B"], ["rate", "Rate"], ["analyze", "Results"],
+  ["discussion", "Discussion"], ["limits", "Limitations"], ["conclusion", "Conclusion"],
 ];
 const MODELS = ["sealion", "gemma"]; // SEA-LION first, everywhere
 const SOURCES = { community: "Community", gemma: "Gemma 3 4B", sealion: "SEA-LION v4 4B" };
