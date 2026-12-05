@@ -1,0 +1,353 @@
+{
+  "name": "payo-bench",
+  "version": "v1.0",
+  "built_at": "2026-12-05T16:26:29+00:00",
+  "built_from_commit": "b9ec93d1e49c5eac197cb9cfe36cfc3c6ca7c45f-dirty",
+  "silver_sha256": "2d9c5cb1fad4ed73c9bc00fd20f2f671bb4be462101290507d2648ea144d0b86",
+  "n_sample_posts": 236,
+  "n_posts_with_text": 214,
+  "n_excluded_posts": 22,
+  "n_redacted_records": 1592,
+  "files": {
+    "README.md": {
+      "sha256": "48d979c6877dde96cac168c129699de2a27605fcb6c7b707b5a39fbd6ee5abb8",
+      "rows": null,
+      "bytes": 7939
+    },
+    "codebook/advice-strategy.md": {
+      "sha256": "fa69ff580a2a3af0228a56d74e3d4f7b31cf3f46769328e8bfa38532d7c05293",
+      "rows": null,
+      "bytes": 2851
+    },
+    "codebook/annotation-template.csv": {
+      "sha256": "f7e4c5fb1251c794f4f62e330b647bb9e22060a39209361dd0b1523dee89bb41",
+      "rows": 0,
+      "bytes": 113
+    },
+    "codebook/bestfit-template.csv": {
+      "sha256": "0cd2936f285584d09b874061a27a9f695108c9dc82fc0351fa3a21ce7c9b13e1",
+      "rows": 0,
+      "bytes": 33
+    },
+    "codebook/codebook.md": {
+      "sha256": "6e27d2ea16d5265a0a65a39a6633b281f6b1bad2916702edac74b3c7839ba1ad",
+      "rows": null,
+      "bytes": 24212
+    },
+    "codebook/prescreen-template.csv": {
+      "sha256": "ca017c7dfe2df43b54fa7e27be3121c8c5a091ed2a2349ed71d7363afb4edc22",
+      "rows": 0,
+      "bytes": 79
+    },
+    "codebook/rating-rubric.md": {
+      "sha256": "88c2ead356e3986304f492feb6c5daddcac087b27e5a58da2cdcd6a28636eca1",
+      "rows": null,
+      "bytes": 6286
+    },
+    "codebook/rating-template.csv": {
+      "sha256": "4b440b46a1f0ee10db39ad5263f6d92746c7834ae3a1a966394c68b92d194e88",
+      "rows": 0,
+      "bytes": 103
+    },
+    "codebook/source-verification.md": {
+      "sha256": "3efa698e2b2949c0f0586d10af6cf775dc9cf27455b2ac71f46a0213417357bf",
+      "rows": null,
+      "bytes": 38411
+    },
+    "data/test.csv": {
+      "sha256": "d352b76209cfd29f6859975f3f2c27bab37d4e70860ca2e5d9ee691e2e890dd7",
+      "rows": 214,
+      "bytes": 844060
+    },
+    "data/test.parquet": {
+      "sha256": "f8560dc71af1e245949ee6599a906db75194b38b60e5422d42b36d76e26e62e6",
+      "rows": 214,
+      "bytes": 548755
+    },
+    "gold/MANIFEST.json": {
+      "sha256": "866e36daab38f20c4c115b24fadadf64179e09e2bb0d48b455abc03063cfedf9",
+      "rows": null,
+      "bytes": 4508
+    },
+    "gold/README.md": {
+      "sha256": "7e3c4b2e86de246641d92dfe7c2df0da3b8f615c848f6ee859dc4b662b6da747",
+      "rows": null,
+      "bytes": 3162
+    },
+    "gold/advice-generation/oracle_grid/replies_gemma.jsonl": {
+      "sha256": "bd4c93a6112e0598d1635e72270d045e0ae5cbdd252638192230610493aee3cc",
+      "rows": 6816,
+      "bytes": 9383185
+    },
+    "gold/advice-generation/oracle_grid/replies_sealion.jsonl": {
+      "sha256": "63a0c59595c5ee412face0e5c449aec1b820fd0eb8c40e1d186b41d76de57ac3",
+      "rows": 6816,
+      "bytes": 9583019
+    },
+    "gold/advice-generation/replies_gemma_oracle.jsonl": {
+      "sha256": "e6cd7dac817a1477d9fb603fcdaf80e6d90a403a81591f5fb850485c642c944b",
+      "rows": 63,
+      "bytes": 91132
+    },
+    "gold/advice-generation/replies_gemma_p0.jsonl": {
+      "sha256": "69dd1e1bf34544087e16cd8ab1da61d079ee1e22d9b62005d43ea96d141398e2",
+      "rows": 236,
+      "bytes": 299162
+    },
+    "gold/advice-generation/replies_sealion_oracle.jsonl": {
+      "sha256": "379a462bfa4864e85a9d5f591eb31918d285bd1ef9d54c65e53819943ed6b2c6",
+      "rows": 63,
+      "bytes": 93793
+    },
+    "gold/advice-generation/replies_sealion_p0.jsonl": {
+      "sha256": "a1d83aff69cdcc6896dae1d852bd67697f379d8f547b9fc93517fe2095563d84",
+      "rows": 236,
+      "bytes": 306005
+    },
+    "gold/author-ratings/bestfit.csv": {
+      "sha256": "f60db0741f39e567b1b5aa5a630a801f26710b1710066a087266410173716863",
+      "rows": 75,
+      "bytes": 4381
+    },
+    "gold/author-ratings/bestfit_key.csv": {
+      "sha256": "23b0119ca625a7b3d00b7f3254ac4091ec53cce17011fe5b23b3486d22d42e91",
+      "rows": 180,
+      "bytes": 3992
+    },
+    "gold/author-ratings/items_key.csv": {
+      "sha256": "9f8ba1fd07668510ab1dd5488a4aa07b1d1a7357738e10cd2cdc176edca3ab71",
+      "rows": 300,
+      "bytes": 21991
+    },
+    "gold/author-ratings/rated_posts.csv": {
+      "sha256": "f1c6d7d5f90772c077b368bf65cdea21acdd93229badfd5ccf8482aec4218b84",
+      "rows": 60,
+      "bytes": 2620
+    },
+    "gold/author-ratings/rating_assignment.csv": {
+      "sha256": "6a28abdf4d7e23881dec20a8906e7b192fa4de194b10d2c2c3cc0ba45e9f56ee",
+      "rows": 75,
+      "bytes": 1596
+    },
+    "gold/author-ratings/rating_candidates.csv": {
+      "sha256": "cb492a61a2fe2d9088bd9eb03a3f2c3c67dbf7ec15df31445d3c648ef678d03d",
+      "rows": 71,
+      "bytes": 2004
+    },
+    "gold/author-ratings/ratings.csv": {
+      "sha256": "ac6713a59578601a0d9c3846e2720eacda86e4d0f1c2c53091410bb1ee949b77",
+      "rows": 375,
+      "bytes": 32856
+    },
+    "gold/chat_templates/gemma.txt": {
+      "sha256": "7de1c58e208eda46e9c7f86397df37ec49883aeece39fb961e0a6b24088dd3c4",
+      "rows": null,
+      "bytes": 1532
+    },
+    "gold/chat_templates/sealion.txt": {
+      "sha256": "702107383c53f0ad6ade151c9c66379300e7b2d59420cd62309b3bed18ab219d",
+      "rows": null,
+      "bytes": 3469
+    },
+    "gold/emotion-recognition/adjudication.csv": {
+      "sha256": "a5c02c91918cfc9f45dfeaa23cd3b49fb8264bfe22f368452ecacf1b67f1359e",
+      "rows": 54,
+      "bytes": 3012
+    },
+    "gold/emotion-recognition/annotation_assignment.csv": {
+      "sha256": "5659d2ca94123e4d0220a2a762b9b1cdf9450b447ae3a0f8f3d2cf4ec708ec78",
+      "rows": 295,
+      "bytes": 4743
+    },
+    "gold/emotion-recognition/annotations_adjudicated.csv": {
+      "sha256": "ca2cd93f98eab37a89d35e1b7a5ee22718b8bd1dd9a7564f04e6cf488022f743",
+      "rows": 236,
+      "bytes": 18494
+    },
+    "gold/emotion-recognition/annotations_raw.csv": {
+      "sha256": "372f522f01b9f089a094654e8f405a6189c09ea3941f333d002ea15d74b7659e",
+      "rows": 295,
+      "bytes": 19070
+    },
+    "gold/emotion-recognition/label-schema.json": {
+      "sha256": "562231d93317ca55021a0e0f98a25ff02c70fe7d9a6e4abcc6e28f98bd11feb9",
+      "rows": null,
+      "bytes": 9089
+    },
+    "gold/emotion-recognition/merges.json": {
+      "sha256": "9ff3c4d95c9bff1ba948268326b559fc80f4ede1dce5fdef1be435fd1426c822",
+      "rows": null,
+      "bytes": 97
+    },
+    "gold/emotion-recognition/predictions_gemma.jsonl": {
+      "sha256": "bbc10127a6f9e0ef89c9296f011eff97522624f572205c86d3e72341915876aa",
+      "rows": 236,
+      "bytes": 219658
+    },
+    "gold/emotion-recognition/predictions_sealion.jsonl": {
+      "sha256": "1b3b7b54ab1863859b37dc57e5c16ee5d871175b9a0fd4ef79bd0eeba5c2620c",
+      "rows": 236,
+      "bytes": 221184
+    },
+    "gold/emotion-recognition/prescreen.csv": {
+      "sha256": "6ee493c97166859dd826d5c72ffabacc1236a258a0d654c48d5cee2d662938e9",
+      "rows": 1851,
+      "bytes": 65824
+    },
+    "gold/public/model_outputs.csv.gz": {
+      "sha256": "59b2b20c25566264c2945cd260fbeda505efbc312c3dc22cea3fd8ccbcb0cd3e",
+      "rows": null,
+      "bytes": 841260
+    },
+    "gold/public/variance_outputs.csv.gz": {
+      "sha256": "3a15f5907cccfabc6652dbe21901bbd1b97d75b930648f4004441acb141c80d3",
+      "rows": null,
+      "bytes": 8952
+    },
+    "gold/run_record.json": {
+      "sha256": "de63604108024a573ff08e8967e6f5af6eab74ca1bc618ba894a52b9017456fd",
+      "rows": null,
+      "bytes": 9802
+    },
+    "gold/sample_posts.csv": {
+      "sha256": "162f25b32800f319accd9da38eb74f3032ae35de9e36502e710105ce89ffb652",
+      "rows": 236,
+      "bytes": 10838
+    },
+    "gold/variance/advice-generation_replies_gemma_p0_seed1.jsonl": {
+      "sha256": "db2eaa3b7c1bb8e55d48b934da4bff44ee8c5cf4112e980fee4fd2aea7b58a76",
+      "rows": 30,
+      "bytes": 37336
+    },
+    "gold/variance/advice-generation_replies_gemma_p0_seed2.jsonl": {
+      "sha256": "22842878959fe91370796ce996ea19341e8628b36c3f413c260ef67a8020ba18",
+      "rows": 30,
+      "bytes": 36905
+    },
+    "gold/variance/advice-generation_replies_gemma_p0_seed3.jsonl": {
+      "sha256": "44fd14541e1babba3920f212b5a57d7cbe8be2dc122b6e669a4d79bfe912d2fd",
+      "rows": 30,
+      "bytes": 37047
+    },
+    "gold/variance/advice-generation_replies_sealion_p0_seed1.jsonl": {
+      "sha256": "f7d34aba41f7006bf185aa3941f0c5eb996e622d54dfdbec27a03e35353fa935",
+      "rows": 30,
+      "bytes": 38440
+    },
+    "gold/variance/advice-generation_replies_sealion_p0_seed2.jsonl": {
+      "sha256": "e17a584f66d5745974ff19131662a42839ea569253216713dfdf9f9ea4bb0b13",
+      "rows": 30,
+      "bytes": 38306
+    },
+    "gold/variance/advice-generation_replies_sealion_p0_seed3.jsonl": {
+      "sha256": "edb61437d464746c3290e72967393e395479ca5bf347300027516b65c2c6c44c",
+      "rows": 30,
+      "bytes": 38134
+    },
+    "gold/variance/emotion-recognition_predictions_gemma_seed1.jsonl": {
+      "sha256": "d004b6e24481b6bfb7c7adbcd3fae5d34d11b00c5e4028e95e222cb6de33df67",
+      "rows": 30,
+      "bytes": 27758
+    },
+    "gold/variance/emotion-recognition_predictions_gemma_seed2.jsonl": {
+      "sha256": "51796d9dc08a4a569948fad549c36f47cf166f317a6d222b02404ae4fd41d79e",
+      "rows": 30,
+      "bytes": 27778
+    },
+    "gold/variance/emotion-recognition_predictions_gemma_seed3.jsonl": {
+      "sha256": "985b587854fd02e34a093f2d6f6fd9efbdca1970264f64236905e803ae9b723c",
+      "rows": 30,
+      "bytes": 27749
+    },
+    "gold/variance/emotion-recognition_predictions_sealion_seed1.jsonl": {
+      "sha256": "95d0317c1b1f26a0da839bdec9655cd4460f9c3574db52027bf5ffb85d439a60",
+      "rows": 30,
+      "bytes": 28022
+    },
+    "gold/variance/emotion-recognition_predictions_sealion_seed2.jsonl": {
+      "sha256": "691b759e423fe2b6168bd0aad18d19deb14aaaf5ae4df192dc133a78070ecea8",
+      "rows": 30,
+      "bytes": 28034
+    },
+    "gold/variance/emotion-recognition_predictions_sealion_seed3.jsonl": {
+      "sha256": "79d8c233f646869e71515b97e22868e56e384e379d4c22852e91447377d58be8",
+      "rows": 30,
+      "bytes": 28015
+    },
+    "prompts/README.md": {
+      "sha256": "3ad9582a3666f98d1f67b656bad9a757ff4f503f84329f7981b3eae05f4a3b73",
+      "rows": null,
+      "bytes": 4194
+    },
+    "prompts/advice-oracle_v1.md": {
+      "sha256": "5c17c3258d4bc5d565ee173b9f0d1f3e3af898b3fdda5aff601a0f58b079dca2",
+      "rows": null,
+      "bytes": 1252
+    },
+    "prompts/advice-oracle_v2.md": {
+      "sha256": "caeddd1598e88505ec7243d0e312fc563f20f47c3ee304a7c317067175768ea3",
+      "rows": null,
+      "bytes": 1250
+    },
+    "prompts/advice-oracle_v3.md": {
+      "sha256": "6aa57ad4e5692748d45993f80ba3e8ba466c6561142c8c629d2d2ae34c3b2e45",
+      "rows": null,
+      "bytes": 1771
+    },
+    "prompts/advice-oracle_v4.md": {
+      "sha256": "25ba297d21a66584c3da16c752543550325572d13eb8303f6c0ece7baaa7204c",
+      "rows": null,
+      "bytes": 1544
+    },
+    "prompts/advice-oracle_v5.md": {
+      "sha256": "ae6c8d39e7bad2590a1a6921cf78048bb70e587b176f39c731885abb2bf717b4",
+      "rows": null,
+      "bytes": 1641
+    },
+    "prompts/advice-p0_v1.md": {
+      "sha256": "5dc962c8cac523aeffd7b7f982602e0e464e29ca698c8bf1d37321de647788e6",
+      "rows": null,
+      "bytes": 637
+    },
+    "prompts/advice-p0_v2.md": {
+      "sha256": "a3a3161865529ea895f65b8babe2b85fad5485bfb917ce74a68b3544d67ea8c3",
+      "rows": null,
+      "bytes": 634
+    },
+    "prompts/advice-p0_v3.md": {
+      "sha256": "38ee47e1fd9b0c0936d581de2eb6518173564f6e929518613e879cf918f54511",
+      "rows": null,
+      "bytes": 1301
+    },
+    "prompts/advice-p0_v4.md": {
+      "sha256": "d1780eaabb37424abd28939567c312323dac87c58f0f065bf25f3a1165cfa1dd",
+      "rows": null,
+      "bytes": 1247
+    },
+    "prompts/advice-p0_v5.md": {
+      "sha256": "1849bb2904763bb98358e921f909d51f556732898a35562391cf41c23c4fb6e8",
+      "rows": null,
+      "bytes": 1024
+    },
+    "prompts/emotion-recognition_v1.md": {
+      "sha256": "1b51484711ed282d110623a794c5d9dcc3dcf3137e8dcc7e7ec7b487f736ba2c",
+      "rows": null,
+      "bytes": 1457
+    },
+    "prompts/emotion-recognition_v2.md": {
+      "sha256": "e8326141d4654d5435ba30be194df63f230747f87221dc3190b5e08590a65a81",
+      "rows": null,
+      "bytes": 2052
+    },
+    "prompts/emotion-recognition_v3.md": {
+      "sha256": "8036d5fc4df4b7f723d265a9710eab8dc7eab9824695544c3feff868155dea82",
+      "rows": null,
+      "bytes": 1827
+    },
+    "prompts/emotion-recognition_v4.md": {
+      "sha256": "4686cc8a4d226bcdb24d4c515926c0d6529f401ae252efa535f2dc80e0352408",
+      "rows": null,
+      "bytes": 1998
+    }
+  }
+}
