@@ -19,7 +19,8 @@ The LLMs only perform the two study tasks. People produced every label and ratin
 You can step through the pipeline and results interactively at
 **[mbchavez27.github.io/payo-bench](https://mbchavez27.github.io/payo-bench/)**.
 
-Max Chavez (De La Salle University)
+Max Benedict Chavez, Airon Matthew Bantillo, Jerome Andrei Aglugub, Jayhan Charlizze Esparas and Ethan Jude R. Reyes
+(De La Salle University)
 
 > [!NOTE]
 > This is a coursework project. The repository is self-contained: downloading it as a ZIP gives the code, the full
@@ -32,7 +33,7 @@ Max Chavez (De La Salle University)
 | **Posts** | 236 posts from r/AdvicePH, sampled to balance posts that keywords mark as likely cultural against controls, and spread across relationship domains. After annotation, 214 posts remain and 22 were excluded for safety reasons. Personal details are masked, and each post is paired with its top-voted community reply. |
 | **Task A: emotion recognition** | The model picks the post's primary emotion and its cultural concept. The emotion set covers culture-bound, shared and `none_practical` labels ([codebook](02-llm/codebook/codebook.md), [schema](02-llm/gold/emotion-recognition/label-schema.json)). |
 | **Task B: advice generation** | The model writes a Taglish reply in two conditions: from the post alone (P0), and with the gold emotion and concept added to the prompt (P-Oracle). |
-| **Ratings** | Each of 60 posts has 5 replies: the community reply plus each model under P0 and P-Oracle. The authors rated all 300 without knowing the source, on empathy, cultural fit, helpfulness and register. They also coded the advice strategy and picked the best-fit reply ([rubric](02-llm/codebook/rating-rubric.md)). |
+| **Ratings** | Each of 60 posts has 5 replies: the community reply plus each model under P0 and P-Oracle. Two authors rated all 300 blind to source, on empathy, cultural fit, helpfulness and register: each post by one author, and 15 posts (25%) by both to measure agreement. They also coded the advice strategy and picked the best-fit reply ([rubric](02-llm/codebook/rating-rubric.md)). |
 | **Analysis** | Hypotheses H1a–H4b were written in an analysis plan before testing, with Holm correction applied within each family ([`analysis-plan.md`](03-evaluation/analysis-plan.md)). |
 
 The model run is fully recorded in [`02-llm/gold/run_record.json`](02-llm/gold/run_record.json): model revisions, prompts and their sha256 hashes, decoding settings and engine versions.
@@ -136,8 +137,9 @@ Personal details in the posts are masked (`[NAME]`, `[EMAIL]`, `[URL]`, `[PHONE]
 annotation (minors or abuse, self-harm or crisis, sexual content, identifying details) have no text, and model replies to
 them are blanked. The raw Reddit dump, usernames and the name list used for masking are not included.
 
-**Terms of use:** non-commercial research only (CC BY-NC 4.0). Do not try to re-identify any author or person
-mentioned, and delete a post if its author asks for removal.
+**Terms of use:** the gold labels, model outputs and ratings are CC BY-NC 4.0. The masked post and reply text
+remains its Reddit authors' and is not covered by that license. It is included for non-commercial research only, and
+a post is removed if its author asks. Do not try to re-identify any author or person mentioned.
 
 To rebuild the folder from the authors' private data: `uv run python 03-evaluation/workflow.py release --dir dataset --force`.
 
@@ -147,4 +149,4 @@ See [`CITATION.cff`](CITATION.cff), or use "Cite this repository" on GitHub.
 
 ## License
 
-Code: [MIT](LICENSE). Dataset: CC BY-NC 4.0.
+Code: [MIT](LICENSE). Gold labels, model outputs and ratings: CC BY-NC 4.0. Post and reply text: its Reddit authors', included for non-commercial research only (see [Dataset](#dataset)).

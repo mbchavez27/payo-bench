@@ -20,8 +20,8 @@ tags:
 extra_gated_prompt: >-
   The posts come from public r/adviceph threads. They are PII-masked, but they describe real people's personal
   problems. By requesting access you agree to use the data for non-commercial research only, not to try to
-  re-identify any author or person mentioned, not to redistribute the post text outside this gated repository,
-  and to delete your copy if a post's author asks for removal.
+  re-identify any author or person mentioned, not to use the post text commercially, and to delete your copy if
+  a post's author asks for removal.
 extra_gated_fields:
   Name: text
   Affiliation: text
@@ -103,11 +103,12 @@ settings, token counts and the raw output. Field definitions: `gold/README.md` i
 ## Reproducing the paper
 
 ```bash
-git clone https://github.com/mbchavez27/payo-bench && cd payo-bench
+git clone https://github.com/mbchavez27/payo-bench && cd payo-bench   # or download the repository ZIP
 uv sync --frozen
-cp .env.example .env            # HF_TOKEN=... (after accepting the terms above)
-uv run python reproduce.py      # download, verify sha256, rerun all analyses, compare with the committed tables
+uv run python reproduce.py      # verify sha256, rerun all analyses, compare with the committed tables
 ```
+
+The code repository bundles this dataset in `dataset/`, so no download or token is needed.
 
 ## Evaluating your model (Task A)
 
@@ -133,8 +134,9 @@ Filipinos in general.
 
 ## License
 
-Annotations, ratings and model outputs: CC BY-NC 4.0. Post and reply text remain the work of their Reddit authors
-and are shared under Reddit's terms for non-commercial research. The code repository is MIT.
+Gold labels, annotations, model outputs and ratings: CC BY-NC 4.0. The PII-masked post and reply text remains its
+Reddit authors' and is not covered by that license. It is included for non-commercial research only, and a post is
+removed if its author asks. The code repository is MIT.
 
 ## Citation
 

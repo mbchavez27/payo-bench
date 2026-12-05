@@ -1,10 +1,23 @@
 cff-version: 1.2.0
 message: "If you use this benchmark or its dataset, please cite it as below."
-title: "Payo Benchmark: Filipino emotion recognition and empathic advice generation"
+title: "Payo Benchmark: Evaluating LLM Recognition of Filipino Cultural Emotions and Advice Generation on Help-Seeking Posts"
 type: dataset
 authors:
-  # TODO before release: full author list, in paper order
-  - name: "Max Chavez"
+  - given-names: "Max Benedict"
+    family-names: "Chavez"
+    affiliation: "De La Salle University"
+  - given-names: "Airon Matthew"
+    family-names: "Bantillo"
+    affiliation: "De La Salle University"
+  - given-names: "Jerome Andrei"
+    family-names: "Aglugub"
+    affiliation: "De La Salle University"
+  - given-names: "Jayhan Charlizze"
+    family-names: "Esparas"
+    affiliation: "De La Salle University"
+  - given-names: "Ethan Jude R."
+    family-names: "Reyes"
+    affiliation: "De La Salle University"
 repository-code: "https://github.com/mbchavez27/payo-bench"
 license: MIT
 version: "v1.0"
