@@ -1,8 +1,8 @@
 {
   "name": "payo-bench",
   "version": "v1.0",
-  "built_at": "2026-12-05T16:26:29+00:00",
-  "built_from_commit": "b9ec93d1e49c5eac197cb9cfe36cfc3c6ca7c45f-dirty",
+  "built_at": "2026-12-05T16:56:01+00:00",
+  "built_from_commit": "59404a860b8e198c46c11a59b77bf54b4eed77fb-dirty",
   "silver_sha256": "2d9c5cb1fad4ed73c9bc00fd20f2f671bb4be462101290507d2648ea144d0b86",
   "n_sample_posts": 236,
   "n_posts_with_text": 214,
@@ -10,9 +10,9 @@
   "n_redacted_records": 1592,
   "files": {
     "README.md": {
-      "sha256": "48d979c6877dde96cac168c129699de2a27605fcb6c7b707b5a39fbd6ee5abb8",
+      "sha256": "870a7c96fae90dfb21a911370068ac8f5df0f4a8eaaca1cad1fb1a4576f8b3c9",
       "rows": null,
-      "bytes": 7939
+      "bytes": 8027
     },
     "codebook/advice-strategy.md": {
       "sha256": "fa69ff580a2a3af0228a56d74e3d4f7b31cf3f46769328e8bfa38532d7c05293",
@@ -70,7 +70,7 @@
       "bytes": 4508
     },
     "gold/README.md": {
-      "sha256": "7e3c4b2e86de246641d92dfe7c2df0da3b8f615c848f6ee859dc4b662b6da747",
+      "sha256": "97096f2d4f11dd476138bcc5c79f2d4f1c146a7ddccc7736305354b320a980b9",
       "rows": null,
       "bytes": 3162
     },
