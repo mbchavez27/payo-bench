@@ -21,6 +21,10 @@ SOURCE_COLOR = {"gemma": "#257de0", "sealion": "#f47230", "community": "#00b894"
 SOURCE_MARKER = {"gemma": "o", "sealion": "s", "community": "D"}
 SOURCE_LABEL = {"gemma": "Gemma", "sealion": "SEA-LION", "community": "Community"}
 NEUTRAL = "#4d4d4d"
+# One colour per hypothesis family (H1-H4), and above/below an agreement threshold. Chosen away from the
+# three source colours and checked with the dataviz palette validator (CVD separation, chroma, 3:1 contrast).
+FAMILY_COLOR = {"H1": "#7048c8", "H2": "#c2367a", "H3": "#b88000", "H4": "#0f8fa8"}
+PASS_COLOR, FAIL_COLOR = "#0f8fa8", "#c2367a"
 SEQ_BLUES = ["#ffffff", "#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
 
 EMOTION_ORDER = ["hiya", "sama_ng_loob", "konsensya", "anger", "sadness", "worry", "none_practical"]
@@ -177,7 +181,7 @@ def hypothesis_tests(holm: pd.DataFrame, sensitivity: pd.DataFrame, contrasts: p
             if not r.empty:
                 r = r.iloc[0]
                 _point_range(left, i + offset, r.estimate, r.lower, r.upper, "", hollow=hollow,
-                             label=name if i == 0 else None, color=NEUTRAL, marker="o")
+                             label=name if i == 0 else None, color=FAMILY_COLOR[test[:2]], marker="o")
     left.axvline(1, color=INK_2, lw=0.8)
     left.set_xscale("log")
     left.set_xticks([0.25, 0.5, 1, 2, 4], ["0.25", "0.5", "1", "2", "4"])
@@ -186,7 +190,14 @@ def hypothesis_tests(holm: pd.DataFrame, sensitivity: pd.DataFrame, contrasts: p
     left.set_ylim(len(f1) - 0.5, -0.5)
     left.set_xlabel("Odds ratio of a correct label (95% CI)")
     left.set_title("a  Emotion recognition (RQ1)")
-    left.legend(loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=2, handletextpad=0.3, columnspacing=1)
+    legend = left.legend(loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=2, handletextpad=0.3, columnspacing=1)
+    for handle in legend.legend_handles:  # marker style only; colour belongs to the hypothesis
+        handle.set_color(NEUTRAL)
+        handle.set_markeredgecolor(NEUTRAL)
+        if handle.get_markerfacecolor() != "white":
+            handle.set_markerfacecolor(NEUTRAL)
+    for tick, (test, _) in zip(left.get_yticklabels(), f1, strict=True):
+        tick.set_color(FAMILY_COLOR[test[:2]])
     _grid(left)
 
     rows = _forest_rows(holm, contrasts)
@@ -197,7 +208,7 @@ def hypothesis_tests(holm: pd.DataFrame, sensitivity: pd.DataFrame, contrasts: p
             group_at.append((y, group))
             y += 1
             previous = group
-        _point_range(right, y, est, low, high, "", color=NEUTRAL, marker="o")
+        _point_range(right, y, est, low, high, "", color=FAMILY_COLOR[group[:2]], marker="o")
         labels.append((y, label))
         y += 1
     right.axvline(0, color=INK_2, lw=0.8)
@@ -210,7 +221,7 @@ def hypothesis_tests(holm: pd.DataFrame, sensitivity: pd.DataFrame, contrasts: p
     for tick, (_, _, heading) in zip(right.get_yticklabels(), ticks, strict=True):
         if heading:
             tick.set_fontweight("bold")
-            tick.set_color(INK)
+            tick.set_color(FAMILY_COLOR[tick.get_text()[:2]])
     right.tick_params(axis="y", length=0)
     right.set_ylim(y + 0.9, -0.6)
     right.set_xlabel("Difference in mean rating, 1–5 scale (95% CI)")
@@ -331,7 +342,7 @@ def reliability(annotation: Sequence[tuple[str, float]], rating: Sequence[tuple[
             (axes[0], annotation, "a  Annotators (gold labels)", kappa_gate, f"κ gate {kappa_gate:g}"),
             (axes[1], rating, "b  Raters (advice)", alpha_floor, f"α threshold {alpha_floor:g}")):
         for i, (label, value) in enumerate(items):
-            ax.barh(i, value, height=0.55, color=NEUTRAL, zorder=2)
+            ax.barh(i, value, height=0.55, color=PASS_COLOR if value >= line else FAIL_COLOR, zorder=2)
             ax.text(value + (0.02 if value >= 0 else -0.02), i, f"{value:.2f}", va="center",
                     ha="left" if value >= 0 else "right", fontsize=7)
         ax.axvline(0, color=INK_2, lw=0.6)
@@ -342,9 +353,12 @@ def reliability(annotation: Sequence[tuple[str, float]], rating: Sequence[tuple[
         ax.set_title(title)
         _grid(ax)
     axes[0].set_xlim(-0.8, 1)
+    handles = [mpl.patches.Patch(color=PASS_COLOR), mpl.patches.Patch(color=FAIL_COLOR)]
+    fig.legend(handles, ["At or above threshold", "Below threshold"], loc="lower center", ncol=2, frameon=False,
+               bbox_to_anchor=(0.5, -0.02))
     for ax in (axes[-1:] if column else axes):
         ax.set_xlabel("Agreement beyond chance")
-    fig.tight_layout(w_pad=2, h_pad=1.2)
+    fig.tight_layout(w_pad=2, h_pad=1.2, rect=(0, 0.07 if not column else 0.04, 1, 1))
     return fig
 
 
