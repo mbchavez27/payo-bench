@@ -2,12 +2,13 @@
 Reproduce every table and figure in the paper from the released dataset, and check them against the committed
 results.
 
-    uv run python reproduce.py                         # download the dataset (HF_TOKEN in .env), rerun, compare
-    uv run python reproduce.py --data path/to/payo-bench-v1.0   # a copy you already have
-    uv run python reproduce.py --gold 02-llm/gold      # authors: from the working gold layer, no download
+    uv run python reproduce.py                         # the dataset bundled in dataset/, rerun, compare
+    uv run python reproduce.py --data path/to/payo-bench-v1.0   # another copy of the release
+    uv run python reproduce.py --gold 02-llm/gold      # the committed gold layer (text-free), no dataset needed
 
 Steps:
-  1. get the data: download the release from Hugging Face (gated: accept its terms first), or use --data
+  1. get the data: the copy bundled in dataset/payo-bench-<version>/; if it is missing, download the release from
+     Hugging Face, or use --data
   2. verify it: every file against the release's MANIFEST.json (sha256)
   3. rerun the eight analysis notebooks on it, writing to reproduction/ (nothing in the repo is overwritten)
   4. compare every regenerated table with the committed one in 03-evaluation/results/
@@ -23,6 +24,7 @@ import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+BUNDLED = ROOT / "dataset"
 EVAL_DIR = ROOT / "03-evaluation"
 REFERENCE = EVAL_DIR / "results"
 CONFIG = EVAL_DIR / "config.toml"
@@ -69,6 +71,9 @@ def main() -> None:
         say(f"1-2. data: using the gold layer at {gold} as is")
     else:
         data = args.data.resolve() if args.data else None
+        bundled = BUNDLED / f"payo-bench-{cfg['version']}"
+        if data is None and bundled.exists():
+            data = bundled
         if data is None:
             say(f"1. data: downloading {cfg['hf_repo']} ({cfg['version']})")
             data = download(cfg["hf_repo"], cfg["version"], args.out / "data")

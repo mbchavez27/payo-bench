@@ -11,9 +11,16 @@ import pandas as pd
 
 from payo_llm.pilot import load_outputs
 from payo_llm.schema import Schema, load_schema
+from payo_eval import public
 from payo_eval.paths import Paths, get_paths
 
 MODELS = ("gemma", "sealion")
+
+
+def outputs(paths: Paths | None = None) -> pd.DataFrame:
+    """Every main-run record: the JSONL files when present, else the committed text-free copy (fresh clone)."""
+    paths = paths or get_paths()
+    return load_outputs(paths.gold) if public.has_raw_outputs(paths) else public.read(public.MAIN_FILE, paths)
 
 
 def merges(paths: Paths | None = None) -> dict[str, str]:
@@ -55,8 +62,8 @@ def predictions(paths: Paths | None = None, schema: Schema | None = None) -> pd.
     paths = paths or get_paths()
     schema = schema or load_schema()
     mapping = merges(paths)
-    outputs = load_outputs(paths.gold)
-    rec = outputs[(outputs["task"] == "recognition") & (outputs["error"].isna() | (outputs["error"] == ""))]
+    records = outputs(paths)
+    rec = records[(records["task"] == "recognition") & (records["error"].isna() | (records["error"] == ""))]
     rec = rec[["post_id", "model", "emotion", "cultural_concept", "confidence", "valid",
                *[c for c in ("concept_alias",) if c in rec]]].copy()
     if "concept_alias" not in rec:
@@ -82,8 +89,8 @@ def predictions(paths: Paths | None = None, schema: Schema | None = None) -> pd.
 
 def replies(paths: Paths | None = None) -> pd.DataFrame:
     """Task B records (main run): post_id, model, condition, reply_words, n_prompt_tokens, truncated."""
-    outputs = load_outputs((paths or get_paths()).gold)
-    adv = outputs[outputs["task"].isin(["advice-p0", "advice-oracle"])]
+    records = outputs(paths)
+    adv = records[records["task"].isin(["advice-p0", "advice-oracle"])]
     adv = adv[adv["error"].isna() | (adv["error"] == "")]
     return adv[["post_id", "model", "condition", "reply_words", "n_prompt_tokens", "truncated"]].reset_index(drop=True)
 
@@ -117,8 +124,11 @@ def bestfit(paths: Paths | None = None) -> pd.DataFrame:
 
 
 def variance(paths: Paths | None = None) -> pd.DataFrame:
-    """Sampled-decoding runs (R4): every record under gold/variance/."""
-    folder: Path = (paths or get_paths()).gold / "variance"
+    """Sampled-decoding runs (R4): every record under gold/variance/, else the committed text-free copy."""
+    paths = paths or get_paths()
+    if not public.has_raw_outputs(paths):
+        return public.read(public.VARIANCE_FILE, paths)
+    folder: Path = paths.gold / "variance"
     rows = []
     for path in sorted(folder.glob("*.jsonl")):
         with path.open(encoding="utf-8") as handle:

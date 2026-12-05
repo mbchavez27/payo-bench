@@ -2,8 +2,6 @@
 
 Frozen, task-ready benchmark artifacts. Results in the paper are computed from these files. Any change bumps the version and updates `MANIFEST.json`.
 
-| Folder                 | Contents                                                          |
-| ---------------------- | ----------------------------------------------------------------- |
 | Path | Contents | Written by |
 | --- | --- | --- |
 | `sample_posts.csv` | the stratified sample: post id, arm, domain guess, stratum, post length | `workflow.py sample` |
@@ -19,6 +17,7 @@ Frozen, task-ready benchmark artifacts. Results in the paper are computed from t
 | `author-ratings/rated_posts.csv`, `rating_assignment.csv` | the 80 rated posts and who rates them | `rating-sheets` |
 | `author-ratings/items_key.csv`, `bestfit_key.csv` | the blinding keys (raters don't open them) | `rating-sheets` |
 | `author-ratings/ratings.csv`, `bestfit.csv` | rubric scores, strategy codes, best-fit choices | `collect-ratings` |
+| `public/model_outputs.csv.gz`, `variance_outputs.csv.gz` | every model record without its text (labels, counts, run metadata), so a fresh clone reruns the analysis without the gitignored JSONL | `export-public` |
 
 ## Datasheet
 

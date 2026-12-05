@@ -22,8 +22,8 @@ You can step through the pipeline and results interactively at
 Max Chavez (De La Salle University)
 
 > [!NOTE]
-> This is a coursework project and has not been submitted for publication yet. The dataset release
-> and the full author list will follow submission.
+> This is a coursework project. The repository is self-contained: downloading it as a ZIP gives the code, the full
+> dataset ([`dataset/`](dataset/)), every result table and figure, and a script that reruns the analysis.
 
 ## The benchmark
 
@@ -44,13 +44,16 @@ The model run is fully recorded in [`02-llm/gold/run_record.json`](02-llm/gold/r
 ├── 01-preprocessing         # PII masking; template posts paired with their top reply (silver)
 ├── 02-llm                   # Codebook, prompts, Gemma / SEA-LION runs, frozen gold artifacts
 ├── 03-evaluation            # Label finalization, statistics, notebooks, results and figures
+├── dataset                  # The dataset: masked posts, gold labels, model outputs, ratings (CC BY-NC 4.0)
 ├── web                      # Project website (plain HTML/CSS/JS), deployed on GitHub Pages
 ├── pipeline.py              # Runs the study end to end, stopping at each human step
-├── reproduce.py             # Reruns every analysis from the dataset release
+├── reproduce.py             # Reruns every analysis from the dataset and checks it against the paper
 └── benchmark.py             # Scores your own model on Task A
 ```
 
-Data files are not in git. Each data layer has a committed `MANIFEST.json` with sha256 hashes and row counts for checking your copy. See [`00-data/README.md`](00-data/README.md).
+The raw Reddit dump (`00-data/bronze`) and the full preprocessed pool (`01-preprocessing/silver`) are not in git, since
+they hold usernames and posts outside the benchmark. Everything the paper uses is in [`dataset/`](dataset/), and each
+layer has a `MANIFEST.json` with sha256 hashes and row counts for checking your copy.
 
 ## Setting up
 
@@ -62,15 +65,27 @@ This project uses [uv](https://docs.astral.sh/uv/) to manage packages.
 
 ## Reproduction
 
-Rerun every statistic, table and figure from the gold layer:
+From a fresh clone or the downloaded ZIP, with [uv](https://docs.astral.sh/uv/getting-started/installation/) installed:
 
 ```bash
-uv run python reproduce.py --gold 02-llm/gold
+uv sync --frozen               # Python 3.12 and the pinned packages
+uv run python reproduce.py     # rerun every statistic, table and figure, and check them
 ```
 
-The script writes to `reproduction/` and does not change the repo. It exits with code 0 only if every regenerated
-table matches the committed one in [`03-evaluation/results/`](03-evaluation/results/). It runs in a few minutes on a CPU laptop.
-Without the flag, it downloads the gated Hugging Face dataset instead, which will only be possible once the dataset is released.
+The script:
+
+1. checks every file in [`dataset/payo-bench-v1.0/`](dataset/payo-bench-v1.0/) against its `MANIFEST.json`;
+2. reruns the eight analysis notebooks on that data;
+3. compares each of the 42 regenerated tables with the committed one in
+   [`03-evaluation/results/`](03-evaluation/results/).
+
+It writes only to `reproduction/` and exits with code 0 only if every table matches. It needs no GPU, no account and
+no download, and takes a few minutes on a laptop. `uv run python reproduce.py --gold 02-llm/gold` does the same from
+the text-free gold layer alone.
+
+The model outputs were generated once on a GPU (vLLM, FP32, greedy decoding) and are included, so reproduction does
+not rerun the models. To regenerate them, see [`02-llm/scripts/README.md`](02-llm/scripts/README.md);
+[`02-llm/gold/run_record.json`](02-llm/gold/run_record.json) pins the model revisions, prompts and engine versions.
 
 To run the whole study end to end, use `uv run python pipeline.py`. It needs the raw data, so only the authors can run it.
 It skips steps that are already done, and when it reaches a human step it stops and explains what to do.
@@ -80,7 +95,7 @@ It skips steps that are already done, and when it reaches a human step it stops 
 
 Task A is scored automatically:
 
-1. Run your model on the release's `test` split using
+1. Run your model on the posts in [`dataset/payo-bench-v1.0/data/test.csv`](dataset/payo-bench-v1.0/data/test.csv) using
    [`emotion-recognition_v4.md`](02-llm/prompts/emotion-recognition_v4.md).
 2. Score its predictions:
 
@@ -103,16 +118,28 @@ python3 -m http.server -d web 8000  # open http://localhost:8000
 The site deploys on every push to `web/`. The example post on the site is invented, and no real Reddit text is shown.
 See [`web/README.md`](web/README.md).
 
-## Datasets
+## Dataset
 
-The dataset contains the following, and is documented in the dataset card [`02-llm/gold/DATASET_CARD.md`](02-llm/gold/DATASET_CARD.md):
+[`dataset/payo-bench-v1.0/`](dataset/payo-bench-v1.0/) holds the full benchmark. Its dataset card is
+[`dataset/payo-bench-v1.0/README.md`](dataset/payo-bench-v1.0/README.md).
 
-- PII-masked post text
-- gold labels
-- every model output
-- the author ratings
+| Path | Contents |
+| --- | --- |
+| `data/test.csv` (and `.parquet`) | the 214 kept posts: PII-masked text, gold labels, top community reply |
+| `gold/emotion-recognition/` | every annotator's labels, the adjudication, gold labels, Task A model outputs |
+| `gold/advice-generation/` | every Task B reply (P0, P-Oracle, and the P-Oracle grid) |
+| `gold/author-ratings/` | the 375 ratings, best-fit choices and the blinding keys |
+| `gold/variance/` | the sampled-decoding reruns used for the stability check |
+| `codebook/`, `prompts/` | the annotation codebook, rating rubric and every prompt |
 
-It will be released as a gated Hugging Face dataset after submission, for non-commercial research use only. The raw Reddit dump and the private name list used for masking will not be released. [`PUBLISHING.md`](PUBLISHING.md) covers the plan.
+Personal details in the posts are masked (`[NAME]`, `[EMAIL]`, `[URL]`, `[PHONE]`, `[HANDLE]`). The 22 posts excluded at
+annotation (minors or abuse, self-harm or crisis, sexual content, identifying details) have no text, and model replies to
+them are blanked. The raw Reddit dump, usernames and the name list used for masking are not included.
+
+**Terms of use:** non-commercial research only (CC BY-NC 4.0). Do not try to re-identify any author or person
+mentioned, and delete a post if its author asks for removal.
+
+To rebuild the folder from the authors' private data: `uv run python 03-evaluation/workflow.py release --dir dataset --force`.
 
 ## Citation
 

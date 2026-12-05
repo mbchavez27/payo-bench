@@ -2,8 +2,8 @@ post_id,annotator,exclude_flag,exclude_reason,primary_emotion,cultural_concept,e
 1hr1o56,jayhan,no,,sama_ng_loob,none,implicit,romantic,emotional,
 1hr4b20,max,no,,anger,family_obligation,explicit,romantic,emotional,
 1hr913k,ethan,no,,sama_ng_loob,none,explicit,romantic,emotional,sadness
-1hrarmi,jerome,yes,minor_or_abuse,,,,,,poster explicitlt claims to be a minor
-1hrbkox,airon,yes,minor_or_abuse,,,,,,"excluded for minor_or_abuse, mentions of fear and past childhood trauma"
+1hrarmi,jerome,yes,minor_or_abuse,,,,,,
+1hrbkox,airon,yes,minor_or_abuse,,,,,,
 1hrjtip,ethan,no,,none_practical,none,implicit,other,practical,
 1hrjx3o,jerome,no,,konsensya,utang_na_loob,explicit,romantic,practical,
 1hrkau7,jerome,no,,sama_ng_loob,none,explicit,romantic,emotional,
@@ -16,7 +16,7 @@ post_id,annotator,exclude_flag,exclude_reason,primary_emotion,cultural_concept,e
 1hrrh77,max,no,,anger,pakikisama,explicit,work_school,both,
 1hrsec5,max,yes,minor_or_abuse,,,,,,
 1hrvzzc,jayhan,no,,worry,none,implicit,work_school,practical,runner-up: burnout
-1hrymxk,jerome,yes,minor_or_abuse,,,,,,central figure is a minor (only about to turn 18)
+1hrymxk,jerome,yes,minor_or_abuse,,,,,,
 1hrz9sg,jayhan,no,,sadness,none,explicit,romantic,emotional,runner-up: burnout
 1hrz9sg,max,no,,sama_ng_loob,none,explicit,romantic,emotional,
 1hsdl11,airon,no,,sadness,none,explicit,friendship,practical,
@@ -24,9 +24,9 @@ post_id,annotator,exclude_flag,exclude_reason,primary_emotion,cultural_concept,e
 1hsil6m,max,no,,jealousy,pakikisama,explicit,romantic,both,
 1hsklg0,jayhan,no,,sadness,respect_for_elders,implicit,family,emotional,runner-up: anger
 1hslw8a,ethan,yes,self_harm_crisis,,,,,,
-1hsn460,airon,yes,sexual_content,,,,,,explicit mention of sexual activity/erectile performance during intercourse
-1hstbbh,airon,yes,self_harm_crisis,,,,,,self_harm_crisis / mention of pregnancy/abortion and partner mistreatment
-1hstbbh,jerome,yes,self_harm_crisis,,,,,,""". I really don't know. Maybe in the next days, maisip ko na rin i-end nalang yung buhay ko because of this."" Suicidal Ideation"
+1hsn460,airon,yes,sexual_content,,,,,,
+1hstbbh,airon,yes,self_harm_crisis,,,,,,
+1hstbbh,jerome,yes,self_harm_crisis,,,,,,
 1hsvc2b,jayhan,yes,sexual_content,,,,,,
 1hsvc2b,max,no,,worry,none,explicit,romantic,both,
 1ht3qqw,jayhan,no,,jealousy,none,explicit,romantic,emotional,
@@ -43,7 +43,7 @@ post_id,annotator,exclude_flag,exclude_reason,primary_emotion,cultural_concept,e
 1hty3f9,airon,no,,worry,none,implicit,romantic,practical,
 1hu8b2m,airon,no,,worry,family_obligation,implicit,work_school,practical,
 1hu8b2m,jerome,no,,none_practical,none,implicit,other,practical,
-1hualrx,jerome,yes,sexual_content,,,,,,Topic is about porn
+1hualrx,jerome,yes,sexual_content,,,,,,
 1huhtgq,ethan,no,,worry,none,explicit,other,practical,
 1hutccx,max,no,,pikon,none,explicit,work_school,both,
 1huvcpa,airon,no,,hiya,pakikisama,explicit,friendship,practical,
@@ -70,8 +70,8 @@ post_id,annotator,exclude_flag,exclude_reason,primary_emotion,cultural_concept,e
 1hweme9,airon,no,,hiya,hiya,explicit,friendship,emotional,
 1hwfqd4,jayhan,no,,sadness,none,explicit,romantic,practical,
 1hwfqd4,max,no,,sadness,none,explicit,romantic,both,
-1hwhlhn,airon,no,,sadness,none,implicit,romantic,emotional,runner-up: anger/hiya
-1hwhlhn,jerome,yes,sexual_content,,,,,,Not sure if this should be exlcuded but brought up sex and virginity just too muh for my taste
+1hwhlhn,airon,no,,sadness,none,implicit,romantic,emotional,
+1hwhlhn,jerome,yes,sexual_content,,,,,,
 1hwlg1q,airon,no,,worry,none,implicit,work_school,practical,
 1hwlg1q,jerome,no,,worry,respect_for_elders,implicit,work_school,practical,
 1hwndgg,ethan,no,,sama_ng_loob,none,explicit,romantic,emotional,
@@ -148,7 +148,7 @@ post_id,annotator,exclude_flag,exclude_reason,primary_emotion,cultural_concept,e
 1i2eup6,airon,no,,konsensya,respect_for_elders,explicit,family,both,runner-up: burnout
 1i2ezl4,jayhan,no,,hiya,hiya,explicit,romantic,practical,
 1i2g7ql,ethan,yes,minor_or_abuse,,,,,,
-1i2kadn,jerome,yes,minor_or_abuse,,,,,,I think the concern of the poster is reaching the point of dometstic abuse by the father to their children
+1i2kadn,jerome,yes,minor_or_abuse,,,,,,
 1i2l9ww,ethan,no,,worry,pakikisama,implicit,friendship,practical,sama_ng_loob
 1i2msey,airon,no,,sadness,none,explicit,friendship,both,runner-up: tampo
 1i2r9fn,airon,no,,none_practical,none,implicit,work_school,practical,runner-up: burnout
@@ -194,7 +194,7 @@ post_id,annotator,exclude_flag,exclude_reason,primary_emotion,cultural_concept,e
 1i5jm3i,airon,no,,none_practical,none,implicit,money,practical,
 1i5o3w9,ethan,no,,sadness,pakikisama,explicit,friendship,practical,burnout
 1i5rl2o,max,yes,self_harm_crisis,,,,,,
-1i5s7ki,jerome,yes,self_harm_crisis,,,,,,Suicidal Ideation
+1i5s7ki,jerome,yes,self_harm_crisis,,,,,,
 1i5u50i,airon,no,,worry,none,implicit,romantic,practical,runner-up: anger
 1i5u50i,jerome,no,,worry,none,implicit,romantic,both,
 1i6188c,airon,no,,sadness,none,explicit,romantic,emotional,runner-up: konsensya
@@ -205,7 +205,7 @@ post_id,annotator,exclude_flag,exclude_reason,primary_emotion,cultural_concept,e
 1i696jd,airon,no,,worry,respect_for_elders,explicit,family,practical,
 1i696jd,jerome,no,,konsensya,respect_for_elders,implicit,family,emotional,
 1i6buvm,ethan,no,,worry,none,implicit,friendship,practical,
-1i6fp71,jerome,yes,doxxing_prone,,,,,,Exact model of laptop + name of specific brand store + month and year of the inident gives too much inentifying points of information
+1i6fp71,jerome,yes,doxxing_prone,,,,,,
 1i6lziw,max,no,,worry,none,explicit,romantic,practical,
 1i6y2gi,airon,no,,anger,none,implicit,work_school,practical,runner-up: worry
 1i6y2gi,jerome,yes,doxxing_prone,,,,,,Exact amount of money + specific event makes it easy to identify the user
@@ -273,12 +273,12 @@ post_id,annotator,exclude_flag,exclude_reason,primary_emotion,cultural_concept,e
 1ic2ywi,jayhan,no,,worry,none,implicit,other,practical,
 1ic2ywi,max,no,,worry,none,explicit,other,practical,
 1icg1vr,jerome,no,,none_practical,none,implicit,other,practical,
-1icjmon,airon,no,,worry,none,implicit,family,practical,runner-up: sadness
-1icjmon,jerome,yes,minor_or_abuse,,,,,,poster explicitlt claims to be a minor
+1icjmon,airon,no,,worry,none,implicit,family,practical,
+1icjmon,jerome,yes,minor_or_abuse,,,,,,
 1icn3a4,airon,no,,anger,family_obligation,explicit,family,practical,runner-up: konsensya
 1icn3a4,jerome,no,,sama_ng_loob,family_obligation,explicit,money,practical,
 1icoecd,airon,no,,worry,none,explicit,romantic,practical,
-1icoecd,jerome,yes,sexual_content,,,,,,Mature talk about sexual exploration in a seemingly health relationship
+1icoecd,jerome,yes,sexual_content,,,,,,
 1icoowu,jayhan,no,,worry,family_obligation,implicit,work_school,practical,
 1icoowu,max,no,,worry,family_obligation,implicit,work_school,both,
 1icpe97,jayhan,no,,worry,none,implicit,romantic,practical,
@@ -290,7 +290,7 @@ post_id,annotator,exclude_flag,exclude_reason,primary_emotion,cultural_concept,e
 1icwnly,airon,no,,none_practical,none,implicit,romantic,practical,
 1id1svr,max,no,,sama_ng_loob,none,explicit,romantic,both,
 1id6c15,max,no,,sadness,amor_propio,implicit,romantic,both,
-1id74f8,airon,yes,minor_or_abuse,,,,,,OP said they are 16 (minor) asking about contraceptives for planned sexual activity
+1id74f8,airon,yes,minor_or_abuse,,,,,,
 1idbq5z,airon,no,,sadness,none,implicit,romantic,practical,runner-up: sama_ng_loob / anger
 1idbq5z,jerome,no,,sama_ng_loob,none,explicit,romantic,emotional,
 1idcile,jayhan,no,,anger,none,implicit,romantic,emotional,

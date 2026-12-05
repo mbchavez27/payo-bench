@@ -138,7 +138,7 @@ def test_split(silver: pd.DataFrame, paths: Paths) -> pd.DataFrame:
 
 def build_release(paths: Paths, out: Path, version: str, force: bool = False) -> Path:
     """
-    Write the release folder: data/test.parquet (posts + gold labels), gold/ (redacted), codebook/, prompts/, README.md (the dataset card),
+    Write the release folder: data/test.parquet and data/test.csv (posts + gold labels), gold/ (redacted), codebook/, prompts/, README.md (the dataset card),
     MANIFEST.json.
 
     Args:
@@ -173,6 +173,7 @@ def build_release(paths: Paths, out: Path, version: str, force: bool = False) ->
     posts = test_split(pd.read_parquet(paths.silver), paths)
     (target / TEST_FILE).parent.mkdir(parents=True, exist_ok=True)
     posts.to_parquet(target / TEST_FILE, index=False)
+    posts.to_csv((target / TEST_FILE).with_suffix(".csv"), index=False)  # the same table, readable without code
     for name, folder in INSTRUMENTS.items():
         shutil.copytree(folder, target / name, ignore=shutil.ignore_patterns(*SKIP_NAMES))
     shutil.copy2(CARD, target / "README.md")
